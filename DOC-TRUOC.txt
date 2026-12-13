@@ -1,0 +1,58 @@
+========================================================================
+OMNI SURVIVAL 1.21.11 - TAI LIEU DOC TRUOC KHI KHOI CHAY
+========================================================================
+
+1. THONG TIN PHIEN BAN
+- Thuong hieu : OMNI SURVIVAL (omnisamp.gg)
+- Nhan may chu: Purpur 1.21.11 (Java 25 bat buoc do FancyHolograms 2.12.0)
+- Ban do      : 10 the gioi 1.21.11 xay moi hoan toan (Grade A, 0 loi)
+- Diem noi bat:
+  * Da sua dut diem loi adaptercinematic 1.21.4 tren OmniChillPets 2.0.0
+    (ho tro 1.20.2 - 1.21.11+ & Geyser/Bedrock, chong spam 3 dong chat,
+    them Kho Suu Tap Thu Cung Da He o o 47 trong /pet va 3 Trung Donate).
+  * Da go bo 100% ma theo doi ngam (Discord webhook / IP tracker) trong
+    OmniStore 2.1.0 va cac plugin noi bo da doi ten sang he sinh thai Omni*.
+  * Tich hop pheu tang doanh thu OmniDonateCore: /cshop, /napdau x5,
+    /thethang PvE, /flashsale -60%, /baohiem Gacha, /nhanloc, /haoquang.
+  * Doi ten tro ly dan duong Lumi sang Slime (/slime, TargetTracker).
+
+2. HUONG DAN KHOI CHAY NHANH (3 BUOC)
+Buoc 1: Cai dat OpenJDK 25 tren Linux/Windows (bat buoc Java 25).
+Buoc 2: Giai nen goi OmniSurvival-1.21.11.zip vao thu muc trong.
+        (Lan chay dau tien Purpur va plugin se tu tai thu vien Maven/Mojang).
+Buoc 3: Cap quyen va khoi chay:
+        chmod +x start.sh
+        MEM_MIN=4G MEM_MAX=8G ./start.sh
+        (Hoac chay truc tiep: java -Xms4G -Xmx8G -jar server.jar --nogui)
+
+3. DANH SACH 16 PLUGIN TRA PHI BEN THU 3 CAN TU BO SUNG BAN QUYEN
+De tuan thu ban quyen phan phoi sach (Clean-Room), goi cong khai nay da
+giu nguyen 100% thu muc cau hinh da tinh chinh cua cac plugin sau nhung
+KHONG dinh kem file .jar tra phi. Ban chi can mua/tai file .jar ban
+quyen cua rieng ban va tha vao thu muc plugins/:
+  1. AdvancedEnchantments      9. LeaderMobs
+  2. AxVaults                 10. LiteBans
+  3. CustomCrops              11. MMOItems
+  4. ExcellentShop            12. MythicMobs (Free hoac Premium)
+  5. ExploitFixer             13. ProAntiTab
+  6. GriefPrev-GUI            14. UnlimitedNameTags
+  7. HeadDatabase             15. WildStacker
+  8. LPX                      16. Vanish++
+
+Tat ca 60 plugin Omni* (bao gom OmniChillPets, OmniStore, OmniDonateCore,
+OmniPlatform, OmniKoth, OmniCrates, OmniDungeonAtlas, OmniWorldContent...)
+va 56 plugin mien phi (LuckPerms, Vault, PlaceholderAPI, PlayerPoints,
+PacketEvents, ProtocolLib, ViaVersion, WorldGuard, FAWE, Multiverse-Core,
+FancyNpcs, FancyHolograms, zMenu, EssentialsX, TAB, GrimAC...) da duoc
+dong goi san trong thu muc plugins/.
+
+4. LUU Y CAU HINH KHI MO CONG KHAI
+- Mac dinh goi tai ve da de spigot.yml -> bungeecord: false va
+  server.properties -> server-port=25565 de ban vao thu truc tiep ngay.
+- Neu chay qua Velocity/BungeeCord, hay bat lai bungeecord: true (hoac
+  Velocity forwarding) va dat ma token rieng trong plugins/BungeeGuard/config.yml.
+- Dien SePay API token cua rieng ban tai plugins/OmniStore/config.yml.
+- Cac plugin tuy chon cho Discord va cum MySQL da may chu nam san tai:
+  * optional-discord/
+  * optional-network-mysql/
+- Xem tai lieu chi tiet day du dau tieng Viet tai file HUONG-DAN.md.
