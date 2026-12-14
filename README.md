@@ -4,7 +4,7 @@ Trang tải về trực tiếp và xem video chạy thử 60 FPS: **https://omni
 
 ## Tải về nhanh (Release v1.0.0)
 
-- **Bản máy chủ Purpur 1.21.11 (423.4 MB)**: [OmniSurvival-1.21.11.zip](https://github.com/Omnisamp/omni-survival/releases/download/v1.0.0/OmniSurvival-1.21.11.zip) ([SHA-256](https://github.com/Omnisamp/omni-survival/releases/download/v1.0.0/OmniSurvival-1.21.11.zip.sha256))
+- **Bản máy chủ Purpur 1.21.11 (424.66 MB)**: [OmniSurvival-1.21.11.zip](https://github.com/Omnisamp/omni-survival/releases/download/v1.0.0/OmniSurvival-1.21.11.zip) ([SHA-256](https://github.com/Omnisamp/omni-survival/releases/download/v1.0.0/OmniSurvival-1.21.11.zip.sha256))
 - **Mã nguồn plugin Omni tùy chỉnh + Bộ sinh 10 bản đồ 1.21.11 (1.06 MB)**: [OmniSurvival-CustomSrc-Tools.zip](https://github.com/Omnisamp/omni-survival/releases/download/v1.0.0/OmniSurvival-CustomSrc-Tools.zip) ([SHA-256](https://github.com/Omnisamp/omni-survival/releases/download/v1.0.0/OmniSurvival-CustomSrc-Tools.zip.sha256))
 - **Hướng dẫn vận hành đầy đủ tiếng Việt**: [HUONG-DAN.md](HUONG-DAN.md) và [DOC-TRUOC.txt](DOC-TRUOC.txt)
 
