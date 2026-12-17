@@ -36,6 +36,7 @@
         "shape": "square",
         "wrap": "none"
       },
+      "border_visible_in_viewport": false,
       "border_violations": [],
       "pins": [
         {
@@ -169,7 +170,7 @@
     {
       "world": "Dungeon2",
       "image": "Dungeon2.png",
-      "image_bytes": 187476,
+      "image_bytes": 187505,
       "viewport": {
         "center_x": 0,
         "center_z": 112,
@@ -202,6 +203,7 @@
         "shape": "square",
         "wrap": "none"
       },
+      "border_visible_in_viewport": true,
       "border_violations": [],
       "pins": [
         {
@@ -275,6 +277,7 @@
         "shape": "square",
         "wrap": "none"
       },
+      "border_visible_in_viewport": false,
       "border_violations": [],
       "pins": [
         {
@@ -546,6 +549,7 @@
         "shape": "square",
         "wrap": "none"
       },
+      "border_visible_in_viewport": false,
       "border_violations": [],
       "pins": [
         {
@@ -612,6 +616,7 @@
         "shape": "square",
         "wrap": "none"
       },
+      "border_visible_in_viewport": false,
       "border_violations": [],
       "pins": [
         {
@@ -643,7 +648,7 @@
     {
       "world": "pvp",
       "image": "pvp.png",
-      "image_bytes": 23813,
+      "image_bytes": 24791,
       "viewport": {
         "center_x": 196,
         "center_z": 214,
@@ -676,6 +681,7 @@
         "shape": "square",
         "wrap": "none"
       },
+      "border_visible_in_viewport": true,
       "border_violations": [],
       "pins": [
         {
@@ -759,6 +765,7 @@
         "shape": "square",
         "wrap": "none"
       },
+      "border_visible_in_viewport": false,
       "border_violations": [],
       "pins": [
         {
@@ -818,6 +825,7 @@
         "shape": "square",
         "wrap": "none"
       },
+      "border_visible_in_viewport": false,
       "border_violations": [],
       "pins": [
         {
@@ -877,6 +885,7 @@
         "shape": "square",
         "wrap": "none"
       },
+      "border_visible_in_viewport": false,
       "border_violations": [],
       "pins": [
         {
@@ -919,10 +928,10 @@
         "z": 0.5
       },
       "spawn_lighting": {
-        "status": "sky_lit",
+        "status": "lit",
         "block_light": 0,
         "sky_light": 15,
-        "has_local_emitter": false,
+        "has_local_emitter": true,
         "is_light_on": false
       },
       "afk_wg_mismatches": [],
@@ -936,6 +945,7 @@
         "shape": "square",
         "wrap": "none"
       },
+      "border_visible_in_viewport": false,
       "border_violations": [],
       "pins": [
         {
@@ -959,5 +969,27 @@
       "atlas_route_edges": 0,
       "route_edges": []
     }
-  ]
+  ],
+  "atlas_map": {
+    "synced": true,
+    "world": "dungeons3",
+    "image": "map.png",
+    "bounds": {
+      "min_x": -416,
+      "max_x": 416,
+      "min_z": -424,
+      "max_z": 408,
+      "width": 832,
+      "height": 832
+    },
+    "chunks_drawn": 2756,
+    "terrain_pixel_bbox": [
+      4,
+      5,
+      123,
+      124
+    ],
+    "coverage": 0.8723,
+    "stage_hits": "6/6"
+  }
 }
