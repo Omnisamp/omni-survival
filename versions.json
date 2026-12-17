@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 24,
-  "current_version_label": "v0.24",
-  "overall": 20.8,
+  "current_version": 25,
+  "current_version_label": "v0.25",
+  "overall": 23.8,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": 58.5,
-    "ui_ux_cohesion": 48.5,
-    "gameplay_features": 32.0,
-    "security_anti_exploit": 32.5,
-    "stability_performance": -16.0
+    "map_architecture": 63.0,
+    "ui_ux_cohesion": 52.5,
+    "gameplay_features": 34.5,
+    "security_anti_exploit": 36.0,
+    "stability_performance": -14.5
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -1569,6 +1569,68 @@
         "malware_hits": 0,
         "tps": 0.0,
         "mem_avail_mb": 2894.1
+      }
+    },
+    {
+      "version": 25,
+      "label": "v0.25",
+      "timestamp_utc": "2026-12-17T23:17:06Z",
+      "summary": "map_: Completed Sprint v0.25 with four high-impact world/map architectu | ui_u: Sprint v0.25 UI/UX & Presentation upgrades completed across 12 fi | game: Sprint v0.25 quest and store gameplay polish across 4 owned YAML  | secu: Sprint v0.25 security and anti-exploit hardening completed across | stab: Sprint v0.25 boot-overhead and runtime stability tuning (0 JAR re",
+      "scores_before": {
+        "map_architecture": 58.5,
+        "ui_ux_cohesion": 48.5,
+        "gameplay_features": 32.0,
+        "security_anti_exploit": 32.5,
+        "stability_performance": -16.0
+      },
+      "scores_after": {
+        "map_architecture": 63.0,
+        "ui_ux_cohesion": 52.5,
+        "gameplay_features": 34.5,
+        "security_anti_exploit": 36.0,
+        "stability_performance": -14.5
+      },
+      "section_deltas": {
+        "map_architecture": 4.5,
+        "ui_ux_cohesion": 4.0,
+        "gameplay_features": 2.5,
+        "security_anti_exploit": 3.5,
+        "stability_performance": 1.5
+      },
+      "overall_before": 20.8,
+      "overall_after": 23.8,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 39.5
+      },
+      "agent_reports": {
+        "map_architecture": "Completed Sprint v0.25 with four high-impact world/map architecture upgrades in owned scope: (1) disabled 12 wasteful passive/ambient wildlife spawning categories (animal, water_animal, water_ambient, water_underground_creature, ambient, axolotl) across Dungeon2 and dungeons3 in Multiverse-Core/worlds.yml to cut idle entity ticks in custom dungeon maps; (2) populated 4 terrain-verified open-air grass_block spawn-points in OmniKoth/farm-zones/zones/example-undead-mine.yml using the verified LocationCodec semicolon schema; (3) atomically hardened 1.21.11 level.dat game_rules across all 7 custom hub/arena worlds (Lobby, afk, wedding_map, pvp, WorldBoss, Dungeon2, dungeons3) to set minecraft:respawn_radius=0 (preventing 10-block spawn scatter off pads/balconies) and minecraft:spawn_wardens=0; (4) added audit_koth_wg_sync() and audit_atlas_graph() to tools/render_world_maps.py, wired koth_wg_mismatches into gh-pages-repo/maps/index.html, regenerated manifest.json, and verified 0 issues across all 10 worlds plus 24/24 reachable safe Atlas nodes and strict ASCII compliance.",
+        "ui_ux_cohesion": "Sprint v0.25 UI/UX & Presentation upgrades completed across 12 files: (1) Unified MiniMessage color tokens across 8 Omni* message files (OmniLookUP/messages.yml, OmniLookUP/messages_en.yml, OmniPingTracker/messages.yml, OmniKoth/messages.yml, OmniBattlePass/messages.yml, OmniChickenFarm/messages.yml, OmniRecombobulator/messages.yml, OmniMMOUpgrade/messages.yml), replacing vanilla <red>/<green>/<yellow>/<gray>/<aqua>/<gold> tags and off-palette hex codes (#5899ee, #F63E55, #F05A5A, #A8D8EA) with the OMNI SURVIVAL palette (#FFD54A, #57C7FF, #55D68A, #B880FF, #BFC7D5, #FF5A6E) and removing the legacy <vi|en> prompt in OmniLookUP/messages.yml; (2) Added 4 native 1.21.6+ Mojang dialogs in zMenu/dialogs/ (claim-dialog.yml, fishing-dialog.yml, leaderboard-dialog.yml, rules-dialog.yml) with Chest GUI fallbacks for pre-1.21.6 and Bedrock clients, expanding zMenu native dialog coverage to 13 dialogs.",
+        "gameplay_features": "Sprint v0.25 quest and store gameplay polish across 4 owned YAML files (all unlinked before write to preserve orig/ hardlinks, 100% yaml.safe_load validated, 0 remaining Vietnamese lines, 0 remaining ledat traces across all 4 files): (1) Fully localized OmniQuests/quests/daily.yml (1,248 Vietnamese lines across all daily quest tiers from Starter through SMP Master, replacing Unicode bullets with ASCII hyphens and fixing copy-pasted lore while preserving all quest IDs, targets, and rewards); (2) Migrated all 5 ledatrecombobulator references in OmniStore/categories/recombobulator.yml to the verified omnirecomb command alias and fully localized all 170 Vietnamese lines; (3) Localized all crate key store entries and tiers in OmniStore/categories/crates.yml (121 Vietnamese lines) and sample custom gear store config in OmniStore/categories/mmoitems.yml (36 Vietnamese lines) with ASCII punctuation.",
+        "security_anti_exploit": "Sprint v0.25 security and anti-exploit hardening completed across 4 owned YAML configs with full yaml.safe_load validation and intact orig/ hardlink separation (all edited files verified links=1): (1) IllegalStack/config.yml added 6 unobtainable operator/grief blocks (BEDROCK, BARRIER, END_PORTAL_FRAME, REINFORCED_DEEPSLATE, TRIAL_SPAWNER, VAULT) to Exploits.OverStack.RemoveItemsOfType while keeping SPAWNER untouched for player spawner progression; (2) OmniVisionGuard/config.yml switched antiesp.storage-occlusion.fail-open-on-error from true to false so ray-probe errors fail closed instead of exposing hidden chests/shulkers/spawners to ESP clients; (3) OmniAnticheat/config.yml populated actions.commands.kick with kick {player} Unfair Advantage (Corroborated Combat/Exploit) (gated by require-recent-grim-for-kick and kick-score 30.0) and enabled hard-checks.nuker.legit-pattern.cancel-confirmed-break: true; (4) ExploitFixer/modules/item-analysis.yml enabled kick: true (with meta.enabled: false preserved for ViaVersion/LPX compatibility) so repeated non-existent item exploit packets disconnect clients at 100 VLs. All preserved owner files and LuckPerms groups remain untouched.",
+        "stability_performance": "Sprint v0.25 boot-overhead and runtime stability tuning (0 JAR rebuilds to preserve PluginRemapper cache): (1) Disabled proactive-weak-loading-despawn in server/config/leaf-global.yml to eliminate the last LeafConfig experimental-module WARN on boot. (2) Trimmed server/plugins/OmniPlatform/config.yml SQLite HikariCP pool footprint (maximum-pool-size 4->2, connection-timeout-ms 5000->2500, validation-timeout-ms 3000->1500, idle-timeout-ms 120000->60000), disabled dialogs.templates.auto-save-bundled startup disk writes, and capped profiles.maximum-cache-size 512->256. (3) Aligned server/plugins/WildStacker/config.yml chunk-limits with LagFixer EntityLimiter (items 48->36, entities 24->20) to prevent stack-vs-purge churn. (4) Tuned server/config/paper-global.yml compression-level 3->2 and server/spigot.yml user-cache-size 1000->500, merge-radius item 3.5->4.0 / exp 4.0->5.0, item-despawn-rate 3600->3000, arrow-despawn-rate 300->200. Validated all 14 owned YAML files cleanly via PyYAML."
+      },
+      "critic_verdict": "STALLED_BOOT_QA: v0.25 delivered strong on-disk work across map_architecture (7 custom level.dat respawn_radius=0 hardening, dungeon wildlife culling, KOTH farm-zone spawn points, atlas graph/KOTH audits), ui_ux_cohesion (8 message configs + 4 new zMenu native dialogs), security_anti_exploit (ExploitFixer, IllegalStack, OmniAnticheat, OmniVisionGuard tuning), and minor gameplay_features updates (OmniQuests daily + 3 OmniStore categories), with 0 mechanical audit defects across those 4 sections. However, stability_performance only made minor unverified config tweaks (leaf-global, paper-global, spigot, WildStacker, OmniPlatform) without touching the root-cause non-exempt MySQL timeout configs (LiteBans, OmniGiftCode, OmniSignLink) and without running a fresh passing boot (latest.log remains the stale v0.24 exit-124 timeout at TPS 0.00).",
+      "remaining_flaws": [
+        "Stability/Performance (CRITICAL BLOCKER): No fresh boot completed in v0.25 (server/logs/latest.log is still the stale v0.24 exit-124 timeout boot at GRN=0, RED=0, TPS=0.00, PeakRSS=2794.1 MB). Run a full QA boot after fixing startup blockers so TPS and plugin health are actually verified.",
+        "Stability/Performance (ROOT CAUSE UNTOUCHED): Non-exempt MySQL configs LiteBans/config.yml, OmniGiftCode/config.yml, and OmniSignLink/config.yml remain untouched (~5.5h old), leaving synchronous main-thread MySQL timeouts that burn ~24s+ and push Purpur past the 120s boot timeout. Switch non-exempt plugins to local SQLite/H2 or short non-blocking connect timeouts.",
+        "Brand Hygiene: OmniPlatform still ships shaded vn.ledat.platform.core.libs.hikari.* package paths seen in boot logs; relocate shaded packages away from vn.ledat.*.",
+        "Gameplay/Brand Hygiene: OmniCrates/crates/ and OmniCrates/keys/ still retain legacy Vietnamese filenames (ve_than.yml, cauca.yml, ba_tuoc.yml, ky_si.yml, huyet_quy.yml, tan_thu.yml, key_tan_thu.yml, dungeon_hacuyen.yml, dungeon_xichhoa.yml); normalize all crate and key IDs to English.",
+        "Security: LiteBans still targets unreachable 11.11.11.20:3306/s49_litebans in standalone staging, leaving ban/mute persistence broken during boot QA, and the v0.25 edits to ExploitFixer, IllegalStack, OmniAnticheat, and OmniVisionGuard are not yet runtime-verified by a passing boot.",
+        "Runtime Verification: All v0.25 config changes (7 hardened level.dat files, 4 new zMenu dialogs, OmniQuests/OmniStore updates, leaf-global/paper-global/spigot/WildStacker tuning) require a clean passing Purpur boot (exit 0, TPS >= 19.5) to confirm zero runtime regressions."
+      ],
+      "metrics": {
+        "plugins_green": 0,
+        "plugins_red": 0,
+        "errors": 7,
+        "warnings": 79,
+        "malware_hits": 0,
+        "tps": 0.0,
+        "mem_avail_mb": 3552.5
       }
     }
   ]

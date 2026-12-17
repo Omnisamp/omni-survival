@@ -28,6 +28,7 @@
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
+      "koth_wg_mismatches": [],
       "pvp": true,
       "border": {
         "world": "Lobby",
@@ -197,6 +198,7 @@
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
+      "koth_wg_mismatches": [],
       "pvp": false,
       "border": {
         "world": "Dungeon2",
@@ -273,6 +275,7 @@
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
+      "koth_wg_mismatches": [],
       "pvp": false,
       "border": {
         "world": "dungeons3",
@@ -547,6 +550,7 @@
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
+      "koth_wg_mismatches": [],
       "pvp": false,
       "border": {
         "world": "WorldBoss",
@@ -616,6 +620,7 @@
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
+      "koth_wg_mismatches": [],
       "pvp": false,
       "border": {
         "world": "afk",
@@ -683,6 +688,7 @@
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
+      "koth_wg_mismatches": [],
       "pvp": true,
       "border": {
         "world": "pvp",
@@ -769,6 +775,7 @@
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
+      "koth_wg_mismatches": [],
       "pvp": false,
       "border": {
         "world": "wedding_map",
@@ -831,6 +838,7 @@
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
+      "koth_wg_mismatches": [],
       "pvp": true,
       "border": {
         "world": "new_overworld",
@@ -893,6 +901,7 @@
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
+      "koth_wg_mismatches": [],
       "pvp": true,
       "border": {
         "world": "new_overworld_nether",
@@ -955,6 +964,7 @@
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
+      "koth_wg_mismatches": [],
       "pvp": true,
       "border": {
         "world": "new_overworld_the_end",
@@ -1014,5 +1024,13 @@
     ],
     "coverage": 0.8723,
     "stage_hits": "6/6"
+  },
+  "atlas_graph": {
+    "world": "dungeons3",
+    "nodes": 24,
+    "reachable_from_spawn": 24,
+    "stages": 6,
+    "asymmetric_links": [],
+    "unsafe_points": []
   }
 }
