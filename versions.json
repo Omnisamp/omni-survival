@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 33,
-  "current_version_label": "v0.33",
-  "overall": 47.8,
+  "current_version": 34,
+  "current_version_label": "v0.34",
+  "overall": 50.8,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": 98.0,
-    "ui_ux_cohesion": 84.0,
-    "gameplay_features": 61.5,
-    "security_anti_exploit": 64.5,
-    "stability_performance": -4.0
+    "map_architecture": 99.5,
+    "ui_ux_cohesion": 88.5,
+    "gameplay_features": 65.0,
+    "security_anti_exploit": 67.5,
+    "stability_performance": -1.5
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -2121,6 +2121,67 @@
         "malware_hits": 0,
         "tps": 10.8,
         "mem_avail_mb": 2667.0
+      }
+    },
+    {
+      "version": 34,
+      "label": "v0.34",
+      "timestamp_utc": "2026-12-17T23:53:10Z",
+      "summary": "map_: Sprint v0.34 completed 4 high-impact map and world architecture r | ui_u: Completed Sprint v0.34 UI/UX localization and OmniCrates UI synch | game: Sprint v0.34 completed: (1) Eliminated a live booster ID collisio | secu: Sprint v0.34 security hardening completed within owned scope: add | stab: Completed v0.34 surgical runtime stability and performance sprint",
+      "scores_before": {
+        "map_architecture": 98.0,
+        "ui_ux_cohesion": 84.0,
+        "gameplay_features": 61.5,
+        "security_anti_exploit": 64.5,
+        "stability_performance": -4.0
+      },
+      "scores_after": {
+        "map_architecture": 99.5,
+        "ui_ux_cohesion": 88.5,
+        "gameplay_features": 65.0,
+        "security_anti_exploit": 67.5,
+        "stability_performance": -1.5
+      },
+      "section_deltas": {
+        "map_architecture": 1.5,
+        "ui_ux_cohesion": 4.5,
+        "gameplay_features": 3.5,
+        "security_anti_exploit": 3.0,
+        "stability_performance": 2.5
+      },
+      "overall_before": 47.8,
+      "overall_after": 50.8,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 73.5
+      },
+      "agent_reports": {
+        "map_architecture": "Sprint v0.34 completed 4 high-impact map and world architecture refinements: (1) Sampled exact surface Y heights from dungeons3 Anvil .mca files (y=71-74) and added Stages 4-6 OmniKoth FarmZones (storm_spire, shadow_sanctum, void_pinnacle) plus verified vanilla mob pools (storm.yml, shadow.yml, void.yml), achieving complete 6-stage Atlas + FarmZone + WorldGuard parity across dungeons3; (2) Eliminated all placeholder example-* filenames in OmniKoth (renamed example-capture.yml -> arena-center.yml, example-score.yml -> north-clearing.yml, example-undead-mine.yml -> undead-mine.yml) and synchronized OmniKoth/schedulers.yml; (3) Aligned WorldGuard dungeons3 Stage 4-6 regions to exact sampled Y bounds under consistent farmzone_* IDs and added explicit use: allow flags to pvp/spawn_balcony, dungeons3/dungeon_spawn, and dungeons3/dungeon_npc_courtyard for uniform safe-zone UX; (4) Re-rendered gh-pages-repo/maps/dungeons3.png, pvp.png, and manifest.json with 0 total manifest violations and 0 out-of-bounds pins across all 10 worlds.",
+        "ui_ux_cohesion": "Completed Sprint v0.34 UI/UX localization and OmniCrates UI synchronization across 56 YAML files: (1) localized the entire zMenu MOCNAP hierarchy to English MILESTONES across all 23 Java inventories (zMenu/inventories/MILESTONES/milestones_*.yml with *tr -> *m tier suffixes), all 23 Bedrock mirror menus (zMenu/bedrock/MILESTONES_milestones_*.yml, also normalizing decorative Unicode bullets to ASCII hyphens), all 5 milestone pattern files, zMenu/inventories/milestones.yml, and zMenu/commands/commands.yml (primary /milestones command with /mocnap compatibility alias), verifying zero broken inventory, bedrock, or pattern fileName references; (2) synchronized OmniGuide/intro.yml (starter-key-command -> starter) and OmniGuide/tutorials/00_intro.yml (target: starter and English spawn crate instructions) with the newly renamed OmniCrates starter crate/key; (3) updated all 6 legacy Vietnamese crate block entries in OmniLookUP/lookup/blocks.yml to their clean English OmniCrates IDs (count, blood_fiend, knight, guardian, dungeon_abyssal_sea, dungeon_azure_sands). All 56 files passed yaml.safe_load.",
+        "gameplay_features": "Sprint v0.34 completed: (1) Eliminated a live booster ID collision and legacy brand file by removing duplicate OmniBooster/boosters/ledat-skills.yml (which collided with omni-skills.yml on id: ledat-skills-x2 and contained Vietnamese display text), leaving 13 unique clean boosters; (2) Cleaned all Vietnamese text and product keys across ExcellentShop live shops: translated all 78 Vietnamese crop item name/lore lines in n\u00f4ng_s\u1ea3n_custom.yml to English (0 Vietnamese lines remaining), renamed all 9 Vietnamese egg/nest keys in chicken_shop.yml to English (common_egg_i through celestial_egg_vi, golden_coral_nest), and renamed tr\u1ee9ng_th\u1ed1i to rotten_egg in mob_drops.yml; (3) Removed Vietnamese VND payment leakage (Nap Nhanh, VND, Tien game) from OmniStore/language/zh_CN/{gui,menus,messages}.yml and cleaned legacy LeDatCrops/LeDatSkills comments in OmniCrops/crops.yml and OmniSkills/config.yml; (4) Ran a full ExcellentShop pricing and vanilla crafting-arbitrage audit across all 11 shops, confirming 0 buy<=sell and 0 exploitable crafting-arbitrage loops. All modified YAML files were written atomically (nlink=1) and validated with yaml.safe_load.",
+        "security_anti_exploit": "Sprint v0.34 security hardening completed within owned scope: added 16 missing command-block rules in ExploitFixer/modules/command-blocker.yml covering Omni security plugin recon commands (/omnianticheat, /omniautocartguard, /omnispawneggguard, /omnikeepperworld, /omnivisionguard, /exploitfixer, /ef) and dangerous 1.21.x namespaced vanilla commands (/minecraft:execute, /minecraft:datapack, /minecraft:function, /minecraft:schedule, /minecraft:jfr, /minecraft:perf, /minecraft:debug, /minecraft:test, /minecraft:transfer *, /minecraft:dialog *, /minecraft:op, /minecraft:deop, deduplicated against existing entries); and enabled hard-checks.combat.cancel-confirmed-hit in OmniAnticheat/config.yml (paired with existing corroborate-grim: true and min-cancel-reach: 3.55) so confirmed combat reach cheats are actively mitigated before kick-vl. Both files passed yaml.safe_load validation with nlink=1 hardlink preservation and zero preserved credentials or LuckPerms groups modified.",
+        "stability_performance": "Completed v0.34 surgical runtime stability and performance sprint in owned scope: disabled LagFixer AFKOptimizer optimize_packets (removing unnecessary PacketEvents per-packet CPU overhead on a CPU-bound server while keeping hide_entities active), aligned WildStacker chunk-limits with LagFixer EntityLimiter (items 36->28, entities 20->16) and enabled WildStacker entities.fast-kill to skip stacked mob death tick overhead, enabled Purpur network.max-joins-per-second to guard against login bursts, and raised paper-global misc.region-file-cache-size from 24 to 64 to stop multi-world region file thrashing while keeping cache 4x below Paper default 256. Validated all 4 modified YAML files cleanly."
+      },
+      "critic_verdict": "v0.34 delivered concrete, verified on-disk progress across all five sections, led by UI/UX Cohesion (+4.5 to 88.5) removing the legacy MOCNAP directory across 53 zMenu MILESTONES files plus OmniGuide and OmniLookUP updates, and Map Architecture (+1.5 to 99.5, capped below 100.0 until full boot is clean) completing 6-stage dungeons3 FarmZone/WorldGuard parity and replacing all example-* OmniKoth configs. Gameplay Features (+3.5 to 65.0) updated ExcellentShop, OmniCrops, OmniSkills, and OmniStore but left a Vietnamese diacritic shop filename in ExcellentShop. Security (+3.0 to 67.5) tightened ExploitFixer command-blocker and OmniAnticheat. Stability & Performance (+2.5 to -1.5) tuned paper-global.yml, purpur.yml, LagFixer, and WildStacker, but still left LiteBans, OmniGiftCode, and OmniSignLink pointing at unreachable MySQL (7 non-LAN errors) with no fresh QA boot confirming TPS recovery from 10.80.",
+      "remaining_flaws": [
+        "Stability: LiteBans/config.yml (driver: MySQL), OmniGiftCode/config.yml (MySQL enabled: true despite supporting YAML storage when disabled), and OmniSignLink/config.yml remain untouched and still cause 7 non-exempted MySQL ERROR lines on boot; switch LiteBans to H2/SQLite, disable MySQL in OmniGiftCode, and disable or isolate OmniSignLink MySQL to eliminate non-LAN boot errors and connection-timeout stalls.",
+        "Stability: Latest boot log is unchanged with TPS=10.80 and 11 errors; run a fresh QA boot verification after fixing non-LAN MySQL configs to verify paper-global.yml, purpur.yml, LagFixer, and WildStacker tuning raises TPS to >= 19.0.",
+        "Gameplay: server/plugins/ExcellentShop/virtual_shop/shops/nong_san_custom file still uses a Vietnamese diacritic filename on disk (non-ASCII UTF-8 filename); rename it to an ASCII English filename (e.g. custom_crops.yml) and update all shop references.",
+        "Localization/Hygiene: OmniGiftCode/config.yml and OmniSignLink/config.yml still contain Vietnamese comments and non-ASCII Unicode box-drawing characters.",
+        "Verification: Newly updated zMenu MILESTONES menus (53 files), OmniKoth Stages 4-6 FarmZones and renamed koths, ExploitFixer command-blocker, and OmniAnticheat config have not yet been validated in a live server boot."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 11,
+        "warnings": 82,
+        "malware_hits": 0,
+        "tps": 10.8,
+        "mem_avail_mb": 2483.2
       }
     }
   ]

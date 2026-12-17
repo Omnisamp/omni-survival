@@ -318,7 +318,7 @@
     {
       "world": "dungeons3",
       "image": "dungeons3.png",
-      "image_bytes": 135681,
+      "image_bytes": 134426,
       "viewport": {
         "center_x": 0,
         "center_z": -24,
@@ -432,14 +432,29 @@
           "label": "F:ember_depths"
         },
         {
-          "x": -65,
-          "z": -143,
-          "label": "F:undead_mine"
+          "x": 194,
+          "z": 61,
+          "label": "F:shadow_sanctum"
+        },
+        {
+          "x": 51,
+          "z": 98,
+          "label": "F:storm_spire"
         },
         {
           "x": -55,
           "z": 158,
           "label": "F:sunken_tide"
+        },
+        {
+          "x": -65,
+          "z": -143,
+          "label": "F:undead_mine"
+        },
+        {
+          "x": 112,
+          "z": -86,
+          "label": "F:void_pinnacle"
         }
       ],
       "oos_labeled_pins": [],
@@ -481,21 +496,21 @@
           "max_z": 168
         },
         {
-          "name": "stage_storm_spire",
+          "name": "farmzone_storm_spire",
           "min_x": 41,
           "min_z": 88,
           "max_x": 61,
           "max_z": 108
         },
         {
-          "name": "stage_shadow_sanctum",
+          "name": "farmzone_shadow_sanctum",
           "min_x": 184,
           "min_z": 51,
           "max_x": 204,
           "max_z": 71
         },
         {
-          "name": "stage_void_pinnacle",
+          "name": "farmzone_void_pinnacle",
           "min_x": 102,
           "min_z": -96,
           "max_x": 122,
@@ -878,7 +893,7 @@
     {
       "world": "pvp",
       "image": "pvp.png",
-      "image_bytes": 24791,
+      "image_bytes": 24377,
       "viewport": {
         "center_x": 196,
         "center_z": 214,
@@ -959,12 +974,12 @@
         {
           "x": 211,
           "z": 214,
-          "label": "K:example-capture"
+          "label": "K:arena-center"
         },
         {
           "x": 211,
           "z": 200,
-          "label": "K:example-score"
+          "label": "K:north-clearing"
         }
       ],
       "oos_labeled_pins": [],
