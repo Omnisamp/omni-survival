@@ -7,16 +7,25 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #F4F4F6; color: #111111; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; padding: 24px; }
-  .wrap { max-width: 1200px; margin: 0 auto; display: grid; gap: 16px; }
+  .wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 16px; }
   .card { background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 10px; padding: 18px 20px; }
   h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
   .sub { color: #666666; font-size: 13px; margin-top: 4px; }
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .tab { background: #FFFFFF; color: #111111; border: 1px solid #D4D7DF; border-radius: 6px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
   .tab.active { background: #111111; color: #FFFFFF; border-color: #111111; }
-  .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: start; }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-  .map-frame img { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid #E2E4E9; background: #111111; }
+  .grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-size: 12px; color: #555555; }
+  .toggles { display: flex; gap: 14px; }
+  .toggles label { display: flex; align-items: center; gap: 5px; cursor: pointer; user-select: none; }
+  .map-stage { position: relative; width: 100%; border-radius: 6px; overflow: hidden; border: 1px solid #E2E4E9; background: #111111; }
+  .map-stage img { width: 100%; height: auto; display: block; }
+  .map-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: auto; }
+  .pin-dot { cursor: pointer; transition: r 0.12s ease; }
+  .wg-box { cursor: pointer; fill: rgba(37, 99, 235, 0.08); stroke: #2563EB; stroke-width: 1.6; stroke-dasharray: 4 3; }
+  .wg-box.hl { fill: rgba(37, 99, 235, 0.24); stroke: #1D4ED8; stroke-width: 2.5; stroke-dasharray: none; }
+  .tip { margin-top: 8px; font-size: 12px; color: #333333; min-height: 18px; }
   .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
   .stat { background: #F4F4F6; border: 1px solid #E2E4E9; border-radius: 6px; padding: 10px 12px; }
   .stat .k { font-size: 11px; color: #666666; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -25,6 +34,8 @@
   table { width: 100%; border-collapse: collapse; font-size: 12px; }
   th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #ECEEF2; }
   th { color: #666666; font-weight: 600; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover, tbody tr.hl { background: #F4F4F6; }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
   .ok { color: #166534; font-weight: 600; }
   .warn { color: #991B1B; font-weight: 600; }
@@ -38,8 +49,19 @@
     <div class="tabs" id="tabs"></div>
   </div>
   <div class="grid">
-    <div class="card map-frame">
-      <img id="map-img" alt="World map render">
+    <div class="card">
+      <div class="toolbar">
+        <div class="toggles">
+          <label><input type="checkbox" id="chk-pins" checked onchange="renderOverlay()"> Interactive Pin Dots</label>
+          <label><input type="checkbox" id="chk-wg" checked onchange="renderOverlay()"> WG Region Boxes</label>
+        </div>
+        <span class="mono" id="cursor-coords">Hover map to inspect coordinates</span>
+      </div>
+      <div class="map-stage">
+        <img id="map-img" alt="World map render">
+        <svg id="map-overlay" viewBox="0 0 640 480" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="tip mono" id="tip">Select or hover a pin dot or table row to highlight its position.</div>
     </div>
     <div class="card">
       <div class="meta-grid" id="meta"></div>
@@ -52,33 +74,120 @@
 </div>
 <script>
 let DATA = null;
+let CUR = null;
+let HL = null;
+
 function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+function project(w, x, z) {
+  const span = Math.max(1, w.viewport.max_x - w.viewport.min_x);
+  return {
+    px: ((x - w.viewport.min_x) / span) * 640,
+    py: ((z - w.viewport.min_z) / span) * 452
+  };
+}
+function pinColor(label) {
+  if (label.startsWith('W:')) return '#EF4444';
+  if (label.startsWith('S:')) return '#F59E0B';
+  if (label.startsWith('K:')) return '#16A34A';
+  if (label.startsWith('F:')) return '#9333EA';
+  if (label.startsWith('P:')) return '#C026D3';
+  if (label.startsWith('A:')) return '#0EA5E9';
+  return '#EA580C';
+}
+function setHighlight(kind, index, text) {
+  HL = kind ? { kind, index } : null;
+  document.getElementById('tip').textContent = text || 'Select or hover a pin dot or table row to highlight its position.';
+  document.querySelectorAll('#pins tr').forEach((tr, i) => tr.classList.toggle('hl', HL && HL.kind === 'pin' && HL.index === i));
+  document.querySelectorAll('#regions tr').forEach((tr, i) => tr.classList.toggle('hl', HL && HL.kind === 'wg' && HL.index === i));
+  renderOverlay();
+}
+function renderOverlay() {
+  if (!CUR) return;
+  const svg = document.getElementById('map-overlay');
+  const showPins = document.getElementById('chk-pins').checked;
+  const showWg = document.getElementById('chk-wg').checked;
+  const parts = [];
+  if (showWg) {
+    (CUR.wg_regions || []).forEach((r, i) => {
+      const p0 = project(CUR, r.min_x, r.min_z);
+      const p1 = project(CUR, r.max_x, r.max_z);
+      const x = Math.max(0, Math.min(640, Math.min(p0.px, p1.px)));
+      const y = Math.max(0, Math.min(452, Math.min(p0.py, p1.py)));
+      const w = Math.max(2, Math.min(640, Math.max(p0.px, p1.px)) - x);
+      const h = Math.max(2, Math.min(452, Math.max(p0.py, p1.py)) - y);
+      const cls = (HL && HL.kind === 'wg' && HL.index === i) ? 'wg-box hl' : 'wg-box';
+      const info = `Region ${r.name} | X:[${r.min_x}..${r.max_x}] Z:[${r.min_z}..${r.max_z}]`;
+      parts.push(`<rect class="${cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" data-kind="wg" data-idx="${i}" data-info="${esc(info)}"></rect>`);
+    });
+  }
+  if (showPins) {
+    (CUR.pins || []).forEach((p, i) => {
+      const pt = project(CUR, p.x, p.z);
+      const active = HL && HL.kind === 'pin' && HL.index === i;
+      const rad = active ? 8 : 5;
+      const col = pinColor(p.label);
+      const info = `Pin ${p.label} | X:${p.x} Z:${p.z}`;
+      if (active) {
+        parts.push(`<circle cx="${pt.px.toFixed(1)}" cy="${pt.py.toFixed(1)}" r="13" fill="none" stroke="#FFFFFF" stroke-width="2"></circle>`);
+      }
+      parts.push(`<circle class="pin-dot" cx="${pt.px.toFixed(1)}" cy="${pt.py.toFixed(1)}" r="${rad}" fill="${col}" stroke="#FFFFFF" stroke-width="1.6" data-kind="pin" data-idx="${i}" data-info="${esc(info)}"></circle>`);
+    });
+  }
+  svg.innerHTML = parts.join('');
+}
 function selectWorld(name) {
-  const w = DATA.worlds.find(x => x.world === name) || DATA.worlds[0];
-  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.world === w.world));
+  CUR = DATA.worlds.find(x => x.world === name) || DATA.worlds[0];
+  HL = null;
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.world === CUR.world));
   const img = document.getElementById('map-img');
-  img.src = w.image;
-  img.alt = w.world + ' top-down map';
-  const sp = w.spawn ? `${Math.round(w.spawn.x)}, ${Math.round(w.spawn.y)}, ${Math.round(w.spawn.z)}` : 'n/a';
-  const b = w.border ? `(${w.border.centerX}, ${w.border.centerZ}) r=${w.border.radiusX}x${w.border.radiusZ}` : 'none';
-  const vp = `[${w.viewport.min_x}..${w.viewport.max_x}], [${w.viewport.min_z}..${w.viewport.max_z}]`;
-  const viol = (w.border_violations || []).length + (w.oos_labeled_pins || []).length + (w.oos_unlabeled_npc_pins || 0);
+  img.src = CUR.image;
+  img.alt = CUR.world + ' top-down map';
+  const sp = CUR.spawn ? `${Math.round(CUR.spawn.x)}, ${Math.round(CUR.spawn.y)}, ${Math.round(CUR.spawn.z)}` : 'n/a';
+  const b = CUR.border ? `(${CUR.border.centerX}, ${CUR.border.centerZ}) r=${CUR.border.radiusX}x${CUR.border.radiusZ}` : 'none';
+  const vp = `[${CUR.viewport.min_x}..${CUR.viewport.max_x}], [${CUR.viewport.min_z}..${CUR.viewport.max_z}]`;
+  const viol = (CUR.border_violations || []).length + (CUR.oos_labeled_pins || []).length + (CUR.oos_unlabeled_npc_pins || 0);
   document.getElementById('meta').innerHTML = `
-    <div class="stat"><div class="k">World</div><div class="v">${esc(w.world)}</div></div>
+    <div class="stat"><div class="k">World</div><div class="v">${esc(CUR.world)}</div></div>
     <div class="stat"><div class="k">Spawn (X, Y, Z)</div><div class="v mono">${esc(sp)}</div></div>
     <div class="stat"><div class="k">ChunkyBorder</div><div class="v mono">${esc(b)}</div></div>
-    <div class="stat"><div class="k">PvP / Audit</div><div class="v">${w.pvp ? 'Enabled' : 'Disabled'} / <span class="${viol === 0 ? 'ok' : 'warn'}">${viol === 0 ? '0 Issues' : viol + ' Issues'}</span></div></div>
+    <div class="stat"><div class="k">PvP / Audit</div><div class="v">${CUR.pvp ? 'Enabled' : 'Disabled'} / <span class="${viol === 0 ? 'ok' : 'warn'}">${viol === 0 ? '0 Issues' : viol + ' Issues'}</span></div></div>
     <div class="stat" style="grid-column: span 2;"><div class="k">Map Viewport</div><div class="v mono">${esc(vp)}</div></div>
   `;
-  document.getElementById('pins').innerHTML = (w.pins || []).map(p =>
-    `<tr><td>${esc(p.label)}</td><td class="mono">${p.x}</td><td class="mono">${p.z}</td></tr>`
+  document.getElementById('pins').innerHTML = (CUR.pins || []).map((p, i) =>
+    `<tr onmouseenter="setHighlight('pin', ${i}, 'Pin ${esc(p.label)} | X:${p.x} Z:${p.z}')" onclick="setHighlight('pin', ${i}, 'Pin ${esc(p.label)} | X:${p.x} Z:${p.z}')"><td>${esc(p.label)}</td><td class="mono">${p.x}</td><td class="mono">${p.z}</td></tr>`
   ).join('') || '<tr><td colspan="3">No labeled pins</td></tr>';
-  document.getElementById('regions').innerHTML = (w.wg_regions || []).map(r =>
-    `<tr><td>${esc(r.name)}</td><td class="mono">[${r.min_x}..${r.max_x}], [${r.min_z}..${r.max_z}]</td></tr>`
+  document.getElementById('regions').innerHTML = (CUR.wg_regions || []).map((r, i) =>
+    `<tr onmouseenter="setHighlight('wg', ${i}, 'Region ${esc(r.name)} | X:[${r.min_x}..${r.max_x}] Z:[${r.min_z}..${r.max_z}]')" onclick="setHighlight('wg', ${i}, 'Region ${esc(r.name)} | X:[${r.min_x}..${r.max_x}] Z:[${r.min_z}..${r.max_z}]')"><td>${esc(r.name)}</td><td class="mono">[${r.min_x}..${r.max_x}], [${r.min_z}..${r.max_z}]</td></tr>`
   ).join('') || '<tr><td colspan="2">Global only</td></tr>';
+  document.getElementById('tip').textContent = 'Select or hover a pin dot or table row to highlight its position.';
+  renderOverlay();
 }
+document.getElementById('map-overlay').addEventListener('mousemove', e => {
+  if (!CUR) return;
+  const rect = e.currentTarget.getBoundingClientRect();
+  const sx = ((e.clientX - rect.left) / rect.width) * 640;
+  const sy = ((e.clientY - rect.top) / rect.height) * 480;
+  if (sy <= 452) {
+    const span = CUR.viewport.max_x - CUR.viewport.min_x;
+    const wx = Math.round(CUR.viewport.min_x + (sx / 640) * span);
+    const wz = Math.round(CUR.viewport.min_z + (sy / 452) * span);
+    document.getElementById('cursor-coords').textContent = `X: ${wx}, Z: ${wz}`;
+  }
+  const el = e.target;
+  if (el && el.dataset && el.dataset.kind) {
+    setHighlight(el.dataset.kind, Number(el.dataset.idx), el.dataset.info);
+  }
+});
+document.getElementById('map-overlay').addEventListener('click', e => {
+  const el = e.target;
+  if (el && el.dataset && el.dataset.kind) {
+    setHighlight(el.dataset.kind, Number(el.dataset.idx), el.dataset.info);
+  } else {
+    setHighlight(null, -1, '');
+  }
+});
 fetch('manifest.json').then(r => r.json()).then(d => {
   DATA = d;
   const totalPins = d.worlds.reduce((a, w) => a + (w.pins || []).length, 0);

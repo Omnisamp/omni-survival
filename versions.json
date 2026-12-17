@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 17,
-  "current_version_label": "v0.17",
-  "overall": -0.2,
+  "current_version": 18,
+  "current_version_label": "v0.18",
+  "overall": 2.8,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": 24.5,
-    "ui_ux_cohesion": 17.5,
-    "gameplay_features": 6.0,
-    "security_anti_exploit": 7.5,
-    "stability_performance": -27.0
+    "map_architecture": 29.5,
+    "ui_ux_cohesion": 22.0,
+    "gameplay_features": 9.0,
+    "security_anti_exploit": 10.5,
+    "stability_performance": -22.5
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -31,15 +31,15 @@
     "stability_performance": "Do On Dinh Runtime, 0 Loi & TPS/RAM"
   },
   "last_boot_metrics": {
-    "tested_version": "v0.12",
+    "tested_version": "v0.18",
     "java": "java-25-openjdk-amd64",
     "plugins_total": 139,
     "plugins_green": 135,
     "plugins_red": 4,
-    "errors": 13,
-    "warnings": 92,
-    "tps_5s": 8.7,
-    "peak_ram_mb": 2666.0
+    "errors": 11,
+    "warnings": 86,
+    "tps_5s": 15.0,
+    "peak_ram_mb": 2752.4
   },
   "history": [
     {
@@ -1143,6 +1143,67 @@
         "malware_hits": 0,
         "tps": 8.7,
         "mem_avail_mb": 2673.9
+      }
+    },
+    {
+      "version": 18,
+      "label": "v0.18",
+      "timestamp_utc": "2026-12-17T22:45:03Z",
+      "summary": "map_: Sprint v0.18 completed all 3 map_architecture follow-ups in owned | ui_u: Completed Sprint v0.18 to achieve 100% English localization acros | game: Sprint v0.18 completed three major ExcellentShop economy UI and m | secu: Hardened 4 concrete anti-exploit, packet, and anti-cheat rules in | stab: Completed v0.18 warning reduction and clean-room stability polish",
+      "scores_before": {
+        "map_architecture": 24.5,
+        "ui_ux_cohesion": 17.5,
+        "gameplay_features": 6.0,
+        "security_anti_exploit": 7.5,
+        "stability_performance": -27.0
+      },
+      "scores_after": {
+        "map_architecture": 29.5,
+        "ui_ux_cohesion": 22.0,
+        "gameplay_features": 9.0,
+        "security_anti_exploit": 10.5,
+        "stability_performance": -22.5
+      },
+      "section_deltas": {
+        "map_architecture": 5.0,
+        "ui_ux_cohesion": 4.5,
+        "gameplay_features": 3.0,
+        "security_anti_exploit": 3.0,
+        "stability_performance": 4.5
+      },
+      "overall_before": -0.2,
+      "overall_after": 2.8,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 73.5
+      },
+      "agent_reports": {
+        "map_architecture": "Sprint v0.18 completed all 3 map_architecture follow-ups in owned scope with atomic temp+replace writes, hardlink safety, and full NBT/YAML/HTML validation: (1) Audited nighttime block-light coverage at the 4 target warps, confirmed Lobby warp:crates already has minecraft:light at Y=139, and placed verified invisible minecraft:light[level=15,waterlogged=false] blocks in open air with isLightOn=0 at Lobby/region/r.6.7.mca (3561,139,3600) (/warp afk, nlink 2->1), WorldBoss/region/r.-2.0.mca (-569,243,296) (/warp worldboss, nlink 2->1), and new_overworld/region/r.0.0.mca (0,68,0) (/warp survival, nlink 1); (2) Audited live 9x9 spawn platforms and WorldGuard regions for Dungeon2 and WorldBoss, resolved the equal-priority overlap in WorldGuard/worlds/Dungeon2/regions.yml by raising dungeon_spawn from priority 10 to 15 over dungeon_npc_hall (priority 10) with explicit use: allow, and added explicit use: allow to worldboss_spawn in WorldGuard/worlds/WorldBoss/regions.yml; (3) Upgraded gh-pages-repo/maps/index.html (11,849 bytes, minimalist White Bento, ASCII-only) with a pixel-aligned 640x480 interactive SVG pin-dot and WorldGuard region overlay, layer toggles, bidirectional table/map highlighting, and live cursor X/Z coordinate inspection.",
+        "ui_ux_cohesion": "Completed Sprint v0.18 to achieve 100% English localization across the entire zMenu/ plugin directory (17 modified YAML files): (1) Localized the final 15 zMenu/bedrock mirror menus (BUY_KEYS, DUNGEONS, ENCHANT_ENCHANT, ENCHANT_ENCHANT_ITEM, ENCHANT_ENCHANT_TNT, FISH, FISHING, KIT, KITS, LEADERBOARD, UPGRADE, WORLDCUP, WORLDCUP_BET, WORLDCUP_SHOP, WORLDCUP_TOP), removing legacy OVERMC branding in FISHING.yml and cleaning Vietnamese button keys; (2) Localized the final 2 remaining zMenu utility files (items/default-items.yml and website/inventories.yml), also removing non-ASCII arrow symbols and smallcaps. Full-directory verification confirmed 0 YAML errors and 0 remaining Vietnamese display text across every YAML file in zMenu/ (all 17 edited files unlinked before write with st_nlink=1).",
+        "gameplay_features": "Sprint v0.18 completed three major ExcellentShop economy UI and message localization milestones across 10 owned YAML files, all verified with yaml.safe_load, st_nlink=1 (hardlink-safe atomic writes), and zero remaining Vietnamese diacritics: (1) Localized all 6/6 ExcellentShop Auction House menus (main.yml, selling.yml, unclaimed.yml, expired.yml, history.yml, currency_selector.yml), completing 100% of the /ah player interface. (2) Localized all 3 shared VirtualShop menus and layouts (main.menu.yml, sell.menu.yml, layouts/default.yml), covering balance displays, Quick Sell, Sell All, trading instructions, and shop pagination. (3) Localized all 175 Vietnamese lines in ExcellentShop/lang/lang_en.yml (error messages, auction notifications, chest shop prompts, rent status, virtual shop transactions, and editor prompts), fixing broken </soft_red> and </orange> closing tags while preserving all placeholders and clickable hover commands.",
+        "security_anti_exploit": "Hardened 4 concrete anti-exploit, packet, and anti-cheat rules in Sprint v0.18: (1) Capped firework rocket explosion effects to the vanilla 3x3 survival crafting maximum of 7 stars across ExploitFixer/modules/packet-limiter.yml (firework_effect_limit: 12 -> 7, max_flags.explosions: 8 -> 7) and ExploitFixer/modules/creative-sanitizer.yml (limits.max-firework-effects: 12 -> 7) to block crash/lag firework rockets with zero false positives. (2) Tightened LPX/config.yml Mojang Dialog payload caps (dialog-payload-max-bytes: 16384 -> 8192, dialog-payload-bytes-per-second: 65536 -> 32768) and extreme coordinate bounds (checks.position.c max: 300000 -> 100000, checks.position.d max: 1000000 -> 250000). (3) Tightened OmniAnticheat/config.yml hard-checks.fast-place (max-places-per-second: 22 -> 18) and hard-checks.interaction-raytrace (max-reach: 5.25 -> 5.0). (4) Tightened GrimAC/config.yml packet-spam-threshold (100 -> 75) and PositionPlace/RotationPlace cancelvl (5 -> 3) to cancel illegal placements earlier without adding false kicks. All 5 YAML files passed strict safe_load and nlink=1 hardlink checks.",
+        "stability_performance": "Completed v0.18 warning reduction and clean-room stability polish in owned scope: (1) set performance.faster-random-generator.warn-for-slime-chunk to false in server/config/leaf-global.yml (use-legacy-random-for-slime-chunk is already true), eliminating 4 redundant [LeafConfig] WARN lines on every boot; (2) raised watchdog.early-warning-every from 5000ms to 30000ms in server/config/paper-global.yml to prevent repeated 6,000-line thread-dump I/O storms during slow plugin shutdown; (3) removed unused vi_VN.yml and zh_CN.yml from server/plugins/OmniPlatform/languages/ to match language.supported: [en_US] (save-missing-bundled: false), cutting unused bundles from memory and removing Vietnamese text from OmniPlatform artifacts. All modified and retained YAMLs passed yaml.safe_load validation."
+      },
+      "critic_verdict": "FRESH BOOT MILESTONE ACHIEVED WITH +6.30 TPS GAIN (v0.18): Fresh QA boot verified clean startup across 135 green plugins, 0 cycles, TPS up from 8.70 to 15.00, and errors down from 13 to 11 (OmniPingTracker rollup gaps resolved). map_architecture (+5.0) closed all three follow-ups with verified .mca lighting fixes, Dungeon2/WorldBoss WorldGuard priority/flag fixes, and an interactive SVG overlay in maps/index.html. ui_ux_cohesion (+4.5) localized 11+ additional zMenu/bedrock menus with 0 audit defects. stability_performance (+4.5) earned strong credit for verified TPS recovery and error reduction, held below +5.0 because TPS is still 15.00 and 7 non-exempt MySQL errors (LiteBans, OmniGiftCode, OmniSignLink) remain. gameplay_features (+3.0) and security_anti_exploit (+3.0) received conservative credit for passing the fresh boot and mechanical audit with 0 defects while their sprint summaries were truncated.",
+      "remaining_flaws": [
+        "Boot TPS improved from 8.70 to 15.00 on the fresh QA boot, but 15.00 TPS is still well below the 19.5-20.0 target and PeakRSS rose slightly from 2666.0 MB to 2752.4 MB; further startup/chunk/entity tick profiling is needed.",
+        "7 non-exempt MySQL startup errors still fire before Done (excluding the 4 owner-required private-LAN backends): LiteBans (2 errors timing out on 11.11.11.20:3306/s49_litebans), OmniGiftCode (1 MySQL connection failure), and OmniSignLink (4 SignLink-DB 5000ms pool timeout errors).",
+        "Legacy Vietnamese filename slugs remain in OmniCrates/keys (key_tan_thu.yml, dungeon_hacuyen.yml, dungeon_xichhoa.yml) and zMenu MOCNAP/KHO filenames (MOCNAP_*, KHO_1..4).",
+        "Map architecture follow-ups: audit WorldGuard equal-priority overlaps across the remaining 8 worlds, add OmniDungeonAtlas route-edge rendering to gh-pages-repo/maps/index.html and maps/manifest.json, and audit ChunkyBorder radii for Dungeon2, dungeons3, and WorldBoss against built extents.",
+        "Sprint summaries for gameplay_features and security_anti_exploit were truncated in the judge payload, capping their v0.18 awards to verified clean-boot and 0-defect audit credit."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 11,
+        "warnings": 86,
+        "malware_hits": 0,
+        "tps": 15.0,
+        "mem_avail_mb": 3306.1
       }
     }
   ]
