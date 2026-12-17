@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 16,
-  "current_version_label": "v0.16",
-  "overall": -3.2,
+  "current_version": 17,
+  "current_version_label": "v0.17",
+  "overall": -0.2,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": 19.5,
-    "ui_ux_cohesion": 12.5,
-    "gameplay_features": 1.5,
-    "security_anti_exploit": 3.0,
-    "stability_performance": -28.5
+    "map_architecture": 24.5,
+    "ui_ux_cohesion": 17.5,
+    "gameplay_features": 6.0,
+    "security_anti_exploit": 7.5,
+    "stability_performance": -27.0
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -1083,6 +1083,66 @@
         "malware_hits": 0,
         "tps": 8.7,
         "mem_avail_mb": 2500.2
+      }
+    },
+    {
+      "version": 17,
+      "label": "v0.17",
+      "timestamp_utc": "2026-12-17T22:39:01Z",
+      "summary": "map_: Sprint v0.17 completed all 3 map_architecture follow-ups in owned | ui_u: Completed Sprint v0.17 Bedrock-Java UI parity localization across | game: Sprint v0.17 delivered five concrete gameplay, brand-cleanup, and | secu: Hardened 4 packet-defense and anti-cheat rules in Sprint v0.17: ( | stab: Completed v0.17 runtime stability and cache/thread tuning in owne",
+      "scores_before": {
+        "map_architecture": 19.5,
+        "ui_ux_cohesion": 12.5,
+        "gameplay_features": 1.5,
+        "security_anti_exploit": 3.0,
+        "stability_performance": -28.5
+      },
+      "scores_after": {
+        "map_architecture": 24.5,
+        "ui_ux_cohesion": 17.5,
+        "gameplay_features": 6.0,
+        "security_anti_exploit": 7.5,
+        "stability_performance": -27.0
+      },
+      "section_deltas": {
+        "map_architecture": 5.0,
+        "ui_ux_cohesion": 5.0,
+        "gameplay_features": 4.5,
+        "security_anti_exploit": 4.5,
+        "stability_performance": 1.5
+      },
+      "overall_before": -3.2,
+      "overall_after": -0.2,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 70.5
+      },
+      "agent_reports": {
+        "map_architecture": "Sprint v0.17 completed all 3 map_architecture follow-ups in owned scope with atomic temp+replace writes and full verification: (1) Ran a low-RAM live .mca lighting audit across all 28 warps, portals, KOTH pads, and dungeon stages; verified pvp KOTH pads already have floor light emitters (ochre_froglight and sea_lantern with isLightOn=0) and fixed the 2 unlit locations by placing invisible minecraft:light[level=15,waterlogged=false] blocks in verified open air at afk/region/r.0.-1.mca (0,85,-4) (/warp afktown, previously BL=0 SL=6) and dungeons3/region/r.0.-1.mca (112,75,-87) (stage:dungeon_6, previously BL=0), with immediate Anvil NBT read-back verification and zero hand-built block modifications; (2) Audited live built-chunk extents for afk, wedding_map, WorldBoss, pvp, and Dungeon2, confirmed afk r=512 is optimal, tightened pvp ChunkyBorder from (192,215) r=140 to (192,208) r=(80,84), and centered wedding_map on /warp wedding at (1595,1454) r=(320,320); (3) Built the minimalist White Bento interactive map explorer at gh-pages-repo/maps/index.html consuming maps/manifest.json and regenerated gh-pages-repo/maps/manifest.json confirming 10 worlds, 0 OOS pins, and 0 ChunkyBorder violations.",
+        "ui_ux_cohesion": "Completed Sprint v0.17 Bedrock-Java UI parity localization across 20 zMenu/bedrock YAML files: (1) Fully localized all critic-flagged Bedrock menus including PLAYTIME_playtime_rewards.yml, CLAIM.yml, KHO_1.yml through KHO_4.yml, SHOP.yml, BUYSHOP.yml, SELLSHOP.yml, and CSHOP.yml (removing emojis, status icons, Vietnamese titles/lore/chat messages, and localized claim button keys while preserving functional EconomyShopGUI command IDs); (2) Fully localized 10 additional Bedrock utility and dungeon menus (DUNGEON_CRATE_1 through 5, ACTIVITY, TOWNY_FLIGHT, STAFF, SHOPCHICKEN, and REPAIR). All 20 modified files were unlinked before writing (st_nlink=1), validated with yaml.safe_load, and verified to contain zero Vietnamese display text.",
+        "gameplay_features": "Sprint v0.17 delivered five concrete gameplay, brand-cleanup, and economy UI upgrades across 7 owned YAML files (plus removal of legacy ledat-skills.yml), all verified with yaml.safe_load, st_nlink=1 (hardlink-safe atomic writes), and zero remaining Vietnamese diacritics: (1) Renamed OmniBooster/boosters/ledat-skills.yml to OmniBooster/boosters/omni-skills.yml and unlinked the legacy filename after confirming external plugins reference only the internal booster id ledat-skills-x2 and hook key LEDAT_SKILLS_XP. (2) Localized all 84 Vietnamese lines in OmniSkills/config.yml (ActionBar lock comments, Gem Board bonuses and tooltips, Gem Bag GUI), fixed malformed MiniMessage closing tags, and corrected misleading click lore on the Empty Gem Bag slot, completing 100% of OmniSkills configs. (3) Localized ExcellentShop/auction/settings.yml (container preview title) and all 9 category names in ExcellentShop/auction/categories.yml. (4) Localized ExcellentShop/menu/purchase_option.yml and ExcellentShop/menu/product_carts/default.yml (shared Buy/Sell and Shopping Cart UIs). (5) Localized all 13 OmniCrops seed SNBT item names and lore in ExcellentShop/virtual_shop/shops/crop_shop.yml while preserving all PublicBukkitValues crop IDs and player-head textures.",
+        "security_anti_exploit": "Hardened 4 packet-defense and anti-cheat rules in Sprint v0.17: (1) Removed legacy PacketPlayInSetCreativeSlot from ExploitFixer/modules/packet-funnel.yml whitelist and added 12 missing 1.21 modern Serverbound* packet multipliers (ServerboundEditBookPacket: 4.5, ServerboundSignUpdatePacket: 5.0, ServerboundAutoRecipePacket: 2.0, ServerboundRenameItemPacket: 1.0, ServerboundSelectTradePacket: 0.5, ServerboundBundleItemSelectedPacket: 0.5, ServerboundCustomClickActionPacket: 0.5, and 5 operator block/jigsaw/minecart packets at 5.0) so modern packets no longer fall back to Default 0.01. (2) Added ServerboundCustomClickActionPacket (100ms) to ExploitFixer/modules/packet-filter.yml to rate-limit 1.21.6+ Mojang Dialog click floods. (3) Tightened GrimAC/punishments.yml Hitboxes kick threshold from 120:0 to 60:0 to align with Knockback/WallHit/EntityPierce while preserving ample lag headroom. (4) Aligned LPX/config.yml checks.flood.a max from 1100 to 1000 and tightened checks.flood.b TAB_COMPLETE (max 6/100ms -> 5/250ms) and CRAFT_RECIPE_REQUEST (max 15/1000ms -> 8/1000ms). All 4 YAML files passed safe_load and nlink=1 hardlink checks.",
+        "stability_performance": "Completed v0.17 runtime stability and cache/thread tuning in owned scope: (1) aligned OmniPlatform database.query executor (core-threads 1->2, max-threads 2->4, slow-query-warn-ms 250->1000) and database.safety.borrow-acquire-timeout-ms (250->1000) with the storage pool, and expanded profiles.maximum-cache-size from 128 to 512; (2) raised leaf-global.yml async-pathfinding.max-threads from 1 to 2 (matching paper-global worker-threads on the 12C/24T Ryzen 9 9900X host) to prevent main-thread CALLER_RUNS fallback during pathfinding bursts; (3) raised spigot.yml settings.user-cache-size from 128 to 1000 (with save-user-cache-on-stop-only: true) to eliminate offline UUID cache eviction misses across claim, warp, and economy plugins. All 3 modified YAMLs passed yaml.safe_load validation."
+      },
+      "critic_verdict": "STRONG DELIVERY IN FOUR DOMAINS, DIMINISHING CREDIT FOR UNVERIFIED STABILITY TUNING (v0.17): map_architecture (+5.0) closed all three follow-ups with surgical .mca lighting fixes, tightened pvp/wedding_map ChunkyBorders, and the White Bento maps/index.html explorer. ui_ux_cohesion (+5.0) localized 20 zMenu/bedrock menus matching the flagged backlog. gameplay_features (+4.5) eliminated the ledat-skills.yml brand trace (migrated to omni-skills.yml) and updated OmniSkills and 5 ExcellentShop configs. security_anti_exploit (+4.5) hardened ExploitFixer packet-filter/packet-funnel, GrimAC punishments, and LPX. stability_performance earned only +1.5 for spigot.yml, leaf-global.yml, and OmniPlatform/config.yml edits because the boot report is 1324s stale at 8.70 TPS and non-exempt MySQL configs (LiteBans, OmniGiftCode, OmniSignLink) remain untouched.",
+      "remaining_flaws": [
+        "Boot QA report is now 1324s stale across four consecutive sprints (v0.14-v0.17), still showing TPS 8.70, 4 RED plugins, and 13 errors; all spigot.yml, purpur.yml, leaf-global.yml, paper-global.yml, paper-world-defaults.yml, LagFixer, and OmniPlatform tuning remains unverified at runtime.",
+        "Non-exempt MySQL failure configs remain untouched for a fourth straight sprint: LiteBans/config.yml, OmniGiftCode/config.yml, and OmniSignLink/config.yml still fail on boot outside the 4 owner-required private-LAN backends (OmniFunnel, OmniNetworkBackend, OmniTopupBackend, OmniVoteBackend).",
+        "Legacy Vietnamese filename slugs remain in OmniCrates/keys (key_tan_thu.yml, dungeon_hacuyen.yml, dungeon_xichhoa.yml) and zMenu MOCNAP/KHO filenames (MOCNAP_*, KHO_1..4), even though OmniBooster/boosters/ledat-skills.yml was cleanly migrated to omni-skills.yml.",
+        "Map architecture follow-ups: audit nighttime block-light coverage at Lobby warp:crates, Lobby warp:afk, WorldBoss warp:worldboss, and new_overworld warp:survival; audit Dungeon2 and WorldBoss WorldGuard sub-regions and spawn safety rails; add interactive pin-dot overlay to gh-pages-repo/maps/index.html."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 13,
+        "warnings": 92,
+        "malware_hits": 0,
+        "tps": 8.7,
+        "mem_avail_mb": 2673.9
       }
     }
   ]
