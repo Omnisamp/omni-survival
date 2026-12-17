@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 9,
-  "current_version_label": "v0.09",
-  "overall": -24.2,
+  "current_version": 10,
+  "current_version_label": "v0.10",
+  "overall": -21.2,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": -13.0,
-    "ui_ux_cohesion": -17.5,
-    "gameplay_features": -17.5,
-    "security_anti_exploit": -20.5,
-    "stability_performance": -39.5
+    "map_architecture": -8.5,
+    "ui_ux_cohesion": -14.0,
+    "gameplay_features": -20.0,
+    "security_anti_exploit": -17.5,
+    "stability_performance": -37.5
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -31,15 +31,15 @@
     "stability_performance": "Do On Dinh Runtime, 0 Loi & TPS/RAM"
   },
   "last_boot_metrics": {
-    "tested_version": "v0.06",
+    "tested_version": "v0.10",
     "java": "java-25-openjdk-amd64",
-    "plugins_total": 0,
-    "plugins_green": 0,
-    "plugins_red": 0,
-    "errors": 0,
-    "warnings": 9,
-    "tps_5s": 0.0,
-    "peak_ram_mb": 1788.2
+    "plugins_total": 139,
+    "plugins_green": 133,
+    "plugins_red": 6,
+    "errors": 13,
+    "warnings": 84,
+    "tps_5s": 13.9,
+    "peak_ram_mb": 2678.7
   },
   "history": [
     {
@@ -656,6 +656,67 @@
         "malware_hits": 0,
         "tps": 0.0,
         "mem_avail_mb": 1674.8
+      }
+    },
+    {
+      "version": 10,
+      "label": "v0.10",
+      "timestamp_utc": "2026-12-17T22:02:01Z",
+      "summary": "map_: Completed Sprint v0.10 surgical pass within owned scope (3 tool c | ui_u: Sprint v0.10 completed a full localization, debranding, and MiniM | game: Completed Sprint v0.10 crate compatibility audit, fishing rarity  | secu: Sprint v0.10 hardened 4 owned security plugins with zero audit de | stab: Updated tools/rebrand_jars.py to sanitize legacy -ledat version s",
+      "scores_before": {
+        "map_architecture": -13.0,
+        "ui_ux_cohesion": -17.5,
+        "gameplay_features": -17.5,
+        "security_anti_exploit": -20.5,
+        "stability_performance": -39.5
+      },
+      "scores_after": {
+        "map_architecture": -8.5,
+        "ui_ux_cohesion": -14.0,
+        "gameplay_features": -20.0,
+        "security_anti_exploit": -17.5,
+        "stability_performance": -37.5
+      },
+      "section_deltas": {
+        "map_architecture": 4.5,
+        "ui_ux_cohesion": 3.5,
+        "gameplay_features": -2.5,
+        "security_anti_exploit": 3.0,
+        "stability_performance": 2.0
+      },
+      "overall_before": -24.2,
+      "overall_after": -21.2,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 97.5,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 46.5
+      },
+      "agent_reports": {
+        "map_architecture": "Completed Sprint v0.10 surgical pass within owned scope (3 tool calls, atomic temp+replace writes with 0644 perms preserving orig/ hardlinks, low-RAM streaming 1 .mca at a time + gc.collect(), full YAML/ASCII/PNG validation): (1) Ran full 3D Anvil block verification across all 59 warps, OmniDungeonAtlas stages/nodes, Multiverse spawns, pvp KOTH centerpieces, and dungeons3 FarmZone floor (0 suffocation/void defects; verified exact floor blocks at pvp Y=52 and dungeons3 Y=73); (2) Added explicit WorldGuard spatial zoning in Lobby (lobby_spawn_hub, lobby_crates_plaza, lobby_afk_zone at priority 5, raising rtp_hole to priority 15 so portal passthrough takes precedence), pvp (koth_center and koth_north at priority 5 matching OmniKoth arenas), and dungeons3 (farmzone_undead_mine at priority 5 matching Stage 1 FarmZone); (3) Re-rendered and verified all 10 640x480 maps in gh-pages-repo/maps/ (mode 0644) reflecting the expanded WG zoning (Lobby 5 zones, pvp 3 zones, dungeons3 3 zones).",
+        "ui_ux_cohesion": "Sprint v0.10 completed a full localization, debranding, and MiniMessage repair of OmniCraftUpgrade/lang/lang_en.yml (426 leaf keys, 100% key parity verified, unlinked before write, yaml.safe_load validated, zero non-ASCII/Vietnamese/legacy-brand strings): 1) Removed all 34 occurrences of legacy 'VIETCRAFT UPGRADE' branding, 'VietStorage' labels, and '[VCU]' prefixes, replacing them with cohesive 'OMNICRAFT UPGRADE' and '[OmniCraft]' OmniSurvival branding; 2) Fixed 2 broken NightCore '[sound=...]' directives on Split.Success and AlchemyForge.Interaction.Success that had been corrupted by a leading MiniMessage color tag; 3) Fixed broken '</dark_gray>' and stray '</soft_red>' MiniMessage closing tags, unified mixed legacy '&' codes to pure MiniMessage, and stripped all emojis and decorative Unicode across all player menus, Forge/Alchemy Forge holograms, Dialogs, and Admin Editor screens.",
+        "gameplay_features": "Completed Sprint v0.10 crate compatibility audit, fishing rarity localization, and crate key localization across 28 owned plugin files (all unlinked before write and validated with yaml.safe_load): (1) Verified cross-plugin compatibility for all 8 legacy OmniCrates crate IDs (ba_tuoc, cauca, dungeon_hacuyen, dungeon_xichhoa, huyet_quy, ky_si, tan_thu, ve_than) across server/plugins/ - all 8 have active external references (FancyNpcs, FancyHolograms, zMenu, SLEpicShop, OmniStore, OmniGift receipts, OmniLookUP, EvenMoreFish), so filenames/IDs are documented and preserved for compatibility while player-facing names are localized; (2) EvenMoreFish/rarities/*.yml (all 6 rarities: common, rare, epic, legendary, mythic, anomaly) - localized all 6 rarity display names, fish lore footers, and all 60 custom fish and crab displaynames to clean ASCII English while preserving internal fish IDs, weights, set-worth values, and bhfish material hooks; (3) OmniCrates/keys/*.yml (all 22 crate keys) - localized all top-level key Name fields to clean ASCII English matching the v0.09 crate display names while keeping embedded SNBT Item.Data.Value intact.",
+        "security_anti_exploit": "Sprint v0.10 hardened 4 owned security plugins with zero audit defects: (1) tightened 1.21.6+ Mojang Dialog payload DoS caps in LPX/config.yml (dialog-payload-max-bytes 32768 -> 16384, dialog-payload-bytes-per-second 262144 -> 65536), lowered checks.book.a max edits (15 -> 8), and added 10 admin/exploit recon prefixes to checks.tab.a.starts (23 total); (2) tightened deterministic packet checks ProtocolA, ProtocolB, and ProtocolC max-violations in OmniTotemGuard/checks.yml (10 -> 6); (3) tightened anti-chunk-ban book caps in ExploitFixer/modules/book-limit.yml (limit-per-chunk 16 -> 12, limit-per-storage 12 -> 8); (4) tightened GrimAC/punishments.yml kick thresholds for Crash (5 -> 3), Exploit (10 -> 6), and BadPackets (40 -> 30). All 4 files written atomically (nlink=1) and validated cleanly with yaml.safe_load.",
+        "stability_performance": "Updated tools/rebrand_jars.py to sanitize legacy -ledat version suffixes in plugin.yml and patch exact JAR-level Vietnamese/legacy console strings, then rebuilt and verified only the 5 targeted JARs: OmniCosmetics (2.2.1-omni40), OmniLottery (1.0.1-omni17), OmniGiftCode (English MySQL error string), OmniCloneBackend (English profile reload and OmniCloneBackend lifecycle logs), and OmniPlatform (OmniManaged thread pool prefix)."
+      },
+      "critic_verdict": "Sprint v0.10 finally ran a live server boot that cleared the v0.06 exit_code 124 timeout (139.4s boot, exit_code 0, 133 GREEN plugins, PeakRSS cut by 468 MB to 2678.7 MB), and immediately paid off by exposing two critical runtime gameplay regressions: EvenMoreFish crashed on enable and OmniOrigin failed validation due to duplicate 'omnisamp.gg' network hostnames (gameplay_features penalized -2.5). Elsewhere, map_architecture (+4.5) verified all 59 warps/nodes on real 3D Anvil terrain, added Lobby/pvp/dungeons3 WorldGuard zoning, and re-rendered all 10 maps with 0 errors on boot; ui_ux_cohesion (+3.5) cleaned 426 keys and fixed broken NightCore sound directives in OmniCraftUpgrade/lang/lang_en.yml; security_anti_exploit (+3.0) passed live boot with all anticheat and anti-exploit plugins GREEN and 0 defects; stability_performance (+2.0) recovers modestly from the boot hang but remains severely constrained by 15 defects, 13 pre-Done errors (including non-exempt LiteBans, OmniGiftCode, and OmniSignLink MySQL timeouts), 2 non-MySQL RED plugins, and 13.90 TPS.",
+      "remaining_flaws": [
+        "gameplay_features: CRITICAL REGRESSION exposed by live v0.10 boot - EvenMoreFish threw an exception during onEnable and disabled itself (RED) after recent bait/competition/GUI edits; inspect the exact stack trace in qa/boot_test.log around 21:59:19 and fix the broken YAML/ID reference.",
+        "gameplay_features: CRITICAL REGRESSION exposed by live v0.10 boot - OmniOrigin failed startup validation and disabled itself (RED) with 'Validation: Network hostname configured more than once: omnisamp.gg'; deduplicate network hostnames in OmniPlatform/OmniOrigin config.",
+        "stability_performance: Boot completed (exit_code 0 in 139.4s, PeakRSS improved to 2678.7 MB), but audit ceiling fell to 46.5 (15 defects) due to 2 non-MySQL RED plugins (EvenMoreFish, OmniOrigin), 13 pre-Done ERROR lines, 84 warnings, and low QA TPS of 13.90 (down from 16.90 in v0.02).",
+        "stability_performance: Non-exempt plugins LiteBans, OmniGiftCode, and OmniSignLink (4 MySQL timeout errors) still fail connecting to unreachable MySQL during startup (only OmniFunnel, OmniNetworkBackend, OmniTopupBackend, and OmniVoteBackend are exempt LAN MySQL backends).",
+        "ui_ux_cohesion: Remaining unlocalized configs still pending (OmniCrates/lang/lang_en.yml, OmniCosmetics/items.yml, zMenu/inventories/MOCNAP/*), and live boot exposed Vietnamese MySQL error logs from OmniSignLink plus legacy version/pool names in OmniCosmetics, OmniLottery, and OmniCloneBackend."
+      ],
+      "metrics": {
+        "plugins_green": 133,
+        "plugins_red": 6,
+        "errors": 13,
+        "warnings": 84,
+        "malware_hits": 0,
+        "tps": 13.9,
+        "mem_avail_mb": 2317.3
       }
     }
   ]
