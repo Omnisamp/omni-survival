@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 8,
-  "current_version_label": "v0.08",
-  "overall": -27.2,
+  "current_version": 9,
+  "current_version_label": "v0.09",
+  "overall": -24.2,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": -17.5,
-    "ui_ux_cohesion": -21.5,
-    "gameplay_features": -22.0,
-    "security_anti_exploit": -24.0,
-    "stability_performance": -40.5
+    "map_architecture": -13.0,
+    "ui_ux_cohesion": -17.5,
+    "gameplay_features": -17.5,
+    "security_anti_exploit": -20.5,
+    "stability_performance": -39.5
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -596,6 +596,66 @@
         "malware_hits": 0,
         "tps": 0.0,
         "mem_avail_mb": 1941.1
+      }
+    },
+    {
+      "version": 9,
+      "label": "v0.09",
+      "timestamp_utc": "2026-12-17T21:55:37Z",
+      "summary": "map_: Completed Sprint v0.09 surgical pass within owned scope (3 tool c | ui_u: Sprint v0.09 completed full localization, debranding, and MiniMes | game: Completed Sprint v0.09 gameplay polish, critic-requested bait cle | secu: Sprint v0.09 hardened 4 owned security plugins across 5 validated | stab: Enabled vertical entity tracking (tracking-range-y), disabled was",
+      "scores_before": {
+        "map_architecture": -17.5,
+        "ui_ux_cohesion": -21.5,
+        "gameplay_features": -22.0,
+        "security_anti_exploit": -24.0,
+        "stability_performance": -40.5
+      },
+      "scores_after": {
+        "map_architecture": -13.0,
+        "ui_ux_cohesion": -17.5,
+        "gameplay_features": -17.5,
+        "security_anti_exploit": -20.5,
+        "stability_performance": -39.5
+      },
+      "section_deltas": {
+        "map_architecture": 4.5,
+        "ui_ux_cohesion": 4.0,
+        "gameplay_features": 4.5,
+        "security_anti_exploit": 3.5,
+        "stability_performance": 1.0
+      },
+      "overall_before": -27.2,
+      "overall_after": -24.2,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 50.0
+      },
+      "agent_reports": {
+        "map_architecture": "Completed Sprint v0.09 surgical pass within owned scope (3 tool calls, atomic temp+replace writes with 0644 perms preserving orig/ hardlinks, full NBT/YAML/ASCII/PNG validation): (1) Hardened native 1.21.11 level.dat game_rules across all 7 protected non-survival worlds (Lobby, Dungeon2, dungeons3, WorldBoss, afk, pvp, wedding_map) disabling advance_weather, spawn_wandering_traders, spawn_patrols, spawn_phantoms, raids, mob_griefing, fire_spread_radius_around_player, spread_vines, spectators_generate_chunks, tnt_explodes, and vanilla spawn_mobs, plus locking clear daytime on Lobby/afk/wedding_map/Dungeon2 (6000) and pvp (4000) to cut engine-level tick overhead; (2) Added dedicated WorldGuard sanctuary cuboid regions afk_pavilion (world afk, matching AxAFKZone afktown bounds) and wedding_chapel (world wedding_map, surrounding /warp wedding); (3) Re-rendered and verified all 10 640x480 world maps in gh-pages-repo/maps/ (0644) so 10/10 worlds now display both verified pins and WorldGuard protection zones.",
+        "ui_ux_cohesion": "Sprint v0.09 completed full localization, debranding, and MiniMessage cleanup across 2 major player-facing UI files (704 total leaf keys, 100% key parity verified, unlinked before write to preserve orig/ hardlinks, yaml.safe_load validated, zero non-ASCII or Vietnamese characters): 1) OmniChickenFarm/messages.yml (434 keys): localized all items, GUI screens, Genetics Lab, holograms, guide book pages, commands, nest/storage/hunger/protection/market messages, auto-feeder, breeding, and Bedrock forms; removed legacy 'VtChickenFarm' branding and broken MiniMessage-over-section-code tags in Bedrock forms, fixed broken 'Xi\\\\u' currency typo, and replaced erroneous copy-pasted chicken-spawn footers on shop/nest/storage/leaderboard buttons with accurate tooltips; 2) OmniOrder/languages/en_US.yml (270 keys): removed emoji in Page Info title, replaced non-ASCII Chinese label with ASCII 'Chinese (Simplified)', and cleaned redundant nested MiniMessage color tags across all Order Market GUIs.",
+        "gameplay_features": "Completed Sprint v0.09 gameplay polish, critic-requested bait cleanup, and crate/GUI localization across 31 owned plugin files (all unlinked before write and validated with yaml.safe_load): (1) EvenMoreFish/baits/ - verified zero external plugin references to the 4 Vietnamese bait filenames/IDs, safely renamed and updated them to clean English filenames and IDs (poseidon-lure.yml/poseidonLure, dragon-soul-bait.yml/dragonSoulBait, cursed-bait.yml/cursedBait, tidal-bait.yml/tidalBait), and unlinked the 4 legacy moi_*.yml files; (2) EvenMoreFish/simulator/hud-gui.yml & gui/**/*.yml (7 GUI files) - scrubbed Phase 10B AI commentary, em-dashes, emojis, [Giao Dien] prefixes, Dong Giao Dien labels, and broken copy-paste Vietnamese footers while preserving all layouts, click actions, and version fields; (3) OmniCrates/crates/*.yml (19 crates) - localized all remaining Vietnamese and small-caps crate display Name fields (Count, Fishing, Blood Moon, Astral/Vanguard/Azure Sands/Crimson Lotus/Abyssal Sea Dungeon, Harvest, Gemstone, Blood Fiend, KOTH, Knight, Wedding Blossom, Spawner, Radiant, Starter, Guardian, AFK) to clean ASCII English to match our localized spawn crate holograms while preserving all crate IDs, keys, and reward tables.",
+        "security_anti_exploit": "Sprint v0.09 hardened 4 owned security plugins across 5 validated YAML files with zero audit defects: (1) enabled block-namespace-commands.always-block-command in ProAntiTab/config.yml to block direct plugin:command namespace bypasses and removed 9 overlapping version commands from custom-plugins.commands so custom-version consistently serves the OmniSurvival brand; (2) hardened LPX/config.yml by adding open_file to creative.e.blacklist, enabling flood.g with survival-safe caps (max=90, max-vl=4, cancel=true), and deduplicating/expanding command.a.commands to 73 console-only exploit blocks; (3) disabled unused apply-regex in LuckPerms/config.yml after verifying zero r= regex permissions exist across all groups, eliminating regex permission overhead and ReDoS surface; (4) rebranded all visible upstream Synapse strings in OmniAnticheat/messages.yml and OmniAnticheat/config.yml (kick screens, staff alerts, GUI title, webhook username) to OmniAnticheat while keeping functional database paths and placeholders intact. All files written atomically (nlink=1) and validated with yaml.safe_load.",
+        "stability_performance": "Enabled vertical entity tracking (tracking-range-y), disabled wasted marker ticking, halved map item-frame cursor update frequency, and capped TNT/falling-block height nerfs in paper-world-defaults.yml; removed invalid EXAMPLE_MOB and EXAMPLE_ENTITY template placeholders from WildStacker/config.yml; and tightened Leaf DAB activation-dist-mod and ice-and-snow random tick chance in leaf-global.yml."
+      },
+      "critic_verdict": "Sprint v0.09 delivered strong verified progress across the four zero-defect domains (new average -21.60): map_architecture (+4.5) hardened native 1.21.11 level.dat game_rules across all 7 non-survival worlds, added afk_pavilion and wedding_chapel WorldGuard sanctuaries, and re-rendered all 10 maps; gameplay_features (+4.5) answered the v0.08 critic finding by replacing the 4 Vietnamese EvenMoreFish bait files with English equivalents alongside EvenMoreFish GUIs and all 19 OmniCrates crate files; ui_ux_cohesion (+4.0) cleaned 704 leaf keys across OmniChickenFarm and OmniOrder with 100% key parity; security_anti_exploit (+3.5) updated LPX, LuckPerms, OmniAnticheat, and ProAntiTab. stability_performance earns only +1.0 for minor Leaf/Paper/WildStacker edits because the v0.06 exit_code 124 boot hang (ceiling 50.0, TPS 0.0) has still not been re-tested or resolved after three sprints.",
+      "remaining_flaws": [
+        "stability_performance: STILL BLOCKED - Third consecutive sprint since v0.06 exit_code 124 boot hang (21:47, GRN=0, TPS=0.0, ceiling 50.0) without a fresh server boot. v0.09 only tweaked leaf-global.yml, paper-world-defaults.yml, and WildStacker/config.yml; the Shopkeepers 158s load stall, NBTAPI/DiscordSRV 27s stall, and non-exempt LiteBans/OmniGiftCode 11.11.11.20 MySQL timeouts remain unaddressed and unverified.",
+        "ui_ux_cohesion: Remaining large localization targets still pending (OmniCrates/lang/lang_en.yml, OmniCraftUpgrade/lang/lang_en.yml, zMenu/inventories/MOCNAP/*, OmniCosmetics/items.yml), plus JAR-level legacy strings in OmniCosmetics/OmniLottery versions, OmniCloneBackend LeDatManaged logs, and OmniGiftCode Vietnamese MySQL logs.",
+        "gameplay_features: Eight OmniCrates/crates/*.yml files still carry legacy Vietnamese filenames/IDs (ba_tuoc.yml, cauca.yml, dungeon_hacuyen.yml, dungeon_xichhoa.yml, huyet_quy.yml, ky_si.yml, tan_thu.yml, ve_than.yml); verify crate menu/key/location references before renaming or document compatibility, and validate all v0.03-v0.09 gameplay edits in a completed server boot.",
+        "security_anti_exploit: Cumulative v0.03-v0.09 security edits (including v0.09 LPX, LuckPerms, OmniAnticheat config/messages, and ProAntiTab) remain unverified at runtime until a clean server boot and client-join test run."
+      ],
+      "metrics": {
+        "plugins_green": 0,
+        "plugins_red": 0,
+        "errors": 0,
+        "warnings": 9,
+        "malware_hits": 0,
+        "tps": 0.0,
+        "mem_avail_mb": 1674.8
       }
     }
   ]
