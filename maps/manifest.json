@@ -40,6 +40,14 @@
         "junk_entities": 0,
         "legacy_text_hits": 0
       },
+      "multiverse_hygiene": {
+        "ok": true,
+        "alias": "Lobby",
+        "portal_form": "none",
+        "adjust_spawn": false,
+        "bed_respawn": false,
+        "issues": []
+      },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
@@ -225,6 +233,14 @@
         "junk_entities": 0,
         "legacy_text_hits": 0
       },
+      "multiverse_hygiene": {
+        "ok": true,
+        "alias": "Dungeon I",
+        "portal_form": "none",
+        "adjust_spawn": false,
+        "bed_respawn": false,
+        "issues": []
+      },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
@@ -316,6 +332,14 @@
         "total": 89,
         "junk_entities": 0,
         "legacy_text_hits": 0
+      },
+      "multiverse_hygiene": {
+        "ok": true,
+        "alias": "Dungeon Realm",
+        "portal_form": "none",
+        "adjust_spawn": false,
+        "bed_respawn": false,
+        "issues": []
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
@@ -607,6 +631,14 @@
         "junk_entities": 0,
         "legacy_text_hits": 0
       },
+      "multiverse_hygiene": {
+        "ok": true,
+        "alias": "World Boss",
+        "portal_form": "none",
+        "adjust_spawn": false,
+        "bed_respawn": false,
+        "issues": []
+      },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
@@ -692,6 +724,14 @@
         "junk_entities": 0,
         "legacy_text_hits": 0
       },
+      "multiverse_hygiene": {
+        "ok": true,
+        "alias": "AFK Town",
+        "portal_form": "none",
+        "adjust_spawn": false,
+        "bed_respawn": false,
+        "issues": []
+      },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
@@ -774,6 +814,14 @@
         "total": 0,
         "junk_entities": 0,
         "legacy_text_hits": 0
+      },
+      "multiverse_hygiene": {
+        "ok": true,
+        "alias": "PvP Arena",
+        "portal_form": "none",
+        "adjust_spawn": false,
+        "bed_respawn": false,
+        "issues": []
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
@@ -877,6 +925,14 @@
         "junk_entities": 0,
         "legacy_text_hits": 0
       },
+      "multiverse_hygiene": {
+        "ok": true,
+        "alias": "Wedding Chapel",
+        "portal_form": "none",
+        "adjust_spawn": false,
+        "bed_respawn": false,
+        "issues": []
+      },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
@@ -954,6 +1010,14 @@
         "skipped_survival": true,
         "junk_entities": 0,
         "legacy_text_hits": 0
+      },
+      "multiverse_hygiene": {
+        "ok": true,
+        "alias": "Survival",
+        "portal_form": "all",
+        "adjust_spawn": false,
+        "bed_respawn": true,
+        "issues": []
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
@@ -1033,6 +1097,14 @@
         "junk_entities": 0,
         "legacy_text_hits": 0
       },
+      "multiverse_hygiene": {
+        "ok": true,
+        "alias": "Nether",
+        "portal_form": "all",
+        "adjust_spawn": false,
+        "bed_respawn": true,
+        "issues": []
+      },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
@@ -1110,6 +1182,14 @@
         "skipped_survival": true,
         "junk_entities": 0,
         "legacy_text_hits": 0
+      },
+      "multiverse_hygiene": {
+        "ok": true,
+        "alias": "The End",
+        "portal_form": "all",
+        "adjust_spawn": false,
+        "bed_respawn": true,
+        "issues": []
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
