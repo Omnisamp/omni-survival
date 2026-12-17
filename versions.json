@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 6,
-  "current_version_label": "v0.06",
-  "overall": -33.2,
+  "current_version": 7,
+  "current_version_label": "v0.07",
+  "overall": -30.2,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": -26.0,
-    "ui_ux_cohesion": -29.5,
-    "gameplay_features": -29.5,
-    "security_anti_exploit": -31.0,
-    "stability_performance": -43.0
+    "map_architecture": -21.5,
+    "ui_ux_cohesion": -25.5,
+    "gameplay_features": -26.0,
+    "security_anti_exploit": -27.5,
+    "stability_performance": -41.5
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -475,6 +475,67 @@
         "malware_hits": 0,
         "tps": 0.0,
         "mem_avail_mb": 1561.9
+      }
+    },
+    {
+      "version": 7,
+      "label": "v0.07",
+      "timestamp_utc": "2026-12-17T21:50:47Z",
+      "summary": "map_: Completed Sprint v0.07 surgical pass within owned scope (3 tool c | ui_u: Sprint v0.07 unified, localized, and repaired all 5 remaining Vie | game: Completed Sprint v0.07 gameplay, performance, anti-lag, and local | secu: Sprint v0.07 hardened 4 owned security configs with zero audit de | stab: Diagnosed v0.06 exit_code 124 onLoad stall as host swap/memory co",
+      "scores_before": {
+        "map_architecture": -26.0,
+        "ui_ux_cohesion": -29.5,
+        "gameplay_features": -29.5,
+        "security_anti_exploit": -31.0,
+        "stability_performance": -43.0
+      },
+      "scores_after": {
+        "map_architecture": -21.5,
+        "ui_ux_cohesion": -25.5,
+        "gameplay_features": -26.0,
+        "security_anti_exploit": -27.5,
+        "stability_performance": -41.5
+      },
+      "section_deltas": {
+        "map_architecture": 4.5,
+        "ui_ux_cohesion": 4.0,
+        "gameplay_features": 3.5,
+        "security_anti_exploit": 3.5,
+        "stability_performance": 1.5
+      },
+      "overall_before": -33.2,
+      "overall_after": -30.2,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 50.0
+      },
+      "agent_reports": {
+        "map_architecture": "Completed Sprint v0.07 surgical pass within owned scope (3 tool calls, atomic temp+replace writes preserving orig/ hardlinks, low-RAM streaming 1 .mca at a time + gc.collect(), full YAML/ASCII/PNG validation): (1) Purged 3,402 stale pre-rebrand playerdata/stats/advancements files across 6 owned worlds (including 3,364 legacy player records in new_overworld) plus leftover JourneyMap mod data dungeons3/data/JMPlayerSettings.dat; (2) Sanitized the remaining non-ASCII section symbol in AdvancedPortals/lang/en_GB.lang to pure ASCII; (3) Replaced the 10-color placeholder server/plugins/OmniDungeonAtlas/map.png (128x128) with a real, elevation-shaded terrain map rendered directly from 4,096 real dungeons3 Anvil chunks covering [-512..512] (2,575 unique colors, 11.6 KB); (4) Disabled CPU/RAM-heavy Paper anti-xray chunk packet obfuscation in paper-world.yml (_version: 31) for all 7 protected non-mining worlds (Lobby, Dungeon2, dungeons3, WorldBoss, afk, pvp, wedding_map) while preserving anti-xray across all 3 survival worlds.",
+        "ui_ux_cohesion": "Sprint v0.07 unified, localized, and repaired all 5 remaining Vietnamese GUI menu configs in OmniAEAddons/menus/ (207 total leaf keys, 100% key/slot/size/material parity verified, all unlinked before write to protect orig/ hardlinks, yaml.safe_load validated, zero non-ASCII or Vietnamese characters): 1) autosmelt-gui.yml (41 keys), 2) blast-gui.yml (41 keys, also fixed copy-pasted Auto-Smelt 'Smelt Chance' label on the Blast upgrade button to 'Proc Chance'), 3) merge-gui.yml (52 keys), 4) merge-upgrade-gui.yml (37 keys), and 5) reroll-gui.yml (36 keys). Replaced mangled triple-bracket titles, unclosed nested MiniMessage tags, small-caps Unicode headers, and erroneous copy-pasted click footers with the clean OmniSurvival house style established by merge-hub.yml.",
+        "gameplay_features": "Completed Sprint v0.07 gameplay, performance, anti-lag, and localization improvements across 5 owned plugin configs (all unlinked before write and validated with yaml.safe_load): (1) CustomCrops/config.yml - disabled startup HTTP update-checker and bStats metrics, and blacklisted all 9 non-farming worlds (Lobby, afk, pvp, WorldBoss, Dungeon2, dungeons3, wedding_map, new_overworld_nether, new_overworld_the_end) so CustomCrops ticks exclusively in new_overworld; (2) OmniCrates/config.yml - disabled SQLite-redundant Synchronize on Limits and GlobalData, raised Limits Save_Interval from 3s to 60s to eliminate SQLite write churn, and localized the default spawn crate hologram template from Vietnamese/emoji to clean ASCII English while preserving key count placeholders; (3) OmniChickenFarm/config.yml - capped limits.max-nests-per-player from unlimited (-1) to 24 to prevent industrial lag/economy farms, added Nether/End to blacklist-world while cleaning nonexistent world_spawn, and localized laying hologram and main/shop GUI titles; (4) OmniChickenFarm/products.yml & chickens.yml - localized Golden Egg, Random Reward Card, and all 7 chicken breed names/lore to clean ASCII English while removing broken copy-paste Vietnamese footers.",
+        "security_anti_exploit": "Sprint v0.07 hardened 4 owned security configs with zero audit defects and reduced boot network-stall surface: (1) set model.bootstrap.enabled to false in OmniAnticheat/config.yml after verifying local SHA-256 pinned anticheat.onnx and lib/onnxruntime-1.25.1.jar exist on disk, preventing outbound GitHub/Maven startup download hangs while preserving strict SHA-256 enforcement; (2) enabled ExploitFixer/modules/packet-funnel.yml in passive byte-rate DoS accounting mode (enabled=true, kick=false, data_multiplier=2000) with Floodgate compensations preserved; (3) set update-checker.notify-on-join to false in OmniTotemGuard/config.yml; (4) tightened ExploitFixer/modules/creative-sanitizer.yml limits.max-potion-amplifier from 10 to 5 to block overpowered creative potion NBT. All 4 files written atomically (nlink=1) and validated cleanly with yaml.safe_load.",
+        "stability_performance": "Diagnosed v0.06 exit_code 124 onLoad stall as host swap/memory contention, reverted 4 newly enabled experimental Leaf modules and OptimizeNonFlushPacketSending in leaf-global.yml while capping pathfinding queue and entry buffers, trimmed Paper worker-threads, region-file-cache-size, chat-executor-max-size, and chunk-unload delay, reduced OmniPlatform SQLite/local-SQLite native cache and temp-store RSS budgets, and tightened Spigot user-cache-size and Bukkit chunk-gc interval."
+      },
+      "critic_verdict": "Sprint v0.07 delivered strong on-disk progress in four zero-defect categories (new average -28.40): map_architecture (+4.5 for purging 3,402 legacy player files, sanitizing AdvancedPortals/lang/en_GB.lang, rendering a real 4,096-chunk elevation-shaded OmniDungeonAtlas/map.png, and disabling anti-xray across 7 protected non-mining worlds), ui_ux_cohesion (+4.0 for unifying and localizing all 5 remaining OmniAEAddons menus), gameplay_features (+3.5 across CustomCrops, OmniChickenFarm, OmniCrates, and OmniPlatform), and security_anti_exploit (+3.5 across ExploitFixer creative-sanitizer/packet-funnel, OmniAnticheat, and OmniTotemGuard). stability_performance receives only +1.5 for core engine config edits because the blocking v0.06 boot timeout (exit_code 124, GRN=0, TPS=0.0, ceiling 50.0) has not yet been re-tested or proven resolved.",
+      "remaining_flaws": [
+        "stability_performance: BLOCKING - Latest boot report is still the failed v0.06 timeout (exit_code 124, 340s hang, GRN=0, TPS=0.0, ceiling 50.0). Although bukkit.yml, spigot.yml, server.properties, leaf-global.yml, paper-global.yml, and paper-world-defaults.yml were edited in v0.07, neither a fresh boot nor direct fixes for the Shopkeepers 158s stall, NBTAPI/DiscordSRV 27s stall, or non-exempt LiteBans/OmniGiftCode 11.11.11.20 MySQL timeouts have been verified yet.",
+        "ui_ux_cohesion: Remaining unlocalized message and GUI files still need cleanup (OmniSignLink/membership-gui/*.yml, OmniChickenFarm/messages.yml, OmniOrder/languages/en_US.yml, OmniCrates/lang/lang_en.yml, OmniCraftUpgrade/lang/lang_en.yml), and legacy JAR-level strings remain in OmniCosmetics/OmniLottery versions, OmniCloneBackend LeDatManaged logs, and OmniGiftCode Vietnamese MySQL logs.",
+        "gameplay_features: Cumulative v0.03-v0.07 gameplay edits (including v0.07 CustomCrops, OmniChickenFarm, OmniCrates, and OmniPlatform configs) remain unverified in a completed server boot until exit_code 124 is resolved.",
+        "security_anti_exploit: Cumulative v0.03-v0.07 security edits (including v0.07 ExploitFixer creative-sanitizer/packet-funnel, OmniAnticheat, and OmniTotemGuard configs) remain unverified in a completed server boot and client-join test.",
+        "map_architecture: Minor file-permission hygiene nit - newly rendered OmniDungeonAtlas/map.png has 0600 permissions instead of 0644 (world-readable like other plugin assets), though functional for root."
+      ],
+      "metrics": {
+        "plugins_green": 0,
+        "plugins_red": 0,
+        "errors": 0,
+        "warnings": 9,
+        "malware_hits": 0,
+        "tps": 0.0,
+        "mem_avail_mb": 1494.1
       }
     }
   ]
