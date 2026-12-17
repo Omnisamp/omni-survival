@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 0,
-  "current_version_label": "v0.00",
-  "overall": -50.0,
+  "current_version": 1,
+  "current_version_label": "v0.01",
+  "overall": -47.2,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": -50.0,
-    "ui_ux_cohesion": -50.0,
-    "gameplay_features": -50.0,
-    "security_anti_exploit": -50.0,
-    "stability_performance": -50.0
+    "map_architecture": -46.5,
+    "ui_ux_cohesion": -48.0,
+    "gameplay_features": -47.0,
+    "security_anti_exploit": -47.0,
+    "stability_performance": -47.5
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -31,15 +31,15 @@
     "stability_performance": "Do On Dinh Runtime, 0 Loi & TPS/RAM"
   },
   "last_boot_metrics": {
-    "tested_version": "v0.00",
-    "java": "N/A",
-    "plugins_total": 131,
-    "plugins_green": 0,
-    "plugins_red": 16,
-    "errors": 168,
-    "warnings": 444,
-    "tps_5s": 0.0,
-    "peak_ram_mb": 0
+    "tested_version": "v0.01",
+    "java": "java-25-openjdk-amd64",
+    "plugins_total": 139,
+    "plugins_green": 135,
+    "plugins_red": 4,
+    "errors": 11,
+    "warnings": 101,
+    "tps_5s": 14.1,
+    "peak_ram_mb": 3029.9
   },
   "history": [
     {
@@ -101,6 +101,71 @@
         "malware_hits": -1,
         "tps": 0.0,
         "mem_avail_mb": 3700.0
+      }
+    },
+    {
+      "version": 1,
+      "label": "v0.01",
+      "timestamp_utc": "2026-12-17T19:41:42Z",
+      "summary": "map_: Completed v0.01 map_architecture hardening and real Anvil world enhanc | ui_u: Eliminated startup/runtime UI errors, economy loopholes, broken MiniMe | game: Eliminated all 18 audited runtime gameplay errors and major progressio | secu: Hardened all 13 security and anti-exploit plugins in owned scope while | stab: Patched tools/rebrand_jars.py with relocated SLF4J service injection, ",
+      "scores_before": {
+        "map_architecture": -50.0,
+        "ui_ux_cohesion": -50.0,
+        "gameplay_features": -50.0,
+        "security_anti_exploit": -50.0,
+        "stability_performance": -50.0
+      },
+      "scores_after": {
+        "map_architecture": -46.5,
+        "ui_ux_cohesion": -48.0,
+        "gameplay_features": -47.0,
+        "security_anti_exploit": -47.0,
+        "stability_performance": -47.5
+      },
+      "section_deltas": {
+        "map_architecture": 3.5,
+        "ui_ux_cohesion": 2.0,
+        "gameplay_features": 3.0,
+        "security_anti_exploit": 3.0,
+        "stability_performance": 2.5
+      },
+      "overall_before": -50.0,
+      "overall_after": -47.2,
+      "overall_delta": 2.8,
+      "mechanical_ceilings": {
+        "map_architecture": 76.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 63.5
+      },
+      "agent_reports": {
+        "map_architecture": "Completed v0.01 map_architecture hardening and real Anvil world enhancements strictly within owned scope with atomic hardlink-safe replacement (orig/ untouched) and full YAML/JSON/MCA verification: (1) Hardened WorldGuard regions across 6 worlds (added pvp spawn_balcony safezone at Y=72..80 overlooking the Y=52 PvP arena, added Dungeon2 and dungeons3 explosion/fire/grief/pvp protections plus dungeon_spawn safezones, expanded Lobby rtp_hole min-y/max-y to 135..137 to match AdvancedPortals, and protected Nether/End spawn entry pads against void-trap griefing); (2) Updated Multiverse-Core/worlds.yml (disabled hunger in Lobby/afk/wedding_map, disabled PvP in Dungeon2, set respawn-world=Lobby across hub/minigame/dungeon worlds); (3) Fixed straight-down 88-90 degree pitch bugs in OmniWarp/warps.yml (pvp, dungeon, new -> pitch 0.0) and tightened ChunkyBorder/borders.json radii inside verified Anvil region bounds; (4) Fixed broken OmniKoth spatial coordinates (relocated example-capture and example-score KOTH zones off the pvp spawn balcony onto real Y=52 PvP arena clearings, relocated example-undead-mine farm zone out of solid rock in dungeons3 onto open flat clearing at -75..-55, 71..82, -153..-133, translated all 4 spatial/scheduler configs to clean ASCII English, set UTC timezone); (5) Safely enhanced real Anvil .mca chunks one region at a time with Starlight light-recalc flag (pvp Y=52 KOTH arena illuminated border inlays + Y=73 balcony froglights, afk plaza lantern bollards + flush floor lighting, and theme-matched corner wayfinding beacons across all 6 dungeons3 OmniDungeonAtlas stages); (6) Upgraded tools/render_world_maps.py to overlay OmniKoth, AxAFKZone, and WorldGuard regions and regenerated all 10 verified 640x480 world maps in gh-pages-repo/maps/.",
+        "ui_ux_cohesion": "Eliminated startup/runtime UI errors, economy loopholes, broken MiniMessage/click tags, legacy brand leaks, and visual defects across 73 owned YAML files while maintaining strict hardlink isolation and Chest+Dialog parity. Key fixes: replaced invalid zMenu currency-withdraw actions in NUNGQUANG.yml (fixing 4 startup errors and closing a free-smelting loophole); resolved TAB startup and sorting-list warnings, closed unclosed MiniMessage shadow tags, and replaced discord.gg/is7mc footer with discord.gg/omnisamp; removed deprecated identity keys and LeDat reserved name in OmniHideName; clamped OmniCosmetics max-points-per-frame from 180 to 96; disabled missing-id draft tutorial 04_tail_NOT_A_TUTORIAL.yml in OmniGuide and fixed missing %player% placeholder in OmniGuide/messages.yml; switched OmniPingTracker off unavailable Spark polling; added all 7 missing message keys in OmniAnticheat/messages.yml; replaced leaked royalmc Discord link in InteractiveChat/config.yml; fixed 111 double/nested bracket title bugs across zMenu and OmniQuests GUIs, 62 mixed MiniMessage+legacy hex lines in zMenu/OmniTotemGuard/OmniInventoryRestore, and broken MiniMessage click tags in OmniTotemGuard and OmniVisionGuard; removed duplicate click action on FancyNpcs nungquang and hid 11 raw internal NPC displayNames; unified OmniSMP branding across FancyHolograms, FancyNpcs, OmniTextEngine, OmniBooster, OmniCloneBackend, OmniHideName, OmniItemsJoin, and OmniRecombobulator; translated 7 core en_US locale files cleanly to English; and purged all em/en-dashes across the owned scope.",
+        "gameplay_features": "Eliminated all 18 audited runtime gameplay errors and major progression/config defects across OmniWorldContent, MMOItems, MythicLib, MythicMobs, OmniKeeper, OmniCrates, OmniOrder, OmniStages, OmniQuests, and ExcellentShop with full YAML validation and hardlink isolation.",
+        "security_anti_exploit": "Hardened all 13 security and anti-exploit plugins in owned scope while preserving all 28 LuckPerms groups, BungeeGuard tokens, LPX license, and orig/ hardlinks. Added 47 negated info-leak/bypass permissions to LuckPerms default group and enabled prevent-primary-group-removal. Hardened ProAntiTab anti-enumeration responses, Purpur/Paper/Spigot command hiding, and English messaging. Enabled ExploitFixer book-payload, Purpur beehive crash, GUI swap-dupe prevention, InfiniteNumber crash checks, creative illegal-item blacklist, tighter book/fly-crash limits, and modern 1.21 packet cooldowns. Enabled LPX window.e 1.21+ hashed-component protection, item.k and tab.b punishments, and extra command-exploit blocks. Eliminated IllegalStack CheckGroundForBadShulkerAtLogin chunk-scan warning and enabled below-nether kill and autofish watch. Tightened GrimAC TimerLimit ping-abuse cap (250ms) and Post/Combat/BadPackets kick thresholds. Enabled OmniTotemGuard InventoryB punishment and KICK enforcement for 37 verified cheat clients/mods while keeping QoL mods at LOG. Closed OmniAnticheat freeze-disconnect evasion (COMMAND ban with {player}/{case_id}), enabled OmniVisionGuard FreeCam/ESP in world_the_end/Dungeon2/dungeons3/WorldBoss and fixed language-version 4->1 boot warnings, expanded OmniSpawnEggGuard to Dungeon2/dungeons3, fixed OmniKeepPerWorld TOTEM_OF_UNDYING exploit/warning (AMETHYST_SHARD) and backBlock worlds, and patched OmniAutoCartGuard.jar via OW2 ASM 9.9.1 with DetectionSubscriptionHub and LeDatAutoCartGuardPlugin.subscribeDetections(Consumer) to resolve OmniAnticheat reflection warning and enable live detection correlation. All 26 modified YAMLs validated with yaml.safe_load and patched bytecode verified with javap -v and -Xverify:all.",
+        "stability_performance": "Patched tools/rebrand_jars.py with relocated SLF4J service injection, EssentialsX 1.21.11 VersionUtil support, atomic writes, and --only targeted patching (preserving sibling JAR fixes and .paper-remapped cache); eliminated 4 boot ERROR lines (3 OmniSignLink SLF4J provider errors, 1 Essentials unsupported-version error) and 1 LeafConfig experimental warning; tuned Leaf, Paper, Gale, Purpur, Spigot, Bukkit, LagFixer, WildStacker, and OmniPlatform for 20.0 TPS and lower peak RSS under 2.2 GB heap without breaking farms or item sorters; validated all 15 modified YAMLs with yaml.safe_load and confirmed orig/ remained pristine."
+      },
+      "critic_verdict": "STRICT QA VERDICT FOR v0.01 (Overall: -50.0 -> -47.2, delta +2.8): Real foundational progress was independently verified on disk vs v0.00, including restoration of all 10 Anvil worlds with 10 map renders, WorldGuard/ChunkyBorder hardening, malware disinfection across 139 JARs, LuckPerms default wildcard stripping, ExcellentShop chicken_shop repair (0 arbitrage across 584 products), and a live Leaf/Paper 1.21.11 boot reaching 135/139 GREEN plugins with 0 dependency cycles. However, the mechanical audit ceilings of 100.0 on ui_ux_cohesion, gameplay_features, and security_anti_exploit are severely inflated by narrow regex and schema checks. Independent inspection caught critical unfixed issues: Level-4 legacy OPs (zonecluck, TheSwissFella) still inside server/ops.json, unrotated orig BungeeGuard tokens, 14 total boot ERROR lines (11 pre-Done plus 3 post-Done including FancyNpcs SkinGeneratedEvent NPE and spark cancellation), 4 RED MySQL backends plus 3 additional MySQL-timeout plugins dragging boot to 130.5s and TPS to 14.10, peak RAM of 3029.9 MB breaching the 2850/2900 MB cap, 16 unfixed NPC/Hologram world/void-Y pins owned by UI/UX, 8 failing MMOItems TOOL templates, 3 broken OmniWorldContent city vendors, missing MythicLib DASH definition after wiping error_skills.yml, legacy %ledat_* placeholders in TAB, 7 orphaned LeDat* plugin folders, and 3803 Vietnamese / 1430 legacy-brand YAML files. Conservative, evidence-capped increments (+2.0 to +3.5 per section) are awarded; major security, stability, gameplay, and localization fixes are required in v0.02.",
+      "remaining_flaws": [
+        "SECURITY CRITICAL: server/ops.json still grants Level-4 OP to legacy accounts zonecluck and TheSwissFella while online-mode=false and bungee-cord.online-mode=false; wipe ops.json immediately.",
+        "SECURITY CRITICAL: plugins/BungeeGuard/config.yml still retains the legacy orig proxy tokens (sonW5667Ou8b, SAQlx1CVwjpA) instead of rotated secrets, and ViaVersion does not block exploitable 1.20.5-1.21.4 vanilla protocols while PlugManX remains installed on Paper 1.21.11.",
+        "STABILITY CRITICAL: Peak RAM reached 3029.9 MB (exceeding both the 2850 MB audit safety envelope and 2900 MB cap), and live boot TPS dropped to 14.10 (5s) / 10.0 (1m) with 130.5s startup time.",
+        "STABILITY CRITICAL: boot_test.log contains 14 ERROR lines (11 pre-Done, 3 post-Done) and 155 WARN lines, including MySQL timeout failures in LiteBans, OmniGiftCode (Vietnamese error log), OmniSignLink (Vietnamese error logs blocking ticks), plus 4 RED plugins (OmniFunnel, OmniNetworkBackend logging LeDatNetworkPool, OmniTopupBackend stack trace, OmniVoteBackend), plus post-Done exceptions in spark-monitoring-1-thread-1, FancyNpcs SkinGeneratedEvent NPE, and OmniCloneBackend shutdown TimeoutException.",
+        "MAP & UI/UX: 16 pin defects remain in FancyNpcs/npcs.yml (9 BreakHood_Town_* NPCs referencing non-existent world 'world') and FancyHolograms/holograms.yml (1 town_bye hologram referencing 'world' plus 6 holograms at void Y=-125.0 to -92.0 in Lobby and pvp).",
+        "GAMEPLAY: 8 MMOItems TOOL templates fail post-load during boot ([MMOItems Item Templates (TOOL)] Could not post-load item template), and all 3 OmniWorldContent Frontier city vendors (tools, wood-merchant, herbalist) stay closed with IllegalArgumentException: missing NPC position.",
+        "GAMEPLAY REGRESSION RISK: Wiping MythicLib/skill/error_skills.yml left DASH and BUNNYJUMP undefined in MythicLib YAML configs while 10 MMOItems item files still reference DASH; also OmniQuests misses LeDatClasses hook, OmniBooster misses TurtleStorage hook, HeadDatabase reports Economy was not loaded, and EvenMoreFish misses rod-profiles directory.",
+        "UI/UX & CLEAN-ROOM BRANDING: TAB/config.yml still uses legacy %ledatrsp_status%, %ledat_origin_brand%, and %ledat_origin_ip% placeholders; 3803 plugin YAML files still contain Vietnamese diacritics (including zMenu/inventories/MOCNAP VND top-up menus and ExcellentShop non-ASCII filenames/keys), 1430 YAML files and 59 JAR plugin.yml descriptors still contain legacy brand keywords (LeDat, is7mc, BreakHood, thanhviet), and 7 orphaned LeDat* data folders remain in server/plugins/.",
+        "AUDIT BLIND SPOTS: automated_audit.py reported 0 defects for ui_ux_cohesion, gameplay_features, and security_anti_exploit despite ops.json legacy OPs, unrotated BungeeGuard tokens, 8 failing MMOItems templates, 3 broken Frontier vendors, and 3803 Vietnamese / 1430 legacy-brand YAML files; future versions must not rely on shallow audit ceilings."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 11,
+        "warnings": 101,
+        "malware_hits": 0,
+        "tps": 14.1,
+        "mem_avail_mb": 3090.9
       }
     }
   ]
