@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 3,
-  "current_version_label": "v0.03",
-  "overall": -42.2,
+  "current_version": 4,
+  "current_version_label": "v0.04",
+  "overall": -39.2,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": -39.5,
-    "ui_ux_cohesion": -42.0,
-    "gameplay_features": -40.5,
-    "security_anti_exploit": -41.0,
-    "stability_performance": -44.5
+    "map_architecture": -35.0,
+    "ui_ux_cohesion": -37.5,
+    "gameplay_features": -36.5,
+    "security_anti_exploit": -37.0,
+    "stability_performance": -41.5
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -292,6 +292,67 @@
         "malware_hits": 0,
         "tps": 16.9,
         "mem_avail_mb": 1800.4
+      }
+    },
+    {
+      "version": 4,
+      "label": "v0.04",
+      "timestamp_utc": "2026-12-17T21:35:55Z",
+      "summary": "map_: Completed Sprint v0.04 surgical pass within owned scope using ato | ui_u: Sprint v0.04 resolved all 16 FancyNpcs/FancyHolograms world and Y | game: Completed Sprint v0.04 gameplay, economy, and safety hardening ac | secu: Sprint v0.04 hardened 5 owned security configs with zero audit de | stab: Expanded LagFixer LagShield dynamic view/simulation/tick-speed pr",
+      "scores_before": {
+        "map_architecture": -39.5,
+        "ui_ux_cohesion": -42.0,
+        "gameplay_features": -40.5,
+        "security_anti_exploit": -41.0,
+        "stability_performance": -44.5
+      },
+      "scores_after": {
+        "map_architecture": -35.0,
+        "ui_ux_cohesion": -37.5,
+        "gameplay_features": -36.5,
+        "security_anti_exploit": -37.0,
+        "stability_performance": -41.5
+      },
+      "section_deltas": {
+        "map_architecture": 4.5,
+        "ui_ux_cohesion": 4.5,
+        "gameplay_features": 4.0,
+        "security_anti_exploit": 4.0,
+        "stability_performance": 3.0
+      },
+      "overall_before": -42.2,
+      "overall_after": -39.2,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 73.5
+      },
+      "agent_reports": {
+        "map_architecture": "Completed Sprint v0.04 surgical pass within owned scope using atomic temp+replace writes (preserving orig/ hardlinks) and full YAML/coordinate/ASCII validation: (1) Fixed AxAFKZone/zones/new.yml bounds (X 3569->3558, Y 139->135) so /warp afk (Lobby 3561.55, 137.0, 3600.52) now lands directly inside the AFK reward zone instead of 7.5 blocks outside it; (2) Cleaned OmniKoth/config.yml (replaced Asia/Ho_Chi_Minh timezone with UTC, disabled read-legacy-schedulers) and OmniKoth/farm-zones/config.yml (removed both legacy ledat-island entries and disabled superior-skyblock2 party hook); (3) Purged pre-rebrand player data bloat within owned scope by deleting 2,725 stale legacy files from AdvancedPortals/playerData/ and resetting 51 stale pre-rebrand test homes in OmniWarp/homes.yml to {}; (4) Silenced Multiverse-Core/config.yml startup banner/donation spam (silent-start=true, show-donation-message=false).",
+        "ui_ux_cohesion": "Sprint v0.04 resolved all 16 FancyNpcs/FancyHolograms world and Y-bound audit defects plus localized and color-unified 2 core Omni* message files (all unlinked before write, yaml.safe_load validated, 100% key parity on messages, zero non-ASCII/Vietnamese/legacy-brand strings): 1) Removed 9 orphaned BreakHood_Town NPCs referencing unknown world 'world' from FancyNpcs/npcs.yml (62 valid NPCs preserved); 2) Removed 7 invalid holograms (6 below Y=-64 in Lobby/pvp plus town_bye in unknown world 'world') from FancyHolograms/holograms.yml (61 valid holograms preserved); 3) Localized OmniMarry/messages.yml (126 keys) to natural English with consistent OmniSurvival MiniMessage colors and fixed invite action color semantics; 4) Localized OmniRecombobulator/messages.yml (137 keys) to natural English, corrected success color semantics on network recovery messages, and removed legacy phase comment.",
+        "gameplay_features": "Completed Sprint v0.04 gameplay, economy, and safety hardening across 7 owned plugin configs (all unlinked before write and validated with yaml.safe_load): (1) OmniSoul/config.yml - protected safe/PvP worlds (Lobby, afk, wedding_map, pvp) from Soul death-penalty loss and disabled Soul earning in hub/AFK/wedding worlds, plus cleaned Vietnamese/Unicode comments; (2) OmniArsenal/config.yml - fixed nonexistent blocked-worlds [spawn, lobby] to actual safe server worlds [Lobby, afk, wedding_map] and cleaned comments; (3) OmniKeeper/config.yml - replaced wrong PRISON gamemode, decorative pipe, and Vietnamese shopkeeper titles with clean OMNI SURVIVAL English titles; (4) OmniHorseRace/config.yml - capped betting.max-amount from 1,000,000 to 250,000 and trimmed bet presets to align with OmniLottery and prevent 3M/race Vault inflation; (5) OmniTerritory/config.yml - localized all 4 territory contract display names and comments to ASCII English; (6) OmniMarry/config.yml - localized ceremony scripts, vow phrases, bond titles, PAPI status values, and anniversary reward names (also fixing the day-60 label copy-paste bug); (7) EvenMoreFish/simulator/models.yml - scrubbed AI Phase 15 / STAGING ONLY commentary and legacy ledat namespace example.",
+        "security_anti_exploit": "Sprint v0.04 hardened 5 owned security configs with zero audit defects: (1) enabled ExploitFixer/modules/packet-limiter.yml (previously disabled) with RPG-safe thresholds (max_size 128kb, item_limits.lore 512, max_size_sign 64, vls 50.0, kick false) to block packet-overflow, book, firework, and sign crash payloads without false-positiving custom MMOItems lore; (2) added END_PORTAL_FRAME, KNOWLEDGE_BOOK, and VAULT to ExploitFixer/config.yml RecipeBlacklist (17 total); (3) removed 3 stale non-existent world entries (world, world_nether, world_the_end) from OmniVisionGuard/config.yml world-rules.enabled-worlds while keeping all live survival/arena/dungeon worlds active; (4) enabled GrimAC/config.yml spectators.hide-regardless to prevent hacked-client ESP/PlayerList detection of spectating staff; (5) added SeedCrackerX detection (KICK) to OmniTotemGuard/mods.yml (153 total mod rules). All files written atomically and validated with yaml.safe_load.",
+        "stability_performance": "Expanded LagFixer LagShield dynamic view/simulation/tick-speed protection to all worlds with active mobai/liquid/projectile TPS cutoffs, enabled LagFixer AFK packet optimization and VehicleMotionReducer, aligned OmniPlatform database main-thread borrow guard and tightened cache/maintenance intervals, enabled WildStacker invalid-world cleanup, and disabled entity cramming death drops in Purpur."
+      },
+      "critic_verdict": "Sprint v0.04 cleared all 16 remaining map/NPC/hologram audit defects so four of five categories now sit at 0 mechanical defects and 100.0 ceiling (average rises to -37.50): map_architecture (+4.5) fixed the broken AxAFKZone /warp afk bounds, cleaned OmniKoth legacy hooks/timezone, silenced Multiverse-Core spam, and purged 2,725 stale AdvancedPortals playerData files plus 51 legacy homes; ui_ux_cohesion (+4.5) resolved all 16 FancyNpcs and FancyHolograms defects and localized OmniMarry and OmniRecombobulator messages; gameplay_features (+4.0) updated 7 additional gameplay plugin configs; security_anti_exploit (+4.0) hardened ExploitFixer packet-limiter/command-blocker/core and GrimAC config; stability_performance (+3.0) tuned purpur.yml, WildStacker, and 3 LagFixer modules on disk, but remains capped at 73.5 ceiling and penalized until a fresh server boot proves lower error counts and higher TPS than the stale 20:22 baseline (11 errors, 16.90 TPS).",
+      "remaining_flaws": [
+        "stability_performance: No fresh server boot has been run since 20:22 (pre-v0.03), so latest boot metrics remain stuck at 11 pre-Done ERROR lines, 4 RED plugins, and 16.90 TPS at 3146.9 MB PeakRSS; purpur.yml, LagFixer, WildStacker, and Paper configs remain unverified at runtime.",
+        "stability_performance: Non-exempt plugins LiteBans and OmniGiftCode still lack verified SQLite/local fallback or timeout fixes for 11.11.11.20 MySQL failures seen in the latest boot log (only OmniFunnel, OmniNetworkBackend, OmniTopupBackend, and OmniVoteBackend are exempt LAN backends).",
+        "ui_ux_cohesion: Additional plugin message files remain to be audited and localized (OmniSignLink/membership-gui, OmniMMOUpgrade, OmniInventoryRestore, OmniOrder/languages/en_US.yml, OmniCrates/lang/lang_en.yml, OmniChickenFarm), and JAR-level console strings in OmniGiftCode and OmniCloneBackend still emit Vietnamese/legacy LeDatManaged text.",
+        "gameplay_features: Cumulative v0.03 and v0.04 edits across 13 gameplay plugin configs (including EvenMoreFish, OmniArsenal, OmniHorseRace, OmniKeeper, OmniMarry, OmniSoul, OmniTerritory) need a live server boot check to verify clean parsing and zero startup warnings.",
+        "security_anti_exploit: ExploitFixer packet-limiter.yml, command-blocker.yml, config.yml, and GrimAC/config.yml hardening needs live boot and client-join verification to confirm no config schema warnings or false-positive kicks."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 11,
+        "warnings": 90,
+        "malware_hits": 0,
+        "tps": 16.9,
+        "mem_avail_mb": 786.9
       }
     }
   ]
