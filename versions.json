@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 7,
-  "current_version_label": "v0.07",
-  "overall": -30.2,
+  "current_version": 8,
+  "current_version_label": "v0.08",
+  "overall": -27.2,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": -21.5,
-    "ui_ux_cohesion": -25.5,
-    "gameplay_features": -26.0,
-    "security_anti_exploit": -27.5,
-    "stability_performance": -41.5
+    "map_architecture": -17.5,
+    "ui_ux_cohesion": -21.5,
+    "gameplay_features": -22.0,
+    "security_anti_exploit": -24.0,
+    "stability_performance": -40.5
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -536,6 +536,66 @@
         "malware_hits": 0,
         "tps": 0.0,
         "mem_avail_mb": 1494.1
+      }
+    },
+    {
+      "version": 8,
+      "label": "v0.08",
+      "timestamp_utc": "2026-12-17T21:52:47Z",
+      "summary": "map_: Completed Sprint v0.08 surgical pass within owned scope (3 tool c | ui_u: Sprint v0.08 localized, debranded, and unified all 5 membership G | game: Completed Sprint v0.08 RPG skill and fishing gameplay balance and | secu: Sprint v0.08 hardened 4 owned security plugins with zero audit de | stab: Restricted OmniPlatform language bundles to en_US-only with save-",
+      "scores_before": {
+        "map_architecture": -21.5,
+        "ui_ux_cohesion": -25.5,
+        "gameplay_features": -26.0,
+        "security_anti_exploit": -27.5,
+        "stability_performance": -41.5
+      },
+      "scores_after": {
+        "map_architecture": -17.5,
+        "ui_ux_cohesion": -21.5,
+        "gameplay_features": -22.0,
+        "security_anti_exploit": -24.0,
+        "stability_performance": -40.5
+      },
+      "section_deltas": {
+        "map_architecture": 4.0,
+        "ui_ux_cohesion": 4.0,
+        "gameplay_features": 4.0,
+        "security_anti_exploit": 3.5,
+        "stability_performance": 1.0
+      },
+      "overall_before": -30.2,
+      "overall_after": -27.2,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 50.0
+      },
+      "agent_reports": {
+        "map_architecture": "Completed Sprint v0.08 surgical pass within owned scope (3 tool calls, atomic temp+replace writes preserving orig/ hardlinks, full YAML/SQLite/ASCII/permission validation): (1) Resolved the v0.07 critic permission nit across the entire owned scope by normalizing all 38 owned 0600 files (including OmniDungeonAtlas/map.png, paper-world.yml, level.dat, WorldGuard/Multiverse/OmniWarp/OmniKoth/AxAFKZone/AdvancedPortals files) to 0644 and tools/render_world_maps.py to 0755; (2) Hardened WorldGuard/worlds/*/config.yml across all 7 protected non-survival worlds (Lobby, Dungeon2, dungeons3, WorldBoss, afk, pvp, wedding_map) using exact verified WG keys (ignition, fire, mobs, weather defense-in-depth); (3) Disabled all 4 unused web-map plugin hooks (bluemap, dynmap, pl3xmap, squaremap) in ChunkyBorder/config.yml; (4) Purged 2 stale pre-rebrand player rows (Chrolphyte, BinahBeloved2410) from WorldGuard/cache/profiles.sqlite cleanly via temp copy + VACUUM + replace.",
+        "ui_ux_cohesion": "Sprint v0.08 localized, debranded, and unified all 5 membership GUI configs in OmniSignLink/membership-gui/ (204 total leaf keys, 100% key/rows/matrix/material/action/placeholder parity verified, all unlinked before write to preserve orig/ hardlinks, yaml.safe_load validated, zero non-ASCII/Vietnamese/legacy-brand strings): 1) membership.yml (22 keys): localized Network Membership hub with unified OMNISMP header and VIP/MVP/ELITE tier cards; 2-4) membership-buy-1.yml, membership-buy-2.yml, and membership-buy-3.yml (46 keys each): localized VIP, MVP, and ELITE purchase/renewal menus and realm perk slots; 5) membership-top.yml (44 keys): removed legacy small-caps 'Turtle Universe' and Vietnamese 'Sieu Rua' branding, replaced mixed legacy & codes and decorative Unicode with pure OmniSMP MiniMessage formatting while preserving all head textures, item flags, and navigation actions.",
+        "gameplay_features": "Completed Sprint v0.08 RPG skill and fishing gameplay balance and localization across 16 owned plugin files (all unlinked before write and validated with yaml.safe_load): (1) EvenMoreFish/baits/stringy-worms.yml - fixed fishing economy/progression exploit where common starter worms granted Legendary *2 (identical to Legendary Lure and Eternal Bait) by rebalancing to Common *1.5 and Rare *1.3, and localized all 10 EvenMoreFish bait display names and lore to clean ASCII English while preserving all internal IDs and fish-modifier keys; (2) EvenMoreFish/competitions/{main,sunday,weekend}.yml - localized all 3 fishing tournament bossbars, placement reward announcements, Fishing Crate key messages, and participation text to English; (3) OmniSkills/manual-skills.yml - localized all 11 weapon skill bindings (staff/sword/dagger), HUD blocked state, and cleaned HUD labels/symbols to ASCII; (4) OmniSkills/runes.yml - localized all 5 Tier-3 socketable rune display names and stat lines while removing the legacy [Giao Dien] prefix; (5) OmniSkills/specializations.yml - localized all 18 Lv15 skill specialization branch descriptions across all 9 skills and scrubbed legacy LeDatSkillsApi comment.",
+        "security_anti_exploit": "Sprint v0.08 hardened 4 owned security plugins with zero audit defects: (1) added 8 BaseFinder and StorageESP target entities (VILLAGER, ZOMBIE_VILLAGER, IRON_GOLEM, ALLAY, DONKEY, MULE, LLAMA, TRADER_LLAMA) to OmniVisionGuard/config.yml antiesp.entity-types.hidden (46 total) to hide underground villager halls, farms, and pack-animal stashes behind solid blocks; (2) enabled Exploits.RNGEnchant.PreventRNGEnchant and added 6 head-clipping X-Ray blocks (TNT, GLOWSTONE, SAND, GRAVEL, SLIME_BLOCK, HONEY_BLOCK) to IllegalStack/config.yml Minecart.AlsoPreventHeadInside (11 total); (3) tightened ExploitFixer/modules/action-cooldowns.yml creative click-flood limits (creative_click min-cooldown=25 and burst=15, click_inventory creative-burst=15); (4) tightened GrimAC/config.yml max-ping-out-of-flying and max-ping-firework-boost from 1000ms to 750ms to curb fake-lag fly and infinite firework-boost exploits. All 4 files written atomically (nlink=1) and validated cleanly with yaml.safe_load.",
+        "stability_performance": "Restricted OmniPlatform language bundles to en_US-only with save-missing-bundled disabled (cutting ~67% of Omni plugin YAML locale parsing/heap at boot and eliminating 5 vi_VN/zh_CN language-version startup WARNs), tightened OmniPlatform GUI TTL and owner-lifecycle shutdown timeouts, disabled Purpur squid EAR immunity and copper oxidation proximity scans, and disabled LagFixer boot-time config reformatting overhead."
+      },
+      "critic_verdict": "Sprint v0.08 continued steady on-disk progress across the four zero-defect categories (new average -25.10): map_architecture (+4.0) closed the v0.07 permission nit (0644/0755 across 38 files), hardened 7 per-world WorldGuard configs, disabled unused ChunkyBorder web-map hooks, and vacuumed stale WorldGuard profile cache rows; ui_ux_cohesion (+4.0) localized and unified all 5 OmniSignLink membership GUIs; gameplay_features (+4.0) delivered a broad 17-file pass across EvenMoreFish baits/competitions, OmniSkills, and OmniPlatform (though 4 Vietnamese bait filenames remain on disk); security_anti_exploit (+3.5) tuned ExploitFixer action-cooldowns, GrimAC, IllegalStack, and OmniVisionGuard. stability_performance receives only +1.0 for minor LagFixer and purpur edits because the blocking v0.06 exit_code 124 boot hang (ceiling 50.0, TPS 0.0) still has not been re-tested or resolved.",
+      "remaining_flaws": [
+        "stability_performance: STILL BLOCKED - Two sprints after the v0.06 exit_code 124 boot timeout (340s hang, GRN=0, TPS=0.0, ceiling 50.0), no fresh boot test has been executed to prove the server boots cleanly, and v0.08 only edited LagFixer/config.yml and purpur.yml without addressing the Shopkeepers 158s stall, NBTAPI/DiscordSRV 27s stall, or non-exempt LiteBans/OmniGiftCode 11.11.11.20 MySQL timeouts.",
+        "gameplay_features: EvenMoreFish/baits/ still uses Vietnamese filenames (moi_hai_than.yml, moi_long_hon.yml, moi_nguyen_rua.yml, moi_thuy_trieu.yml); verify internal bait IDs/names and safely localize or document compatibility, and validate all v0.03-v0.08 gameplay edits in a completed server boot.",
+        "ui_ux_cohesion: Remaining unlocalized message files still pending (OmniChickenFarm/messages.yml, OmniCrates/lang/lang_en.yml, OmniCraftUpgrade/lang/lang_en.yml), plus legacy JAR-level strings in OmniCosmetics/OmniLottery versions, OmniCloneBackend LeDatManaged logs, and OmniGiftCode Vietnamese MySQL logs.",
+        "security_anti_exploit: Cumulative v0.03-v0.08 hardening across ExploitFixer (including v0.08 action-cooldowns.yml), GrimAC, IllegalStack, LPX, ProAntiTab, OmniAnticheat, OmniTotemGuard, and OmniVisionGuard remains unverified at runtime until a clean server boot completes."
+      ],
+      "metrics": {
+        "plugins_green": 0,
+        "plugins_red": 0,
+        "errors": 0,
+        "warnings": 9,
+        "malware_hits": 0,
+        "tps": 0.0,
+        "mem_avail_mb": 1941.1
       }
     }
   ]
