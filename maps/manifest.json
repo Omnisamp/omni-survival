@@ -18,6 +18,14 @@
         "y": 138.0,
         "z": 3600.48
       },
+      "spawn_lighting": {
+        "status": "lit",
+        "block_light": 13,
+        "sky_light": 15,
+        "has_local_emitter": true,
+        "is_light_on": false
+      },
+      "afk_wg_mismatches": [],
       "pvp": true,
       "border": {
         "world": "Lobby",
@@ -176,6 +184,14 @@
         "y": 34.0,
         "z": 198.5
       },
+      "spawn_lighting": {
+        "status": "lit",
+        "block_light": 14,
+        "sky_light": 9,
+        "has_local_emitter": true,
+        "is_light_on": false
+      },
+      "afk_wg_mismatches": [],
       "pvp": false,
       "border": {
         "world": "Dungeon2",
@@ -241,6 +257,14 @@
         "y": 90.0,
         "z": -179.58
       },
+      "spawn_lighting": {
+        "status": "lit",
+        "block_light": 14,
+        "sky_light": 3,
+        "has_local_emitter": true,
+        "is_light_on": false
+      },
+      "afk_wg_mismatches": [],
       "pvp": false,
       "border": {
         "world": "dungeons3",
@@ -504,6 +528,14 @@
         "y": 241.0,
         "z": 296.5
       },
+      "spawn_lighting": {
+        "status": "lit",
+        "block_light": 0,
+        "sky_light": 15,
+        "has_local_emitter": true,
+        "is_light_on": false
+      },
+      "afk_wg_mismatches": [],
       "pvp": false,
       "border": {
         "world": "WorldBoss",
@@ -562,6 +594,14 @@
         "y": 83.0,
         "z": -3.5
       },
+      "spawn_lighting": {
+        "status": "lit",
+        "block_light": 0,
+        "sky_light": 6,
+        "has_local_emitter": true,
+        "is_light_on": false
+      },
+      "afk_wg_mismatches": [],
       "pvp": false,
       "border": {
         "world": "afk",
@@ -618,6 +658,14 @@
         "y": 74.0,
         "z": 214.5
       },
+      "spawn_lighting": {
+        "status": "lit",
+        "block_light": 10,
+        "sky_light": 9,
+        "has_local_emitter": true,
+        "is_light_on": false
+      },
+      "afk_wg_mismatches": [],
       "pvp": true,
       "border": {
         "world": "pvp",
@@ -693,6 +741,14 @@
         "y": 112.0,
         "z": 1454.45
       },
+      "spawn_lighting": {
+        "status": "lit",
+        "block_light": 11,
+        "sky_light": 4,
+        "has_local_emitter": false,
+        "is_light_on": false
+      },
+      "afk_wg_mismatches": [],
       "pvp": false,
       "border": {
         "world": "wedding_map",
@@ -744,6 +800,14 @@
         "y": 66.0,
         "z": 0.5
       },
+      "spawn_lighting": {
+        "status": "lit",
+        "block_light": 0,
+        "sky_light": 15,
+        "has_local_emitter": true,
+        "is_light_on": false
+      },
+      "afk_wg_mismatches": [],
       "pvp": true,
       "border": {
         "world": "new_overworld",
@@ -795,6 +859,14 @@
         "y": 86.0,
         "z": 0.5
       },
+      "spawn_lighting": {
+        "status": "lit",
+        "block_light": 0,
+        "sky_light": 0,
+        "has_local_emitter": true,
+        "is_light_on": false
+      },
+      "afk_wg_mismatches": [],
       "pvp": true,
       "border": {
         "world": "new_overworld_nether",
@@ -846,6 +918,14 @@
         "y": 49.0,
         "z": 0.5
       },
+      "spawn_lighting": {
+        "status": "sky_lit",
+        "block_light": 0,
+        "sky_light": 15,
+        "has_local_emitter": false,
+        "is_light_on": false
+      },
+      "afk_wg_mismatches": [],
       "pvp": true,
       "border": {
         "world": "new_overworld_the_end",

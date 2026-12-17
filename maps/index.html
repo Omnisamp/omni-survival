@@ -218,13 +218,17 @@ function selectWorld(name) {
   const sp = CUR.spawn ? `${Math.round(CUR.spawn.x)}, ${Math.round(CUR.spawn.y)}, ${Math.round(CUR.spawn.z)}` : 'n/a';
   const b = CUR.border ? `(${CUR.border.centerX}, ${CUR.border.centerZ}) r=${CUR.border.radiusX}x${CUR.border.radiusZ}` : 'none';
   const vp = `[${CUR.viewport.min_x}..${CUR.viewport.max_x}], [${CUR.viewport.min_z}..${CUR.viewport.max_z}]`;
-  const viol = (CUR.border_violations || []).length + (CUR.wg_priority_conflicts || []).length + (CUR.oos_labeled_pins || []).length + (CUR.oos_unlabeled_npc_pins || 0);
+  const sl = CUR.spawn_lighting || {};
+  const slText = sl.status === 'unloaded' ? 'unloaded (.mca pending)' : `${sl.status || 'n/a'} (BL:${sl.block_light ?? '-'} SL:${sl.sky_light ?? '-'}${sl.has_local_emitter ? ' +emitter' : ''})`;
+  const viol = (CUR.border_violations || []).length + (CUR.wg_priority_conflicts || []).length + (CUR.afk_wg_mismatches || []).length + (CUR.oos_labeled_pins || []).length + (CUR.oos_unlabeled_npc_pins || 0) + (sl.status === 'dark' ? 1 : 0);
   document.getElementById('meta').innerHTML = `
     <div class="stat"><div class="k">World</div><div class="v">${esc(CUR.world)}</div></div>
     <div class="stat"><div class="k">Spawn (X, Y, Z)</div><div class="v mono">${esc(sp)}</div></div>
     <div class="stat clickable" id="stat-border" onclick="inspectBorder()"><div class="k">ChunkyBorder</div><div class="v mono">${esc(b)}</div></div>
     <div class="stat"><div class="k">PvP / Audit</div><div class="v">${CUR.pvp ? 'Enabled' : 'Disabled'} / <span class="${viol === 0 ? 'ok' : 'warn'}">${viol === 0 ? '0 Issues' : viol + ' Issues'}</span></div></div>
-    <div class="stat" style="grid-column: span 2;"><div class="k">Map Viewport / Atlas Routes</div><div class="v mono">${esc(vp)} | ${CUR.atlas_route_edges || 0} edges</div></div>
+    <div class="stat"><div class="k">Spawn Lighting</div><div class="v mono">${esc(slText)}</div></div>
+    <div class="stat"><div class="k">Atlas Routes</div><div class="v mono">${CUR.atlas_route_edges || 0} edges</div></div>
+    <div class="stat" style="grid-column: span 2;"><div class="k">Map Viewport</div><div class="v mono">${esc(vp)}</div></div>
   `;
   document.getElementById('pins').innerHTML = (CUR.pins || []).map((p, i) =>
     `<tr onmouseenter="setHighlight('pin', ${i}, 'Pin ${esc(p.label)} | X:${p.x} Z:${p.z}')" onclick="setHighlight('pin', ${i}, 'Pin ${esc(p.label)} | X:${p.x} Z:${p.z}')"><td>${esc(p.label)}</td><td class="mono">${p.x}</td><td class="mono">${p.z}</td></tr>`
@@ -263,7 +267,7 @@ fetch('manifest.json').then(r => r.json()).then(d => {
   DATA = d;
   const totalPins = d.worlds.reduce((a, w) => a + (w.pins || []).length, 0);
   const totalRg = d.worlds.reduce((a, w) => a + (w.wg_regions || []).length, 0);
-  const totalViol = d.worlds.reduce((a, w) => a + (w.border_violations || []).length + (w.wg_priority_conflicts || []).length + (w.oos_labeled_pins || []).length + (w.oos_unlabeled_npc_pins || 0), 0);
+  const totalViol = d.worlds.reduce((a, w) => a + (w.border_violations || []).length + (w.wg_priority_conflicts || []).length + (w.afk_wg_mismatches || []).length + (w.oos_labeled_pins || []).length + (w.oos_unlabeled_npc_pins || 0) + ((w.spawn_lighting && w.spawn_lighting.status === 'dark') ? 1 : 0), 0);
   document.getElementById('summary').textContent = `${d.worlds.length} worlds | ${totalPins} labeled pins | ${totalRg} WorldGuard regions | ${totalViol} alignment issues`;
   document.getElementById('tabs').innerHTML = d.worlds.map(w =>
     `<button class="tab" data-world="${esc(w.world)}" onclick="selectWorld('${esc(w.world)}')">${esc(w.world)}</button>`
