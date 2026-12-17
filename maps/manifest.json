@@ -37,7 +37,8 @@
       },
       "entity_clutter": {
         "total": 49,
-        "junk_entities": 0
+        "junk_entities": 0,
+        "legacy_text_hits": 0
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
@@ -221,7 +222,8 @@
       },
       "entity_clutter": {
         "total": 21,
-        "junk_entities": 0
+        "junk_entities": 0,
+        "legacy_text_hits": 0
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
@@ -312,7 +314,8 @@
       },
       "entity_clutter": {
         "total": 89,
-        "junk_entities": 0
+        "junk_entities": 0,
+        "legacy_text_hits": 0
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
@@ -601,7 +604,8 @@
       },
       "entity_clutter": {
         "total": 0,
-        "junk_entities": 0
+        "junk_entities": 0,
+        "legacy_text_hits": 0
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
@@ -685,7 +689,8 @@
       },
       "entity_clutter": {
         "total": 14,
-        "junk_entities": 0
+        "junk_entities": 0,
+        "legacy_text_hits": 0
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
@@ -767,7 +772,8 @@
       },
       "entity_clutter": {
         "total": 0,
-        "junk_entities": 0
+        "junk_entities": 0,
+        "legacy_text_hits": 0
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
@@ -868,7 +874,8 @@
       },
       "entity_clutter": {
         "total": 93,
-        "junk_entities": 0
+        "junk_entities": 0,
+        "legacy_text_hits": 0
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
@@ -945,7 +952,8 @@
       },
       "entity_clutter": {
         "skipped_survival": true,
-        "junk_entities": 0
+        "junk_entities": 0,
+        "legacy_text_hits": 0
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
@@ -1022,7 +1030,8 @@
       },
       "entity_clutter": {
         "skipped_survival": true,
-        "junk_entities": 0
+        "junk_entities": 0,
+        "legacy_text_hits": 0
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
@@ -1099,7 +1108,8 @@
       },
       "entity_clutter": {
         "skipped_survival": true,
-        "junk_entities": 0
+        "junk_entities": 0,
+        "legacy_text_hits": 0
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],

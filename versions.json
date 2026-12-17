@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 27,
-  "current_version_label": "v0.27",
-  "overall": 29.8,
+  "current_version": 28,
+  "current_version_label": "v0.28",
+  "overall": 32.8,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": 72.0,
-    "ui_ux_cohesion": 59.5,
-    "gameplay_features": 40.0,
-    "security_anti_exploit": 42.0,
-    "stability_performance": -10.5
+    "map_architecture": 76.5,
+    "ui_ux_cohesion": 64.0,
+    "gameplay_features": 43.0,
+    "security_anti_exploit": 45.5,
+    "stability_performance": -9.0
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -1754,6 +1754,67 @@
         "malware_hits": 0,
         "tps": 13.7,
         "mem_avail_mb": 3413.4
+      }
+    },
+    {
+      "version": 28,
+      "label": "v0.28",
+      "timestamp_utc": "2026-12-17T23:31:21Z",
+      "summary": "map_: Completed Sprint v0.28 by auditing and scrubbing 27 live legacy b | ui_u: Sprint v0.28 UI/UX & Presentation sweep completed across 63 files | game: Sprint v0.28 PvE dungeon boss and shopkeeper polish across 75 own | secu: Sprint v0.28 security and anti-exploit hardening completed across | stab: Sprint v0.28 post-Done TPS stabilization and RAM/thread tuning (0",
+      "scores_before": {
+        "map_architecture": 72.0,
+        "ui_ux_cohesion": 59.5,
+        "gameplay_features": 40.0,
+        "security_anti_exploit": 42.0,
+        "stability_performance": -10.5
+      },
+      "scores_after": {
+        "map_architecture": 76.5,
+        "ui_ux_cohesion": 64.0,
+        "gameplay_features": 43.0,
+        "security_anti_exploit": 45.5,
+        "stability_performance": -9.0
+      },
+      "section_deltas": {
+        "map_architecture": 4.5,
+        "ui_ux_cohesion": 4.5,
+        "gameplay_features": 3.0,
+        "security_anti_exploit": 3.5,
+        "stability_performance": 1.5
+      },
+      "overall_before": 29.8,
+      "overall_after": 32.8,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 73.5
+      },
+      "agent_reports": {
+        "map_architecture": "Completed Sprint v0.28 by auditing and scrubbing 27 live legacy brand, Vietnamese, and decorative-Unicode traces embedded directly inside world Anvil (.mca) NBT data (all written atomically via temp+replace, 1 .mca at a time + gc.collect()): (1) rebranded 2 Lobby hanging signs at (3666,139,3613) and (3666,139,3619) from IS7MC.NET to OMNISMP.NET and 1 command block at (3605,137,3595) from is7mc_golden_crate to omnisamp_golden_crate in Lobby/region/r.7.7.mca; (2) rebranded 3 IS7MC TRADE ARMOR item_display entities in Lobby/entities/r.6.7.mca to OMNISMP TRADE ARMOR; (3) rebranded 12 IS7MC TRADE WEAPONS/TOOLS/NL/ARMOR item_display entities (normalizing NL to MATERIALS) and translated all 5 Vietnamese dungeon crate pedestal CustomNames (Crimson Lotus, Abyssal Sea, Azure Sands, Shadow Guard, Celestial Star Dungeon Crate Pedestal) in dungeons3/entities/r.-1.-1.mca; (4) replaced decorative Unicode symbols in 4 Dungeon2 text_display entities with ASCII equivalents ([X], [*]); (5) added legacy_text_hits tracking to audit_entity_clutter() in tools/render_world_maps.py and regenerated manifest.json, verifying 10/10 lit, 10/10 level_dat_spawn_synced, 0 junk_entities, and 0 legacy_text_hits.",
+        "ui_ux_cohesion": "Sprint v0.28 UI/UX & Presentation sweep completed across 63 files: (1) Unified remaining MiniMessage color tokens and off-palette hex codes across OmniBundle, OmniGiftCode, OmniNetworkBackend messages.yml and OmniItemsJoin, OmniPrettyEnchants, OmniVisionGuard languages/en_US.yml to the OMNI SURVIVAL palette (#FFD54A, #57C7FF, #55D68A, #B880FF, #BFC7D5, #FF5A6E, #FFA94D); (2) Harmonized all remaining Omni* GUI/menu/dialog configs across OmniSoul, OmniMarry, OmniCraftUpgrade, OmniStore, OmniAEAddons, and OmniCosmetics (30 GUI/inventory/dialog files) plus zMenu/inventories/{LEADERBOARD,TEST,soloranks}.yml; (3) Replaced decorative Unicode symbols with standard ASCII punctuation across OmniRecombobulator/guis.yml, OmniStore/inventories/*.yml, OmniCosmetics/languages/en_US.yml, OmniSkills/languages/en_US.yml, and zMenu/inventories/TEST.yml.",
+        "gameplay_features": "Sprint v0.28 PvE dungeon boss and shopkeeper polish across 75 owned YAML files (74 MythicMobs configs + OmniKeeper/shops.yml; all unlinked before write to preserve orig/ hardlinks, 100% yaml.safe_load validated, 0 remaining Vietnamese lines across all 161 MythicMobs files and OmniKeeper/shops.yml): (1) Localized all Stage 01 through Stage 06 MythicMobs dungeon bosses, boss bar titles, elite minions, summons, tutorial boss, and survival frontier mobs to clean English (Ruin Sentinel, Bloodmoon Wolf King, Inferno Demon Lord, Eternal Frost Emperor, Void Overlord, Primordial Celestial, and all 30+ minions/frontier mobs); (2) Translated all 286 dungeon boss combat telegraphs, combo warnings, and phase announcements across Active.yml, Combos.yml, and Phases.yml while replacing Unicode combat symbols with clean ASCII ([!], [*], >) and preserving all MythicMobs mechanics, radii, and mob/skill IDs; (3) Localized all 37 shopkeeper GUI names in OmniKeeper/shops.yml to natural English matching OmniCraftUpgrade categories.",
+        "security_anti_exploit": "Sprint v0.28 security and anti-exploit hardening completed across 4 owned YAML configs with full yaml.safe_load validation and intact orig/ hardlinks (all edited files confirmed links=1): (1) GrimAC/config.yml tightened impossible block-placement cancellation thresholds (FabricatedPlace 2->0, FarPlace 2->0, PositionPlace 3->1, RotationPlace 3->1) and reduced packet-spam-threshold from 75 to 50 to disconnect illegal packet flooders faster; (2) ExploitFixer/modules/packet-filter.yml added 7 missing 1.21.11 operator/test-block, container-button, spectator-teleport, and chat-session packet cooldowns (ServerboundSetTestBlockPacket, ServerboundTestInstanceBlockActionPacket, ServerboundContainerButtonClickPacket, ServerboundLockDifficultyPacket, ServerboundChangeDifficultyPacket, ServerboundTeleportToEntityPacket, ServerboundChatSessionUpdatePacket); (3) LPX/config.yml tightened far-place crasher bounds (place.a max 100->32 and max-vl 10->5, place.c max 50->24 and max-vl 5->3), payload flood cap (payload.b max 10->6 per second), and book edit burst limit (book.a max 8->5); (4) OmniVisionGuard/config.yml tightened antifreecam max-block-distance (5.5->5.2) and scoring thresholds (alert 14->12, kick 24->20, tempban 30->26) for faster freecam/chest-aura mitigation without risking legit reach false positives. All preserved owner files and LuckPerms groups remain untouched.",
+        "stability_performance": "Sprint v0.28 post-Done TPS stabilization and RAM/thread tuning (0 JAR rebuilds to preserve PluginRemapper cache): (1) Disabled LagFixer LagShield dynamic_view_distance and dynamic_simulation_distance mutations in server/plugins/LagFixer/modules/LagShield.yml to stop main-thread view-distance thrashing across 10 worlds during startup TPS recovery, while keeping dynamic_tick_speed and tps_threshold protection active. (2) Tightened server/plugins/LagFixer/modules/WorldCleaner.yml interval 300->240s to clear stale ground items faster. (3) Trimmed server/plugins/OmniPlatform/config.yml executor thread budgets (core 2->1, max 4->3) and relaxed plugin-health flush timers (min-update 5000->10000ms, flush 2000->5000ms). (4) Tightened server/plugins/WildStacker/config.yml linked-entities max-distance 15->10. (5) Disabled entities-can-use-portals in server/purpur.yml to prevent idle mobs from force-loading cross-dimension chunks, and reduced lightning_rod range 128->64. Verified all 17 owned YAML files cleanly via PyYAML."
+      },
+      "critic_verdict": "STRONG_ON_DISK_WORK_UNVERIFIED_BOOT: v0.28 delivered strong, verified on-disk improvements in map_architecture (27 live legacy brand/Vietnamese/Unicode traces scrubbed inside Anvil .mca NBT chunks plus legacy_text_hits audit), ui_ux_cohesion (60+ GUI, inventory, dialog, and language files updated across OmniCosmetics, OmniCraftUpgrade, OmniStore, OmniMarry, zMenu, and 8 language configs), security_anti_exploit (ExploitFixer packet-filter, GrimAC, LPX, OmniVisionGuard), and gameplay_features (MythicMobs DG01-DG06 droptables, frontier mobs/spawns, OmniKeeper shops), with 0 mechanical audit defects across those 4 sections. However, stability_performance remains negative (-9.0) because no fresh boot ran to verify TPS recovery beyond 13.70, non-exempt MySQL timeout configs (LiteBans, OmniGiftCode, OmniSignLink) are still untouched, and legacy filenames persist in OmniCrates and MythicMobs.",
+      "remaining_flaws": [
+        "Stability/Performance (CRITICAL): No fresh QA boot ran in v0.28 (latest.log is still the stale v0.27 boot at 13.70 TPS, Done 133.204s, PeakRSS 2765.7 MB); run a fresh boot to verify LagFixer, WildStacker, purpur.yml, Anvil NBT, and 60+ UI/security edits.",
+        "Stability/Performance (ROOT CAUSE UNTOUCHED): Non-exempt MySQL configs LiteBans/config.yml, OmniGiftCode/config.yml, and OmniSignLink/config.yml remain untouched (~5.7h old), preserving 7 non-exempt pre-Done ERROR lines (+1 post-Done) and main-thread connection timeout stalls. Switch non-exempt plugins to local SQLite/H2 or non-blocking fallback.",
+        "Gameplay/Brand Hygiene (PERSISTENT): Legacy brand and Vietnamese filenames remain on disk in OmniCrates/crates/ (ba_tuoc.yml, cauca.yml, dungeon_hacuyen.yml, dungeon_xichhoa.yml, huyet_quy.yml, ky_si.yml, tan_thu.yml, ve_than.yml) and MythicMobs (mobs/IS7MC_Tutorial.yml, mobs/is7-survival-frontier-mobs.yml, randomspawns/is7-survival-frontier-spawns.yml); rename all to clean OmniSMP English identifiers.",
+        "Brand Hygiene: Shaded vn.ledat.* package paths remain in OmniNetworkBackend and OmniPlatform JARs; relocate shaded namespaces to gg.omnisamp.*.",
+        "Security: LiteBans still fails MySQL initialization in standalone QA boot, and v0.28 changes to ExploitFixer packet-filter, GrimAC, LPX, and OmniVisionGuard are not yet runtime-verified by a fresh boot."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 11,
+        "warnings": 84,
+        "malware_hits": 0,
+        "tps": 13.7,
+        "mem_avail_mb": 3230.7
       }
     }
   ]
