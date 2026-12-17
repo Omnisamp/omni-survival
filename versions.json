@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 5,
-  "current_version_label": "v0.05",
-  "overall": -36.2,
+  "current_version": 6,
+  "current_version_label": "v0.06",
+  "overall": -33.2,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": -30.5,
-    "ui_ux_cohesion": -33.5,
-    "gameplay_features": -33.0,
-    "security_anti_exploit": -34.0,
-    "stability_performance": -39.5
+    "map_architecture": -26.0,
+    "ui_ux_cohesion": -29.5,
+    "gameplay_features": -29.5,
+    "security_anti_exploit": -31.0,
+    "stability_performance": -43.0
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -31,15 +31,15 @@
     "stability_performance": "Do On Dinh Runtime, 0 Loi & TPS/RAM"
   },
   "last_boot_metrics": {
-    "tested_version": "v0.02",
+    "tested_version": "v0.06",
     "java": "java-25-openjdk-amd64",
-    "plugins_total": 139,
-    "plugins_green": 135,
-    "plugins_red": 4,
-    "errors": 11,
-    "warnings": 90,
-    "tps_5s": 16.9,
-    "peak_ram_mb": 3146.9
+    "plugins_total": 0,
+    "plugins_green": 0,
+    "plugins_red": 0,
+    "errors": 0,
+    "warnings": 9,
+    "tps_5s": 0.0,
+    "peak_ram_mb": 1788.2
   },
   "history": [
     {
@@ -414,6 +414,67 @@
         "malware_hits": 0,
         "tps": 16.9,
         "mem_avail_mb": 1279.3
+      }
+    },
+    {
+      "version": 6,
+      "label": "v0.06",
+      "timestamp_utc": "2026-12-17T21:48:26Z",
+      "summary": "map_: Completed Sprint v0.06 surgical pass within owned scope (3 tool c | ui_u: Sprint v0.06 localized, color-unified, and cleaned 4 high-impact  | game: Completed Sprint v0.06 gameplay balance and full localization acr | secu: Sprint v0.06 hardened 4 owned security plugins with zero audit de | stab: Hardened active Gale/Leaf 1.21.11 projectile chunk-load limits, m",
+      "scores_before": {
+        "map_architecture": -30.5,
+        "ui_ux_cohesion": -33.5,
+        "gameplay_features": -33.0,
+        "security_anti_exploit": -34.0,
+        "stability_performance": -39.5
+      },
+      "scores_after": {
+        "map_architecture": -26.0,
+        "ui_ux_cohesion": -29.5,
+        "gameplay_features": -29.5,
+        "security_anti_exploit": -31.0,
+        "stability_performance": -43.0
+      },
+      "section_deltas": {
+        "map_architecture": 4.5,
+        "ui_ux_cohesion": 4.0,
+        "gameplay_features": 3.5,
+        "security_anti_exploit": 3.0,
+        "stability_performance": -3.5
+      },
+      "overall_before": -36.2,
+      "overall_after": -33.2,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 50.0
+      },
+      "agent_reports": {
+        "map_architecture": "Completed Sprint v0.06 surgical pass within owned scope (3 tool calls, atomic temp+replace writes preserving orig/ hardlinks, full YAML/Python/ASCII/PNG validation): (1) Purged 24.7 MB of leftover archive/modded/OS junk from owned world directories (dungeons3/Lone hill (cave_ores).rar, dungeons3/serverconfig/ Forge JourneyMap config, wedding_map/desktop.ini, afk/level.dat_old.gz); (2) Replaced missing MythicMobs IDs (UndeadMiner, AncientMiner) in OmniKoth/farm-zones/mob-pools/undead.yml with verified vanilla undead spawns (ZOMBIE, SKELETON, HUSK, STRAY) and enabled the Stage 1 dungeons3 FarmZone (example-undead-mine.yml); (3) Enhanced tools/render_world_maps.py to render Multiverse-Core dimension spawn markers and AdvancedPortals portal pins, then re-rendered and verified all 10 640x480 maps in gh-pages-repo/maps/ so every single world (including new_overworld_nether and new_overworld_the_end) now displays verified visible pins (Lobby 40 pins, Nether 1 pin, End 1 pin).",
+        "ui_ux_cohesion": "Sprint v0.06 localized, color-unified, and cleaned 4 high-impact Omni* message and GUI YAML files (326 total leaf keys preserved with 100% key parity, all unlinked before write, yaml.safe_load validated, zero non-ASCII or Vietnamese characters): 1) OmniAutoCommand/messages.yml (105 keys): localized all schedule, auto-restart countdown, title/subtitle override, and live actionbar ticker strings to pure English MiniMessage with unified OmniSurvival palette; 2) OmniHorseRace/messages.yml (45 keys): localized all race, betting, podium, and player guide strings while preserving legacy hex formatting and removing emojis/decorative Unicode; 3) OmniBundle/messages.yml (76 keys): localized all player, editor, weight-editor, and chat-prompt strings and replaced broken copy-pasted match/claim lore on Weight Editor and Remove Reward buttons with accurate English tooltips; 4) OmniCloneBackend/messages.yml (100 keys): localized all status, virtual, NMS, proxy, rank, metrics, debug, and doctor diagnostic panels and corrected semantic colors on profile import/validate completion messages.",
+        "gameplay_features": "Completed Sprint v0.06 gameplay balance and full localization across 9 owned plugin files in OmniHorseRace and OmniStages (all unlinked before write and validated with yaml.safe_load): (1) OmniHorseRace/horses.yml - fixed Horse 1 speed EV exploit (1.10 speed at 2.5x odds vs 1.00 for all other horses) by balancing speeds across 0.99-1.03 aligned with odds 2.5-3.2, and localized all 6 horse names to clean ASCII English without emojis; (2) OmniHorseRace/messages.yml & gui.yml - fully localized all race announcements, betting messages, rules/tips/schedule/commands guides, and all 5 GUI screens (betting, bet-amount, bet-info, schedule-info, guide) to ASCII English while preserving all placeholders and removing emojis/Unicode symbols; (3) OmniStages/modules/{island-tier,rendering,slayer,gps,gui,shop}.yml - fully localized the entire Stage Overview GUI, Stage GPS item/HUD/bossbar/messages, Maddox Phone & Slayer RNG broadcasts/embeds, Stage Dungeon Shop combat buffs & messages, Island-Tier gate messages, and rendering comments to clean ASCII English.",
+        "security_anti_exploit": "Sprint v0.06 hardened 4 owned security plugins with zero audit defects: (1) closed dyed-shulker X-Ray and ChestESP bypasses in OmniVisionGuard/config.yml by adding all 16 colored *_SHULKER_BOX materials across all 3 protection lists (antixray.hidden-blocks.containers now 32 materials including BEACON, BREWING_STAND, DECORATED_POT, CHISELED_BOOKSHELF; antiesp.block-entities.hidden now 38; antiesp.storage-occlusion.hidden-blocks now 38); (2) added 6 1.21+ packet cooldowns in ExploitFixer/modules/packet-filter.yml for Crafter, Bundle, Jigsaw, Structure, and CommandBlock packet-spam/lag exploits (23 total cooldown rules); (3) removed 4 remaining non-existent world references (Dungeon, Dungeons, Dungeons2, Blood_Catastrophe) from OmniKeepPerWorld/config.yml worlds and backBlock.worlds so policies align strictly with the 10 live worlds on disk; (4) enabled hard-checks.combat.cancel-grounded-criticals in OmniAnticheat/config.yml to actively block confirmed grounded critical-hit packet spoofing. All modified YAMLs validated with yaml.safe_load and nlink=1.",
+        "stability_performance": "Hardened active Gale/Leaf 1.21.11 projectile chunk-load limits, mob/crystal bug fixes, and tick/line-of-sight intervals in gale-world-defaults.yml and gale-global.yml; extended LagFixer EntityLimiter and WorldCleaner coverage to pvp while widening world-monitor scan intervals; and tightened Spigot hanging-entity tick frequency, ground item despawn rate, and raider/flying-monster activation ranges."
+      },
+      "critic_verdict": "Sprint v0.06 produced a split outcome (new average -31.80): four domains delivered concrete on-disk improvements with 0 mechanical defects, led by map_architecture (+4.5 for purging 24.7 MB of world archive/mod junk, fixing OmniKoth undead mob pools and enabling Stage 1 FarmZone, and upgrading render_world_maps.py so all 10 world maps show visible pins), ui_ux_cohesion (+4.0 across 4 Omni* message files with 326 keys at 100% parity), gameplay_features (+3.5 across OmniStages, OmniHorseRace, OmniKeepPerWorld, and Topper), and security_anti_exploit (+3.0 across ExploitFixer, OmniAnticheat, and OmniVisionGuard). However, stability_performance suffered a severe regression (-3.5) as the v0.06 server boot hung for 340s and exited with code 124 (GRN=0, TPS=0.0, ceiling cut to 50.0) after stalling 158s during Shopkeepers loading. Fixing the boot hang and achieving a clean completed boot is the top blocking priority for v0.07.",
+      "remaining_flaws": [
+        "stability_performance: CRITICAL REGRESSION in v0.06 boot QA - server hit the 340.0s timeout (exit_code 124, GRN=0, TPS=0.0, ceiling dropped from 73.5 to 50.0) during plugin loading before reaching onEnable or Done. Boot log shows a 27s stall after NBTAPI update check (21:42:44 to 21:43:11) and a massive 158s stall inside Shopkeepers between 'Compatibility provider loaded: 1_21_R9_paper' (21:43:31) and 'Loading config.' (21:46:09). Investigate whether leaf/gale/paper/purpur/JVM flags, CPU contention, or blocking network/update checks caused the hang.",
+        "stability_performance: Because the boot timed out before plugin enabling, none of the cumulative v0.03-v0.06 config changes across Paper, Purpur, Leaf, Gale, LagFixer, WildStacker, gameplay plugins, or security plugins were verified at runtime, and non-exempt LiteBans and OmniGiftCode 11.11.11.20 MySQL timeouts remain unresolved.",
+        "ui_ux_cohesion: Remaining unlocalized message/GUI YAML files still need cleanup (OmniChickenFarm/messages.yml, OmniCrates/lang/lang_en.yml, OmniCraftUpgrade/lang/lang_en.yml, OmniSignLink/membership-gui/*.yml, OmniAEAddons/menus/*.yml), and plugin metadata/logs still leak legacy strings (OmniCosmetics v2.2.1-ledat40, OmniLottery v1.0.1-ledat17, OmniCloneBackend LeDatManaged thread pool, OmniGiftCode Vietnamese MySQL error).",
+        "gameplay_features: OmniHorseRace, OmniStages (6 modules), OmniKeepPerWorld, and Topper edits from v0.06 (plus all v0.03-v0.05 gameplay edits) remain unverified in a completed server boot due to the exit_code 124 hang.",
+        "security_anti_exploit: ExploitFixer packet-filter.yml, OmniAnticheat, and OmniVisionGuard v0.06 changes (plus prior ExploitFixer/GrimAC/LPX/IllegalStack edits) remain unverified in a completed server boot and live client test."
+      ],
+      "metrics": {
+        "plugins_green": 0,
+        "plugins_red": 0,
+        "errors": 0,
+        "warnings": 9,
+        "malware_hits": 0,
+        "tps": 0.0,
+        "mem_avail_mb": 1561.9
       }
     }
   ]
