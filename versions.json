@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 10,
-  "current_version_label": "v0.10",
-  "overall": -21.2,
+  "current_version": 11,
+  "current_version_label": "v0.11",
+  "overall": -18.2,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": -8.5,
-    "ui_ux_cohesion": -14.0,
-    "gameplay_features": -20.0,
-    "security_anti_exploit": -17.5,
-    "stability_performance": -37.5
+    "map_architecture": -4.0,
+    "ui_ux_cohesion": -9.5,
+    "gameplay_features": -15.5,
+    "security_anti_exploit": -15.0,
+    "stability_performance": -33.5
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -31,15 +31,15 @@
     "stability_performance": "Do On Dinh Runtime, 0 Loi & TPS/RAM"
   },
   "last_boot_metrics": {
-    "tested_version": "v0.10",
+    "tested_version": "v0.11",
     "java": "java-25-openjdk-amd64",
     "plugins_total": 139,
-    "plugins_green": 133,
-    "plugins_red": 6,
-    "errors": 13,
-    "warnings": 84,
-    "tps_5s": 13.9,
-    "peak_ram_mb": 2678.7
+    "plugins_green": 135,
+    "plugins_red": 4,
+    "errors": 11,
+    "warnings": 87,
+    "tps_5s": 14.5,
+    "peak_ram_mb": 2758.3
   },
   "history": [
     {
@@ -717,6 +717,67 @@
         "malware_hits": 0,
         "tps": 13.9,
         "mem_avail_mb": 2317.3
+      }
+    },
+    {
+      "version": 11,
+      "label": "v0.11",
+      "timestamp_utc": "2026-12-17T22:08:42Z",
+      "summary": "map_: Completed Sprint v0.11 surgical pass within owned scope (4 tool c | ui_u: Sprint v0.11 completed a full localization, branding cleanup, and | game: Completed Sprint v0.11 critical runtime bug fixes for both RED ow | secu: Sprint v0.11 verified all 12 owned security plugins booted GREEN  | stab: Restored Paper chunk-system worker-threads to 2 and delay-chunk-u",
+      "scores_before": {
+        "map_architecture": -8.5,
+        "ui_ux_cohesion": -14.0,
+        "gameplay_features": -20.0,
+        "security_anti_exploit": -17.5,
+        "stability_performance": -37.5
+      },
+      "scores_after": {
+        "map_architecture": -4.0,
+        "ui_ux_cohesion": -9.5,
+        "gameplay_features": -15.5,
+        "security_anti_exploit": -15.0,
+        "stability_performance": -33.5
+      },
+      "section_deltas": {
+        "map_architecture": 4.5,
+        "ui_ux_cohesion": 4.5,
+        "gameplay_features": 4.5,
+        "security_anti_exploit": 2.5,
+        "stability_performance": 4.0
+      },
+      "overall_before": -21.2,
+      "overall_after": -18.2,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 73.5
+      },
+      "agent_reports": {
+        "map_architecture": "Completed Sprint v0.11 surgical pass within owned scope (4 tool calls, atomic temp+replace writes preserving orig/ hardlinks, full YAML/Python/ASCII/PNG/permission validation): (1) Verified all 8 owned plugins and all 10 worlds loaded 100% GREEN with 0 errors/warnings in the live v0.10 boot_test.log; (2) Completed Lobby spatial zoning in WorldGuard/worlds/Lobby/regions.yml by adding lobby_fishing_pier (/warp fishing) and lobby_trade_market (/warp trade) at priority 5 (7 named WG zones total); (3) Added worldboss_arena (priority 5, below invincible worldboss_spawn priority 10) in WorldGuard/worlds/WorldBoss/regions.yml aligned to the verified r.-2.0.mca arena terrain basin; (4) Updated tools/render_world_maps.py footer legend to document all pin types (W/S/K/F/A/M/P) and automatically enforce 0644 permissions on output PNGs, then re-rendered and verified all 10 640x480 world maps in gh-pages-repo/maps/.",
+        "ui_ux_cohesion": "Sprint v0.11 completed a full localization, branding cleanup, and directive/MiniMessage repair of OmniCrates/lang/lang_en.yml (534 leaf keys, 100% key parity verified, unlinked before write, yaml.safe_load validated, zero non-ASCII or Vietnamese characters): 1) Localized all 593 Vietnamese lines covering player/admin commands, crate openings, costs, milestones, previews, Treasure cinematics, Editor GUIs, and 1.21.6+ Mojang Dialogs into natural English with unified OmniSurvival MiniMessage colors; 2) Repaired 6 broken NightCore title/sound/prefix directives (InventorySpace, Cooldown.Temporary, Cooldown.OneTimed, NoRewards, Already, Milestone.Completed) that had leading color tags breaking title and sound execution; 3) Removed placeholder store URL 'https://YOUR_LINK_HERE.xyz' from Reward.Broadcast, fixed the copy-pasted Permissions tooltip on Editor.Button.Reward.Broadcast, unified 'ExcellentCrates' labels to 'OmniCrates', and stripped all emojis and decorative Unicode.",
+        "gameplay_features": "Completed Sprint v0.11 critical runtime bug fixes for both RED owned plugins exposed by the v0.10 boot log (5 YAML files unlinked before write and validated with yaml.safe_load): (1) EvenMoreFish/competitions/{main,sunday,weekend}.yml - root-caused the onEnable NullPointerException in CompetitionQueue.loadRepeatedTiming (line 98) to PyYAML 1.1 converting unquoted HH:MM strings (12:00, 15:00, 18:00) into base-60 integers (720, 900, 1080); restored and explicitly quoted all time strings ('00:00', '03:00', '06:00', '12:00', '15:00', '18:00') and verified all parse as str; (2) OmniOrigin/config.yml - root-caused the startup validation failure ('Network hostname configured more than once: omnisamp.gg') to duplicate omnisamp.gg and *.omnisamp.gg entries across networks is7mc, minerua, and enderhaven; assigned unique internal domains/hostnames to minerua (minerua.omnisurvival.internal) and enderhaven (enderhaven.omnisurvival.internal) while keeping is7mc primary (omnisamp.gg, *.omnisamp.gg, play.omnisamp.gg) and preserving all 4 proxy bridge-keys untouched; (3) OmniQuests/config.yml - defensively quoted reset.{daily,weekly,monthly}.time as '00:00' to prevent YAML 1.1 integer coercion.",
+        "security_anti_exploit": "Sprint v0.11 verified all 12 owned security plugins booted GREEN in the live v0.10 server log with zero schema errors or IllegalStack warnings, then applied 4 live-log-informed improvements: (1) disabled unused hard-checks.mining-timer.hook-mmoitems in OmniAnticheat/config.yml (mining-timer is already disabled) to eliminate the Vietnamese MMOItems FastBreak startup log line and skip an unused NBT hook; (2) populated IllegalStack/config.yml Exploits.OverStack.RemoveItemsOfType with 6 illegal operator-only blocks (COMMAND_BLOCK, CHAIN_COMMAND_BLOCK, REPEATING_COMMAND_BLOCK, COMMAND_BLOCK_MINECART, JIGSAW, STRUCTURE_BLOCK) to strip injected operator blocks from survival inventories; (3) tuned OmniVisionGuard/config.yml AntiXRay/AntiESP per-tick budgets and viewer entity tracking caps (reveal-budget 48->32, chunk-resends 6->4, recheck-interval-ticks 4->6, max-entities 80->64, max-blockentities 64->48, max-tracked-entities-per-viewer 1200->800) to lower CPU/RAM pressure while preserving full anti-XRay/ESP coverage; (4) tightened ExploitFixer/modules/shoot-dupe.yml vls from 25.0 to 35.0 so 3 repeated shoot-dupe attempts trigger the 100 VL kick. All 4 files written atomically (nlink=1) and validated with yaml.safe_load.",
+        "stability_performance": "Restored Paper chunk-system worker-threads to 2 and delay-chunk-unloads-by to 2s to recover post-boot TPS while preserving PeakRSS headroom below 2850 MB; patched tools/rebrand_jars.py and rebuilt only 5 targeted JARs to rename OmniPlatform Hikari pools from LeDat-* to Omni-* (eliminating Doctor's 21 raw-ledat-threads warning) and localize remaining JAR-level Vietnamese/emoji/legacy console logs in OmniSignLink, OmniCosmetics, OmniNetworkBackend, and OmniOrigin."
+      },
+      "critic_verdict": "Sprint v0.11 delivered a clean, live-verified turnaround (new average -15.50): both v0.10 gameplay regressions (EvenMoreFish and OmniOrigin) are fixed and GREEN on live boot, dropping non-LAN RED plugins to 0 (all 4 remaining RED plugins are strictly the 4 exempt LAN MySQL backends) and lifting stability_performance ceiling from 46.5 back to 73.5 (+4.0 for stability_performance, +4.5 for gameplay_features). map_architecture (+4.5) completed Lobby/WorldBoss WG zoning, upgraded render_world_maps.py legend/0644 permissions, and confirmed all 8 owned plugins and 10 worlds loaded GREEN with 0 errors; ui_ux_cohesion (+4.5) fully localized 534 keys and fixed 6 broken NightCore directives in OmniCrates/lang/lang_en.yml while rebuilt JARs cleaned OmniSignLink MySQL logs to English and renamed LeDatNetworkPool to OmniNetworkPool; security_anti_exploit (+2.5) passed live boot cleanly with 0 defects. Main remaining blockers to push stability_performance higher are the 7 non-exempt MySQL boot errors (LiteBans, OmniGiftCode, OmniSignLink), 87 warnings, and low 14.50 QA TPS.",
+      "remaining_flaws": [
+        "stability_performance: Boot QA TPS is still low at 14.50 (up only marginally from 13.90 in v0.10, below v0.02's 16.90) with 87 warnings and 2758.3 MB PeakRSS; profile startup/post-boot tick bottlenecks so QA TPS approaches 20.0.",
+        "stability_performance: Seven non-exempt pre-Done MySQL ERROR lines remain in the v0.11 boot log (LiteBans x2, OmniGiftCode x1, OmniSignLink x4) attempting to reach unreachable MySQL (only OmniFunnel, OmniNetworkBackend, OmniTopupBackend, and OmniVoteBackend are exempt LAN MySQL backends).",
+        "ui_ux_cohesion: Remaining unlocalized/unpolished UI targets still pending (OmniCosmetics/items.yml, zMenu/inventories/MOCNAP/*), and remaining legacy plugin metadata/logs (such as OmniCloneBackend LeDatManaged thread pool name if still present).",
+        "gameplay_features: Eight OmniCrates/crates/*.yml files still retain legacy Vietnamese filenames/IDs (ba_tuoc.yml, cauca.yml, dungeon_hacuyen.yml, dungeon_xichhoa.yml, huyet_quy.yml, ky_si.yml, tan_thu.yml, ve_than.yml); verify key/menu/location references or document compatibility, and keep auditing AdvancedEnchantments/ExcellentShop defaults touched on boot.",
+        "security_anti_exploit: All security plugins loaded GREEN in v0.11 boot with 0 audit defects, but live player/bot exploit probes (anti-tab, packet limiter, creative sanitizer, GrimAC false-positive checks) have not yet been executed against the hardened v0.03-v0.11 configs."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 11,
+        "warnings": 87,
+        "malware_hits": 0,
+        "tps": 14.5,
+        "mem_avail_mb": 2568.5
       }
     }
   ]
