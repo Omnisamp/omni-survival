@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 31,
-  "current_version_label": "v0.31",
-  "overall": 41.8,
+  "current_version": 32,
+  "current_version_label": "v0.32",
+  "overall": 44.8,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": 90.0,
-    "ui_ux_cohesion": 75.0,
-    "gameplay_features": 52.5,
-    "security_anti_exploit": 56.0,
-    "stability_performance": -8.0
+    "map_architecture": 94.0,
+    "ui_ux_cohesion": 79.5,
+    "gameplay_features": 57.0,
+    "security_anti_exploit": 60.0,
+    "stability_performance": -6.5
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -1999,6 +1999,67 @@
         "malware_hits": 0,
         "tps": 10.8,
         "mem_avail_mb": 2399.0
+      }
+    },
+    {
+      "version": 32,
+      "label": "v0.32",
+      "timestamp_utc": "2026-12-17T23:46:36Z",
+      "summary": "map_: Completed Sprint v0.32 with four surgical build-protection and an | ui_u: Sprint v0.32 UI/UX & Presentation upgrades completed across 9 fil | game: Sprint v0.32 complete OmniArsenal brand and filename normalizatio | secu: Sprint v0.32 security and anti-exploit hardening completed across | stab: Sprint v0.32 vertical tracking, spawn-throttle, wake-up, and veri",
+      "scores_before": {
+        "map_architecture": 90.0,
+        "ui_ux_cohesion": 75.0,
+        "gameplay_features": 52.5,
+        "security_anti_exploit": 56.0,
+        "stability_performance": -8.0
+      },
+      "scores_after": {
+        "map_architecture": 94.0,
+        "ui_ux_cohesion": 79.5,
+        "gameplay_features": 57.0,
+        "security_anti_exploit": 60.0,
+        "stability_performance": -6.5
+      },
+      "section_deltas": {
+        "map_architecture": 4.0,
+        "ui_ux_cohesion": 4.5,
+        "gameplay_features": 4.5,
+        "security_anti_exploit": 4.0,
+        "stability_performance": 1.5
+      },
+      "overall_before": 41.8,
+      "overall_after": 44.8,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 73.5
+      },
+      "agent_reports": {
+        "map_architecture": "Completed Sprint v0.32 with four surgical build-protection and anti-exploit upgrades across all 10 worlds in owned scope: (1) atomically hardened level.dat game_rules on all 10 worlds (setting minecraft:projectiles_can_break_blocks=0 on all 7 custom hub/arena worlds so arrows/tridents/wind charges cannot shatter decorative pots, dripstone, or chorus flowers, and setting minecraft:spectators_generate_chunks=0 across all 10 worlds to prevent spectator chunk generation beyond world borders); (2) added JAR-verified WorldGuard 7.0.13 decoration and Frost Walker protection flags (coral-fade: deny, frosted-ice-form: deny, sculk-growth: deny, vine-growth: deny) across all 7 custom hub/arena __global__ regions; (3) enabled anti-exploit.prevent-enderpearl: true in OmniKoth/farm-zones/config.yml to match OmniKoth/config.yml and pearl-blocked messaging; (4) added audit_build_protection() to tools/render_world_maps.py and regenerated manifest.json, verifying 10/10 lit, 10/10 ld_sync, 10/10 mv_ok, 10/10 wb_sync, 10/10 build_prot, sb_ok=True, and strict ASCII compliance across all modified YAML, JSON, Python, and NBT files.",
+        "ui_ux_cohesion": "Sprint v0.32 UI/UX & Presentation upgrades completed across 9 files (directly resolving the Critic OmniGuide hygiene finding): (1) Normalized all 6 active OmniGuide/tutorials/ files to clean sequential English filenames and tutorial IDs (00_intro.yml -> omni_intro, 01_survival.yml -> survival_basics, 02_chicken_farm.yml -> chicken_farm_basics, 03_custom_crops.yml -> custom_crops_guide with harmonized OMNI hex palette, 04_server_features.yml -> server_features_guide, 05_dungeons.yml -> dungeons_guide), removed the disabled draft stub 04_tail_NOT_A_TUTORIAL.yml, and synchronized OmniGuide/intro.yml; (2) Added 2 native 1.21.6+ Mojang multi-action dialogs in zMenu/dialogs/ (guide-dialog.yml, bounty-dialog.yml) with Chest GUI fallbacks, expanding zMenu native dialog coverage to 26 dialogs.",
+        "gameplay_features": "Sprint v0.32 complete OmniArsenal brand and filename normalization across 647 owned YAML files (all unlinked before write to preserve orig/ hardlinks, 100% yaml.safe_load validated, 0 broken skill references across all 655 active skills): (1) Renamed OmniArsenal/bindings/is7mc-survival.yml to bindings/omni-survival.yml and migrated OmniArsenal/skills/is7mc-survival/{donate,dungeon,normal}/ (595 files) to skills/omni-survival/ with clean omni-* English identifiers (normalizing all 10 Vietnamese survival theme slugs such as bang-han -> cryo, khoi-sinh -> genesis, thien-hoa -> solar-flame, thuy-nguyen -> hydro) while keeping 100% binding-to-file referential integrity; (2) Renamed all 10 Vietnamese elemental skill directories (01-bang through 10-tinh-tu -> 01-frost through 10-astral) and all 50 Vietnamese elemental skill files (bang-nhan.yml -> frost-edge.yml through tinh-van.yml -> nebula.yml), updating all 50 references and SAMPLE_ARC_* keys in OmniArsenal/items-examples-2.yml; (3) Verified 0 remaining legacy is7/Vietnamese YAML skill paths and 0 missing skill references across bindings/omni-survival.yml, items.yml, and items-examples-2.yml.",
+        "security_anti_exploit": "Sprint v0.32 security and anti-exploit hardening completed across 4 owned YAML configs with full yaml.safe_load validation and intact orig/ hardlinks (all edited files confirmed links=1): (1) LPX/config.yml added 14 exploit/recon command prefixes to checks.tab.a.options.starts (/minecraft:transfer, /minecraft:dialog, /minecraft:debug, /minecraft:perf, /minecraft:jfr, /minecraft:attribute, /paper:debug, /paper:callback, /purpur:, /folia:, /spark, /grim, /exploitfixer, /illegalstack) and tightened checks.tab.b.options.max-length from 256 to 128; (2) ExploitFixer/config.yml aligned TabComplete.limit to 128 and lowered Violations.reduce from 20 to 15 so repeat exploit probers accumulate to the 100 VL kick threshold more reliably; (3) ExploitFixer/modules/packet-limiter.yml aligned tab_complete_limit to 128 and tightened max_bps from 60kb to 48kb; (4) OmniAnticheat/config.yml tightened hard-checks.autoclicker.max-cps (22->20), hard-checks.fast-place.max-places-per-second (18->15), and hard-checks.nuker start caps (max-starts-per-window 25->20, max-starts-per-tick 6->4). All preserved owner files and LuckPerms groups remain untouched.",
+        "stability_performance": "Sprint v0.32 vertical tracking, spawn-throttle, wake-up, and verify-guard tuning (0 JAR rebuilds to preserve PluginRemapper cache): (1) Enabled native Paper spawning-throttle (failed-attempts-threshold: 8, monster: 40, creature: 600), tightened vertical tracking-range-y (animal/monster/other 32->24, misc 24->16, player 64->48), raised fire-tick-delay 30->40, and halved portal-search-radius 64->32 in server/config/paper-world-defaults.yml. (2) Reduced inactive entity wake-up bursts in server/spigot.yml (wake-up-inactive duration 100->60, monsters 3/400->2/600, flying-monsters 2/200->1/400), enabled ignore-spectators: true, and lowered max-tnt-per-tick 25->20. (3) Relaxed LagFixer background monitor sweep intervals (resource 120->180s, worlds 300->600s) in server/plugins/LagFixer/config.yml and enabled ExplosionOptimizer yield_limit to cap blast-radius TPS spikes. (4) Added hard verification assertions in tools/rebrand_jars.py for 0 legacy -ledat* version tags and 0 unrelocated private shaded libs/* paths, verified via py_compile alongside PyYAML validation of all 20 owned YAML files."
+      },
+      "critic_verdict": "EXCELLENT_BRAND_AND_WORLD_CLEANUP_STABILITY_STALLED: v0.32 delivered standout verified on-disk execution across 4 sections with 0 mechanical audit defects: gameplay_features fully rebranded OmniArsenal bindings (omni-survival.yml) and all 10 Vietnamese skill folders/50 skill files into clean English (01-frost..10-astral); ui_ux_cohesion normalized all 6 OmniGuide tutorial files (removing Vietnamese names and UNFINISHED stubs) plus added 2 native zMenu dialogs (bounty, guide); map_architecture hardened 10/10 level.dat game_rules, 7/7 WorldGuard decoration/Frost Walker flags, and FarmZone enderpearl protection; security_anti_exploit tuned ExploitFixer, LPX, and OmniAnticheat. However, stability_performance remains negative (-6.5) with only minor unverified config tweaks (LagFixer, paper-world-defaults, spigot.yml), recorded boot TPS still stalled at 10.80, non-exempt MySQL configs untouched for >6 hours, and OmniCrates Vietnamese filenames still unresolved.",
+      "remaining_flaws": [
+        "Stability/Performance (CRITICAL): Recorded QA boot TPS remains stalled at 10.80 (far below 19.5 target) with PeakRSS 2785.8 MB and no fresh boot run since v0.29; execute a full QA boot to verify all v0.30-v0.32 NBT, OmniArsenal, OmniGuide, security, and LagFixer changes.",
+        "Stability/Performance (ROOT CAUSE UNTOUCHED): Non-exempt MySQL configs LiteBans/config.yml, OmniGiftCode/config.yml, and OmniSignLink/config.yml remain untouched (~6.1h old), keeping 7 non-exempt pre-Done ERROR lines (+1 post-Done) and ~33s of main-thread startup stalls. Switch non-exempt plugins to local SQLite/H2 or non-blocking fallback.",
+        "Gameplay/Brand Hygiene (PERSISTENT): OmniCrates/crates/ still retains all 8 legacy Vietnamese filenames (ba_tuoc.yml, cauca.yml, dungeon_hacuyen.yml, dungeon_xichhoa.yml, huyet_quy.yml, ky_si.yml, tan_thu.yml, ve_than.yml); rename all crate and key IDs to clean English and synchronize references.",
+        "Brand Hygiene: Shaded vn.ledat.* package namespaces remain in OmniNetworkBackend and OmniPlatform JARs; relocate shaded namespaces to gg.omnisamp.*.",
+        "Security: LiteBans still fails MySQL initialization during standalone QA boot, leaving moderation persistence unverified, and v0.30-v0.32 ExploitFixer/LPX/OmniAnticheat changes await live boot verification."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 11,
+        "warnings": 82,
+        "malware_hits": 0,
+        "tps": 10.8,
+        "mem_avail_mb": 2140.1
       }
     }
   ]
