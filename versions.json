@@ -1,0 +1,107 @@
+{
+  "project": "OMNI SURVIVAL 1.21.11",
+  "repo": "Omnisamp/omni-survival",
+  "public_url": "https://omnisamp.github.io/omni-survival/",
+  "deadline_utc": "2026-12-19T00:00:00Z",
+  "deadline_ict": "2026-12-19 07:00:00 UTC+7",
+  "rules": {
+    "baseline_score": -50.0,
+    "target_score": 100.0,
+    "max_section_delta_per_version": 5.0,
+    "max_overall_delta_per_version": 3.0,
+    "ram_cap_mb": 2900,
+    "jvm_xmx_mb": 2200
+  },
+  "current_version": 0,
+  "current_version_label": "v0.00",
+  "overall": -50.0,
+  "last_boot_clean": false,
+  "scores": {
+    "map_architecture": -50.0,
+    "ui_ux_cohesion": -50.0,
+    "gameplay_features": -50.0,
+    "security_anti_exploit": -50.0,
+    "stability_performance": -50.0
+  },
+  "section_labels": {
+    "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
+    "ui_ux_cohesion": "UI/UX, Menu, TAB, Hologram & Trai Nghiem",
+    "gameplay_features": "Tinh Nang, Kinh Te, RPG & Can Bang",
+    "security_anti_exploit": "Bao Mat, Khu Ma Doc & Va Ke Ho",
+    "stability_performance": "Do On Dinh Runtime, 0 Loi & TPS/RAM"
+  },
+  "last_boot_metrics": {
+    "tested_version": "v0.00",
+    "java": "N/A",
+    "plugins_total": 131,
+    "plugins_green": 0,
+    "plugins_red": 16,
+    "errors": 168,
+    "warnings": 444,
+    "tps_5s": 0.0,
+    "peak_ram_mb": 0
+  },
+  "history": [
+    {
+      "version": 0,
+      "label": "v0.00",
+      "timestamp_utc": "2026-12-17T17:15:00Z",
+      "summary": "Kiem toan nen tang ban cu Dec 13 vs may chu goc is7 (efe37384). Tat ca 5 phan va diem tong khoi diem tai -50.0 theo quy tac nghiem ngat.",
+      "scores_before": {
+        "map_architecture": -50.0,
+        "ui_ux_cohesion": -50.0,
+        "gameplay_features": -50.0,
+        "security_anti_exploit": -50.0,
+        "stability_performance": -50.0
+      },
+      "scores_after": {
+        "map_architecture": -50.0,
+        "ui_ux_cohesion": -50.0,
+        "gameplay_features": -50.0,
+        "security_anti_exploit": -50.0,
+        "stability_performance": -50.0
+      },
+      "section_deltas": {
+        "map_architecture": 0.0,
+        "ui_ux_cohesion": 0.0,
+        "gameplay_features": 0.0,
+        "security_anti_exploit": 0.0,
+        "stability_performance": 0.0
+      },
+      "overall_before": -50.0,
+      "overall_after": -50.0,
+      "overall_delta": 0.0,
+      "mechanical_ceilings": {
+        "map_architecture": -50.0,
+        "ui_ux_cohesion": -50.0,
+        "gameplay_features": -50.0,
+        "security_anti_exploit": -50.0,
+        "stability_performance": -50.0
+      },
+      "agent_reports": {
+        "map_architecture": "Phat hien toan bo 10 map that tu is7 da bi vut bo va thay bang vong tron 11 loai block don dieu (49-460 KB); NPC tai Lobby r.0.0 bi mat toa do.",
+        "ui_ux_cohesion": "Phat hien 17 vat pham chicken_shop loi tai, bieu tuong bi ep thanh NETHER_STAR, nhieu the MiniMessage loi, thieu dong bo giao dien.",
+        "gameplay_features": "16 plugin cot loi (MMOItems, MythicMobs, AdvancedEnchantments, ExcellentShop, WildStacker...) bi cat khoi ZIP; thieu LeDatCrops & LeDatOrigin; OmniWorldContent & MythicLib loi.",
+        "security_anti_exploit": "Ban goc is7 con ma doc panel.bstats.co tren nhieu JAR; chua kiem toan toan dien LuckPerms, WorldGuard, anti-dupe va kinh te.",
+        "stability_performance": "boot_test.log ban cu con 168 dong ERROR/Exception, vong lap phu thuoc MythicLib [NotBounties, Skript, GriefPrevention, GriefPrevGUI], chua khoa RAM chong OOM."
+      },
+      "critic_verdict": "Ban Dec 13 khong dat tieu chuan van hanh: pha vo cau truc goc, mat 10 map that, mat 16 plugin quan trong, 168 loi console. Giu nguyen diem nen -50.0 tren toan bo 5 phan va -50.0 tong de xay dung lai tu dau.",
+      "remaining_flaws": [
+        "Chua khoi phuc 10 map that va 139 plugin hoat dong tu is7 efe37384",
+        "Chua khu ma doc va doi ten toan bo 65 plugin sang Omni* + va hook ben thu 3",
+        "Chua sua loi ExcellentShop chicken_shop, OmniWorldContent SparkNode, MythicLib, MMOItems",
+        "Chua kiem toan va va ke ho bao mat LuckPerms, WorldGuard, kinh te, anti-exploit",
+        "Chua kiem thu khoi dong Purpur 1.21.11 gioi han RAM 2.9 GB dat 0 loi va 20.0 TPS"
+      ],
+      "metrics": {
+        "plugins_green": 0,
+        "plugins_red": 16,
+        "errors": 168,
+        "warnings": 444,
+        "malware_hits": -1,
+        "tps": 0.0,
+        "mem_avail_mb": 3700.0
+      }
+    }
+  ]
+}
