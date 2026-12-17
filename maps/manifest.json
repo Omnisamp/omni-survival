@@ -26,6 +26,8 @@
         "is_light_on": false
       },
       "afk_wg_mismatches": [],
+      "warp_safety_issues": [],
+      "portal_wg_mismatches": [],
       "pvp": true,
       "border": {
         "world": "Lobby",
@@ -115,7 +117,7 @@
       "wg_regions": [
         {
           "name": "rtp_hole",
-          "min_x": 3585,
+          "min_x": 3584,
           "min_z": 3596,
           "max_x": 3594,
           "max_z": 3604
@@ -193,6 +195,8 @@
         "is_light_on": false
       },
       "afk_wg_mismatches": [],
+      "warp_safety_issues": [],
+      "portal_wg_mismatches": [],
       "pvp": false,
       "border": {
         "world": "Dungeon2",
@@ -267,6 +271,8 @@
         "is_light_on": false
       },
       "afk_wg_mismatches": [],
+      "warp_safety_issues": [],
+      "portal_wg_mismatches": [],
       "pvp": false,
       "border": {
         "world": "dungeons3",
@@ -539,6 +545,8 @@
         "is_light_on": false
       },
       "afk_wg_mismatches": [],
+      "warp_safety_issues": [],
+      "portal_wg_mismatches": [],
       "pvp": false,
       "border": {
         "world": "WorldBoss",
@@ -606,6 +614,8 @@
         "is_light_on": false
       },
       "afk_wg_mismatches": [],
+      "warp_safety_issues": [],
+      "portal_wg_mismatches": [],
       "pvp": false,
       "border": {
         "world": "afk",
@@ -671,6 +681,8 @@
         "is_light_on": false
       },
       "afk_wg_mismatches": [],
+      "warp_safety_issues": [],
+      "portal_wg_mismatches": [],
       "pvp": true,
       "border": {
         "world": "pvp",
@@ -755,6 +767,8 @@
         "is_light_on": false
       },
       "afk_wg_mismatches": [],
+      "warp_safety_issues": [],
+      "portal_wg_mismatches": [],
       "pvp": false,
       "border": {
         "world": "wedding_map",
@@ -815,6 +829,8 @@
         "is_light_on": false
       },
       "afk_wg_mismatches": [],
+      "warp_safety_issues": [],
+      "portal_wg_mismatches": [],
       "pvp": true,
       "border": {
         "world": "new_overworld",
@@ -875,6 +891,8 @@
         "is_light_on": false
       },
       "afk_wg_mismatches": [],
+      "warp_safety_issues": [],
+      "portal_wg_mismatches": [],
       "pvp": true,
       "border": {
         "world": "new_overworld_nether",
@@ -935,6 +953,8 @@
         "is_light_on": false
       },
       "afk_wg_mismatches": [],
+      "warp_safety_issues": [],
+      "portal_wg_mismatches": [],
       "pvp": true,
       "border": {
         "world": "new_overworld_the_end",
@@ -974,6 +994,10 @@
     "synced": true,
     "world": "dungeons3",
     "image": "map.png",
+    "size": [
+      128,
+      128
+    ],
     "bounds": {
       "min_x": -416,
       "max_x": 416,
@@ -982,7 +1006,6 @@
       "width": 832,
       "height": 832
     },
-    "chunks_drawn": 2756,
     "terrain_pixel_bbox": [
       4,
       5,

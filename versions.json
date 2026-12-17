@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 23,
-  "current_version_label": "v0.23",
-  "overall": 17.8,
+  "current_version": 24,
+  "current_version_label": "v0.24",
+  "overall": 20.8,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": 54.0,
-    "ui_ux_cohesion": 44.5,
-    "gameplay_features": 29.0,
-    "security_anti_exploit": 30.5,
-    "stability_performance": -12.5
+    "map_architecture": 58.5,
+    "ui_ux_cohesion": 48.5,
+    "gameplay_features": 32.0,
+    "security_anti_exploit": 32.5,
+    "stability_performance": -16.0
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -31,15 +31,15 @@
     "stability_performance": "Do On Dinh Runtime, 0 Loi & TPS/RAM"
   },
   "last_boot_metrics": {
-    "tested_version": "v0.18",
+    "tested_version": "v0.24",
     "java": "java-25-openjdk-amd64",
-    "plugins_total": 139,
-    "plugins_green": 135,
-    "plugins_red": 4,
-    "errors": 11,
-    "warnings": 86,
-    "tps_5s": 15.0,
-    "peak_ram_mb": 2752.4
+    "plugins_total": 0,
+    "plugins_green": 0,
+    "plugins_red": 0,
+    "errors": 7,
+    "warnings": 79,
+    "tps_5s": 0.0,
+    "peak_ram_mb": 2794.1
   },
   "history": [
     {
@@ -1507,6 +1507,68 @@
         "malware_hits": 0,
         "tps": 15.0,
         "mem_avail_mb": 2879.5
+      }
+    },
+    {
+      "version": 24,
+      "label": "v0.24",
+      "timestamp_utc": "2026-12-17T23:07:23Z",
+      "summary": "map_: Completed Sprint v0.24 with four surgical improvements in owned m | ui_u: Sprint v0.24 UI/UX & Presentation upgrades completed across 8 fil | game: Sprint v0.24 gameplay, store, and quest polish across 9 owned YAM | secu: Sprint v0.24 security and anti-exploit hardening completed across | stab: Sprint v0.24 surgical stability and metadata fixes: (1) Ran tools",
+      "scores_before": {
+        "map_architecture": 54.0,
+        "ui_ux_cohesion": 44.5,
+        "gameplay_features": 29.0,
+        "security_anti_exploit": 30.5,
+        "stability_performance": -12.5
+      },
+      "scores_after": {
+        "map_architecture": 58.5,
+        "ui_ux_cohesion": 48.5,
+        "gameplay_features": 32.0,
+        "security_anti_exploit": 32.5,
+        "stability_performance": -16.0
+      },
+      "section_deltas": {
+        "map_architecture": 4.5,
+        "ui_ux_cohesion": 4.0,
+        "gameplay_features": 3.0,
+        "security_anti_exploit": 2.0,
+        "stability_performance": -3.5
+      },
+      "overall_before": 17.8,
+      "overall_after": 20.8,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 39.5
+      },
+      "agent_reports": {
+        "map_architecture": "Completed Sprint v0.24 with four surgical improvements in owned map/world scope: (1) removed all 110 non-ASCII Unicode block-art banner characters from server/plugins/Multiverse-Core/config.yml and replaced them with a clean ASCII header so 100% of owned YAML configs are ASCII-only; (2) aligned WorldGuard/worlds/Lobby/regions.yml rtp_hole region to an exact cuboid (3584,135,3596)..(3594,137,3604) covering 100% of AdvancedPortals/portals/rtp_hole.yaml with priority 15 and passthrough allow; (3) extended tools/render_world_maps.py with audit_warp_safety() (block-level landing safety check across all 19 OmniWarp warps), audit_portal_wg_sync(), and inspect_atlas_map_status() so manifest.json always carries warp_safety_issues, portal_wg_mismatches, and atlas_map alignment telemetry; (4) fixed the SVG ChunkyBorder edge-clamping bug in gh-pages-repo/maps/index.html by rendering only border sides that genuinely intersect the viewport as clipped line elements, and surfaced 10/10 lit status, warp/portal audit counts, and OmniDungeonAtlas 832x832 sync telemetry. Re-rendered Lobby.png and manifest.json and verified zero issues across all checks.",
+        "ui_ux_cohesion": "Sprint v0.24 UI/UX & Presentation upgrades completed across 8 files: (1) Converted the final 2 legacy-code holograms (TOP_Donate, TOP_Money, 16 lines) in FancyHolograms/holograms.yml to pure MiniMessage, bringing all 43/43 holograms to 100% MiniMessage; (2) Replaced dead %myplugin_*% template placeholders in OmniTextEngine/hud/actionbars.yml and bossbars.yml with live OMNI SURVIVAL HUD segments (Coins, Shards, XP Lv, Online, live Event bar) and branded OmniTextEngine/texts/example.yml; (3) Harmonized 9 InteractiveChat/config.yml chat-tag formats and OmniLookUP/messages_en.yml to the unified OMNI SURVIVAL hex color palette (#FFD54A, #57C7FF, #55D68A, #B880FF, #BFC7D5, #FF5A6E) while removing the legacy <vi|en> locale prompt; (4) Added 2 native 1.21.6+ Mojang multi-action dialogs in zMenu/dialogs/ (shop-dialog.yml, settings-dialog.yml) with Chest GUI fallbacks for pre-1.21.6 and Bedrock clients.",
+        "gameplay_features": "Sprint v0.24 gameplay, store, and quest polish across 9 owned YAML files (all unlinked before write to preserve orig/ hardlinks, 100% yaml.safe_load validated, 0 remaining Vietnamese lines across all 9 files): (1) Localized all 59 weekly quests in OmniQuests/quests/weekly.yml and all 38 monthly quests in OmniQuests/quests/monthly.yml to clean English with ASCII bullets and corrected copy-pasted lore (784 Vietnamese lines resolved, all quest IDs/targets/rewards preserved); (2) Replaced all 11 ledatbooster give invocations in OmniStore/categories/boosters.yml with the verified registered omnibooster give alias, and fully localized OmniStore/categories/{excellentcrates,cshop,donate-armor}.yml to natural English; (3) Localized all 18 MMOItems display names in OmniOrder/mmoitems-list.yml (eggs, reward cards, and dungeon shards); (4) Completed the final 2 clue lines in OmniWorldContent/manifests/{sv_lantern_graves,sv_waylight}.manifest.yml so all 13 exploration manifests are 100% English.",
+        "security_anti_exploit": "Sprint v0.24 security and anti-exploit hardening completed across 5 owned YAML configs with full yaml.safe_load validation and intact orig/ hardlinks (all edited files verified links=1): (1) ExploitFixer/modules/shoot-dupe.yml set kick: true to actively disconnect clients accumulating 100+ VLs on projectile/inventory desync dupe attempts; (2) ExploitFixer/modules/packet-funnel.yml set kick: true to actively drop weighted exploit packet flooders reaching the VL threshold; (3) ExploitFixer/modules/invalid-recipe-id.yml set kick: true to disconnect invalid recipe ID exploit senders while preserving whitelisted-ids [1]; (4) OmniAnticheat/config.yml enabled hard-checks.combat.cancel-confirmed-hit: true (gated by corroborate-grim: true and min-cancel-reach: 3.55) and hard-checks.interaction-raytrace.cancel-off-ray: true to block corroborated reach hits and off-ray wall/container interactions; (5) ProAntiTab/storage.yml removed redundant namespaced entry omnistore:cshop while preserving cshop so no namespaced plugin prefix leaks in tab-complete. All preserved owner files and LuckPerms groups remain untouched.",
+        "stability_performance": "Sprint v0.24 surgical stability and metadata fixes: (1) Ran tools/rebrand_jars.py --only for the 3 JARs carrying legacy -ledat* version metadata (OmniPhantoms 1.0.4-ledat16 -> 1.0.4-omni16, OmniOrder 3.2.6-ledat21 -> 3.2.6-omni21, OmniRTP 3.6.13-ledat38 -> 3.6.13-omni38) with 0 unnecessary rebuilds and verified 0 remaining legacy names. (2) Tightened server/config/paper-world-defaults.yml tick budgets (max-block-ticks 16384->8192, max-fluid-ticks 4096->2048, item-frame-cursor-limit 64->32, cursor-update-interval 20->40, container-update 2->3, grass-spread 6->8, mob-spawner 3->4). (3) Tuned server/purpur.yml villager lobotomize check-interval 100->60 and POI/bed search-radius 16->12. (4) Expanded LagFixer RedstoneLimiter and MobAiReducer to all worlds ('*'), lowered redstone/piston tick limits (3200->1600, 150->100), and disabled MobAiReducer click_event overhead. Validated all 14 owned YAML files cleanly via PyYAML."
+      },
+      "critic_verdict": "REGRESSION_IN_STABILITY: v0.24 delivered solid, verified config and tooling improvements across map_architecture (Multiverse ASCII cleanup, rtp_hole WG alignment, warp/portal safety audits, SVG border fix), ui_ux_cohesion (8 files including FancyHolograms migration and 2 new zMenu dialogs), gameplay_features (OmniPhantoms.jar rebuild, OmniStore/OmniCrates updates), and security_anti_exploit (0 mechanical audit defects across those 4 sections). However, stability_performance suffered a hard regression as Purpur timed out with exit code 124 (GRN=0, TPS=0.00, PeakRSS=2794.1 MB) due to cumulative main-thread MySQL timeouts from non-exempt LiteBans and OmniGiftCode pushing startup past the ~120s boot budget.",
+      "remaining_flaws": [
+        "Stability/Performance (CRITICAL REGRESSION): Purpur QA boot timed out with exit code 124 at ~119s during Running delayed init tasks (GRN=0, RED=0, TPS=0.00, PeakRSS=2794.1 MB); synchronous MySQL connection timeouts from non-exempt plugins LiteBans and OmniGiftCode burned ~24s+ on the main Server thread and pushed total boot over the QA timeout budget.",
+        "Stability/Performance: Non-exempt plugins LiteBans (jdbc:mysql://11.11.11.20:3306/s49_litebans) and OmniGiftCode still produce 3 non-exempt ERROR lines before Done; migrate them to local SQLite/H2 or short non-blocking connect timeouts so startup finishes well within budget.",
+        "Brand Hygiene: OmniPlatform still logs legacy package path vn.ledat.platform.core.libs.hikari.HikariDataSource in server/logs/latest.log; relocate shaded packages away from vn.ledat.*.",
+        "Gameplay/Brand Hygiene: OmniCrates/crates/ and OmniCrates/keys/ still retain legacy Vietnamese filenames (ve_than.yml, cauca.yml, ba_tuoc.yml, ky_si.yml, huyet_quy.yml, tan_thu.yml, key_tan_thu.yml, dungeon_hacuyen.yml, dungeon_xichhoa.yml); normalize all crate and key IDs to English.",
+        "Security: LiteBans fails database startup in standalone staging and Purpur exited 124 before runtime verification of moderation and anti-exploit plugins could complete.",
+        "Runtime QA Verification: Because boot exited 124 before Done and TPS sampling, none of the v0.24 plugin/UI/map runtime hooks (including newly added zMenu shop/settings dialogs and updated OmniPhantoms.jar) were live-verified in this boot."
+      ],
+      "metrics": {
+        "plugins_green": 0,
+        "plugins_red": 0,
+        "errors": 7,
+        "warnings": 79,
+        "malware_hits": 0,
+        "tps": 0.0,
+        "mem_avail_mb": 2894.1
       }
     }
   ]

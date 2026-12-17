@@ -147,15 +147,17 @@ function renderOverlay() {
     const intersects = !(bx1 < CUR.viewport.min_x || bx0 > CUR.viewport.max_x || bz1 < CUR.viewport.min_z || bz0 > CUR.viewport.max_z);
     const surrounds = (bx0 < CUR.viewport.min_x && bx1 > CUR.viewport.max_x && bz0 < CUR.viewport.min_z && bz1 > CUR.viewport.max_z);
     if (intersects && !surrounds) {
-      const p0 = project(CUR, bx0, bz0);
-      const p1 = project(CUR, bx1, bz1);
-      const x = Math.max(1, Math.min(639, p0.px));
-      const y = Math.max(1, Math.min(451, p0.py));
-      const w = Math.max(2, Math.min(639, p1.px) - x);
-      const h = Math.max(2, Math.min(451, p1.py) - y);
+      const p0 = project(CUR, Math.max(bx0, CUR.viewport.min_x), Math.max(bz0, CUR.viewport.min_z));
+      const p1 = project(CUR, Math.min(bx1, CUR.viewport.max_x), Math.min(bz1, CUR.viewport.max_z));
       const cls = (HL && HL.kind === 'border') ? 'border-box hl' : 'border-box';
       const info = `ChunkyBorder ${CUR.world} | X:[${bx0}..${bx1}] Z:[${bz0}..${bz1}] (r=${CUR.border.radiusX}x${CUR.border.radiusZ})`;
-      parts.push(`<rect class="${cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" data-kind="border" data-idx="0" data-info="${esc(info)}"></rect>`);
+      const addEdge = (x1, y1, x2, y2) => {
+        parts.push(`<line class="${cls}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" data-kind="border" data-idx="0" data-info="${esc(info)}"></line>`);
+      };
+      if (bx0 >= CUR.viewport.min_x && bx0 <= CUR.viewport.max_x) { const px = project(CUR, bx0, 0).px; addEdge(px, p0.py, px, p1.py); }
+      if (bx1 >= CUR.viewport.min_x && bx1 <= CUR.viewport.max_x) { const px = project(CUR, bx1, 0).px; addEdge(px, p0.py, px, p1.py); }
+      if (bz0 >= CUR.viewport.min_z && bz0 <= CUR.viewport.max_z) { const py = project(CUR, 0, bz0).py; addEdge(p0.px, py, p1.px, py); }
+      if (bz1 >= CUR.viewport.min_z && bz1 <= CUR.viewport.max_z) { const py = project(CUR, 0, bz1).py; addEdge(p0.px, py, p1.px, py); }
     }
   }
   if (showRoutes && (CUR.route_edges || []).length) {
@@ -220,14 +222,14 @@ function selectWorld(name) {
   const vp = `[${CUR.viewport.min_x}..${CUR.viewport.max_x}], [${CUR.viewport.min_z}..${CUR.viewport.max_z}]`;
   const sl = CUR.spawn_lighting || {};
   const slText = sl.status === 'unloaded' ? 'unloaded (.mca pending)' : `${sl.status || 'n/a'} (BL:${sl.block_light ?? '-'} SL:${sl.sky_light ?? '-'}${sl.has_local_emitter ? ' +emitter' : ''})`;
-  const viol = (CUR.border_violations || []).length + (CUR.wg_priority_conflicts || []).length + (CUR.afk_wg_mismatches || []).length + (CUR.oos_labeled_pins || []).length + (CUR.oos_unlabeled_npc_pins || 0) + (sl.status === 'dark' ? 1 : 0);
+  const viol = (CUR.border_violations || []).length + (CUR.wg_priority_conflicts || []).length + (CUR.afk_wg_mismatches || []).length + (CUR.warp_safety_issues || []).length + (CUR.portal_wg_mismatches || []).length + (CUR.oos_labeled_pins || []).length + (CUR.oos_unlabeled_npc_pins || 0) + (sl.status === 'dark' ? 1 : 0);
   document.getElementById('meta').innerHTML = `
     <div class="stat"><div class="k">World</div><div class="v">${esc(CUR.world)}</div></div>
     <div class="stat"><div class="k">Spawn (X, Y, Z)</div><div class="v mono">${esc(sp)}</div></div>
     <div class="stat clickable" id="stat-border" onclick="inspectBorder()"><div class="k">ChunkyBorder</div><div class="v mono">${esc(b)}</div></div>
     <div class="stat"><div class="k">PvP / Audit</div><div class="v">${CUR.pvp ? 'Enabled' : 'Disabled'} / <span class="${viol === 0 ? 'ok' : 'warn'}">${viol === 0 ? '0 Issues' : viol + ' Issues'}</span></div></div>
     <div class="stat"><div class="k">Spawn Lighting</div><div class="v mono">${esc(slText)}</div></div>
-    <div class="stat"><div class="k">Atlas Routes</div><div class="v mono">${CUR.atlas_route_edges || 0} edges</div></div>
+    <div class="stat"><div class="k">Atlas / Map Sync</div><div class="v mono">${CUR.atlas_route_edges || 0} edges${(DATA.atlas_map && DATA.atlas_map.world === CUR.world) ? ` | ${DATA.atlas_map.bounds.width}x${DATA.atlas_map.bounds.height} (${DATA.atlas_map.stage_hits})` : ''}</div></div>
     <div class="stat" style="grid-column: span 2;"><div class="k">Map Viewport</div><div class="v mono">${esc(vp)}</div></div>
   `;
   document.getElementById('pins').innerHTML = (CUR.pins || []).map((p, i) =>
@@ -267,8 +269,10 @@ fetch('manifest.json').then(r => r.json()).then(d => {
   DATA = d;
   const totalPins = d.worlds.reduce((a, w) => a + (w.pins || []).length, 0);
   const totalRg = d.worlds.reduce((a, w) => a + (w.wg_regions || []).length, 0);
-  const totalViol = d.worlds.reduce((a, w) => a + (w.border_violations || []).length + (w.wg_priority_conflicts || []).length + (w.afk_wg_mismatches || []).length + (w.oos_labeled_pins || []).length + (w.oos_unlabeled_npc_pins || 0) + ((w.spawn_lighting && w.spawn_lighting.status === 'dark') ? 1 : 0), 0);
-  document.getElementById('summary').textContent = `${d.worlds.length} worlds | ${totalPins} labeled pins | ${totalRg} WorldGuard regions | ${totalViol} alignment issues`;
+  const totalLit = d.worlds.filter(w => w.spawn_lighting && w.spawn_lighting.status === 'lit').length;
+  const totalViol = d.worlds.reduce((a, w) => a + (w.border_violations || []).length + (w.wg_priority_conflicts || []).length + (w.afk_wg_mismatches || []).length + (w.warp_safety_issues || []).length + (w.portal_wg_mismatches || []).length + (w.oos_labeled_pins || []).length + (w.oos_unlabeled_npc_pins || 0) + ((w.spawn_lighting && w.spawn_lighting.status === 'dark') ? 1 : 0), 0);
+  const atlasNote = d.atlas_map && d.atlas_map.synced ? ` | Atlas ${d.atlas_map.bounds.width}x${d.atlas_map.bounds.height} (${d.atlas_map.stage_hits})` : '';
+  document.getElementById('summary').textContent = `${d.worlds.length} worlds | ${totalLit}/${d.worlds.length} lit | ${totalPins} labeled pins | ${totalRg} WG regions${atlasNote} | ${totalViol} issues`;
   document.getElementById('tabs').innerHTML = d.worlds.map(w =>
     `<button class="tab" data-world="${esc(w.world)}" onclick="selectWorld('${esc(w.world)}')">${esc(w.world)}</button>`
   ).join('');
