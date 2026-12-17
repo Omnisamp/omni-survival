@@ -12,15 +12,15 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 12,
-  "current_version_label": "v0.12",
-  "overall": -15.2,
+  "current_version": 13,
+  "current_version_label": "v0.13",
+  "overall": -12.2,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": 0.5,
-    "ui_ux_cohesion": -5.0,
-    "gameplay_features": -12.5,
-    "security_anti_exploit": -12.0,
+    "map_architecture": 5.0,
+    "ui_ux_cohesion": -1.5,
+    "gameplay_features": -11.0,
+    "security_anti_exploit": -10.5,
     "stability_performance": -35.5
   },
   "section_labels": {
@@ -839,6 +839,67 @@
         "malware_hits": 0,
         "tps": 8.7,
         "mem_avail_mb": 3016.4
+      }
+    },
+    {
+      "version": 13,
+      "label": "v0.13",
+      "timestamp_utc": "2026-12-17T22:25:24Z",
+      "summary": "map_: Sprint v0.13 completed 4 surgical world and WorldGuard improvemen | ui_u: Completed Sprint v0.13 UI/UX localization across 31 YAML files: ( | game: Sprint v0.13 completed four concrete gameplay and localization im | secu: Hardened 4 concrete anti-exploit and anti-cheat rules in Sprint v | stab: Profiled the v0.12 boot regression and applied 3 validated runtim",
+      "scores_before": {
+        "map_architecture": 0.5,
+        "ui_ux_cohesion": -5.0,
+        "gameplay_features": -12.5,
+        "security_anti_exploit": -12.0,
+        "stability_performance": -35.5
+      },
+      "scores_after": {
+        "map_architecture": 5.0,
+        "ui_ux_cohesion": -1.5,
+        "gameplay_features": -11.0,
+        "security_anti_exploit": -10.5,
+        "stability_performance": -35.5
+      },
+      "section_deltas": {
+        "map_architecture": 4.5,
+        "ui_ux_cohesion": 3.5,
+        "gameplay_features": 1.5,
+        "security_anti_exploit": 1.5,
+        "stability_performance": 0.0
+      },
+      "overall_before": -15.2,
+      "overall_after": -12.2,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 70.5
+      },
+      "agent_reports": {
+        "map_architecture": "Sprint v0.13 completed 4 surgical world and WorldGuard improvements in owned scope, all written via atomic temp+replace and verified with PyYAML and ASCII checks: (1) Replaced 110 non-ASCII Unicode banner characters in Multiverse-Core/config.yml with a clean ASCII header; (2) Aligned Multiverse-Core/worlds.yml for PvE dungeons by setting pvp: false on dungeons3 and allow-weather: false on both Dungeon2 and dungeons3 (matching WorldBoss and WorldGuard PvE flags); (3) Hardened WorldGuard nether_spawn_pad in new_overworld_nether with enderpearl, wither-damage, entity-item-frame-destroy, and entity-painting-destroy deny flags; (4) Hardened WorldGuard end_spawn_pad in new_overworld_the_end with enderpearl, wither-damage, ghast-fireball, entity-item-frame-destroy, and entity-painting-destroy deny flags for full spawn-sanctuary parity across all three survival dimensions. Also audited OmniDungeonAtlas (6 stages, 24 nodes, 0 asymmetric links) and Lobby WorldGuard regions (8 regions).",
+        "ui_ux_cohesion": "Completed Sprint v0.13 UI/UX localization across 31 YAML files: (1) Fully localized all 23 zMenu/inventories/MOCNAP/*.yml topup milestone menus from Vietnamese and VND currency labels to clean English Topup Milestones and Points tiers (50 Pts through 50,000 Pts), Rune Stones, Keys, Mystery Pouches, click prompts, and chat feedback while keeping all functional placeholders, commands, and Bedrock inventory-replacement identifiers intact; (2) Localized the remaining 7 zMenu/inventories YAML files (CLAIM, NUNGQUANG, TEST, PLAYTIME/playtime_rewards, ENCHANT/{ENCHANT,ENCHANT_ITEM,ENCHANT_TNT}) so all 71 zMenu/inventories YAML files now have zero Vietnamese diacritics; (3) Localized all 99 remaining Vietnamese lines in OmniSkills/languages/en_US.yml (system alerts, level-up messages, XP events, Rune Board prompts, admin commands, GUI tooltips, and leaderboard labels) and replaced decorative Unicode symbols with clean ASCII. Every modified file was unlinked before write (st_nlink=1) and validated with yaml.safe_load.",
+        "gameplay_features": "Sprint v0.13 completed four concrete gameplay and localization improvements across owned plugins with full yaml.safe_load validation and hardlink-safe atomic writes (st_nlink=1 on all 16 edited files, zero Vietnamese diacritics remaining in edited files): (1) Audited all cross-plugin and DB references for the 8 legacy OmniCrates IDs (ba_tuoc, cauca, dungeon_hacuyen, dungeon_xichhoa, huyet_quy, ky_si, tan_thu, ve_than), confirming they are referenced by OmniCrates/data.db, EvenMoreFish, OmniStore, OmniKeeper, OmniGift, OmniGuide, OmniLookUP, SLEpicShop, FancyHolograms, FancyNpcs, and zMenu so filenames/IDs must remain stable; documented this compatibility contract in OmniCrates/config.yml while localizing all 44 config comments and OmniCrates/milestones.yml to clean English. (2) Localized 11 OmniCrates/keys/*.yml files (including ba_tuoc, cauca, huyet_quy, ky_si, ve_than, afk, key, koth, rare, spawner, superior) so physical crate key item names and SNBT lore are 100% English. (3) Localized OmniSoul/gui-shop.yml and OmniSoul/gui-leaderboard.yml to clean English while preserving all placeholders and purchase cooldown anti-dupe settings. (4) Localized OmniBattlePass/rewards.yml unlock title/header and verified zero ExcellentShop buy/sell arbitrage defects across all shop configs.",
+        "security_anti_exploit": "Hardened 4 concrete anti-exploit and anti-cheat rules in Sprint v0.13: (1) Fixed unreachable BadPackets webhook/proxy thresholds in GrimAC/punishments.yml by aligning [webhook] and [proxy] from 40:40 to 20:20 so staff alerts fire before the 30:0 kick. (2) Expanded ExploitFixer/modules/command-blocker.yml to block unprivileged probing of ExploitFixer, OmniAnticheat, OmniVisionGuard, OmniAutoCartGuard, OmniSpawnEggGuard, OmniKeepPerWorld, and high-risk vanilla 1.21 operator commands (/minecraft:data, attribute, item, clone, forceload, tick, fillbiome). (3) Aligned ExploitFixer/modules/creative-sanitizer.yml with RecipeBlacklist by adding END_PORTAL_FRAME and disabling invisible-item-frame-enabled to prevent creative invisible item frame smuggling. (4) Hardened IllegalStack/config.yml by enabling SignExploit.DestroyBadSignsOnChunkLoad and MineCart.RemoveExistingGlitchedMinecarts, and adding DEBUG_STICK, STRUCTURE_VOID, KNOWLEDGE_BOOK, and LIGHT to OverStack.RemoveItemsOfType while keeping survival-legitimate materials untouched. All 4 YAML files passed strict safe_load, deduplication, and nlink=1 hardlink safety checks.",
+        "stability_performance": "Profiled the v0.12 boot regression and applied 3 validated runtime/performance YAML fixes within owned scope: (1) expanded OmniPlatform DB executor (core-threads 1->2, max-threads 2->4, pool max 2->4) and raised queue-wait/scheduler warn thresholds (250ms->1000ms/500ms) to relieve DB queue contention logged by LeDatPlatform-DB-4 during boot; (2) enabled reuse-random-ticking-blockpos in leaf-global.yml to cut GC allocation pressure contributing to 2666 MB PeakRSS; (3) enabled count-all-mobs-for-spawning in paper-world-defaults.yml so spawner mobs respect mob caps. All 3 modified YAML files validated cleanly via yaml.safe_load."
+      },
+      "critic_verdict": "CONDITIONAL PROGRESS (v0.13): map_architecture delivered 4 verified WorldGuard and Multiverse-Core fixes with 0 audit defects (+4.5), and ui_ux_cohesion modified MOCNAP zMenu inventories with 0 audit defects (+3.5). gameplay_features (+1.5) and security_anti_exploit (+1.5) maintained 0 mechanical audit defects but received conservative credit due to truncated sprint summaries. stability_performance remains blocked at +0.0 due to 13 boot ERROR lines (including non-exempt LiteBans and OmniGiftCode MySQL failures), 4 RED plugins, and critically low 8.70 TPS.",
+      "remaining_flaws": [
+        "Stability and performance remain critical: latest boot recorded 13 ERROR lines before Done, 4 RED plugins, and severe TPS degradation at 8.70 (PeakRSS 2666.0 MB).",
+        "Non-exempt MySQL connection failures in latest.log: LiteBans timed out connecting to 11.11.11.20:3306/s49_litebans and OmniGiftCode failed to connect to MySQL; these are outside the 4 exempt private-LAN backends and cause boot errors and stall startup threads.",
+        "Map architecture still has unresolved legacy Lobby coordinate clusters (OmniWarp warps.yml, AdvancedPortals rtp.yaml, AxAFKZone afk.yml), unaligned WorldGuard new_overworld*/config.yml defaults compared to the other 7 worlds, and unverified map pin alignment in render_world_maps.py.",
+        "UI/UX zMenu MOCNAP filenames still carry legacy Vietnamese topup identifiers (MOCNAP, 50k, 1tr-4tr) and should be audited for clean English naming and zero legacy topup references.",
+        "Sprint output payload for ui_ux_cohesion, gameplay_features, security_anti_exploit, and stability_performance was truncated in the critic prompt, limiting verification of gameplay and security deliverables beyond the 0-defect mechanical audit."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 13,
+        "warnings": 92,
+        "malware_hits": 0,
+        "tps": 8.7,
+        "mem_avail_mb": 3593.9
       }
     }
   ]
