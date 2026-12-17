@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 15,
-  "current_version_label": "v0.15",
-  "overall": -6.2,
+  "current_version": 16,
+  "current_version_label": "v0.16",
+  "overall": -3.2,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": 14.5,
-    "ui_ux_cohesion": 8.0,
-    "gameplay_features": -3.0,
-    "security_anti_exploit": -1.5,
-    "stability_performance": -30.5
+    "map_architecture": 19.5,
+    "ui_ux_cohesion": 12.5,
+    "gameplay_features": 1.5,
+    "security_anti_exploit": 3.0,
+    "stability_performance": -28.5
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -1022,6 +1022,67 @@
         "malware_hits": 0,
         "tps": 8.7,
         "mem_avail_mb": 2702.9
+      }
+    },
+    {
+      "version": 16,
+      "label": "v0.16",
+      "timestamp_utc": "2026-12-17T22:36:06Z",
+      "summary": "map_: Sprint v0.16 resolved the Lobby ChunkyBorder follow-up and delive | ui_u: Completed Sprint v0.16 across 10 YAML files with 100% validation: | game: Sprint v0.16 delivered four concrete gameplay polish and localiza | secu: Hardened 4 anti-exploit, packet, anti-cheat, and anti-ESP rules i | stab: Completed v0.16 Purpur and Paper world runtime stability tuning i",
+      "scores_before": {
+        "map_architecture": 14.5,
+        "ui_ux_cohesion": 8.0,
+        "gameplay_features": -3.0,
+        "security_anti_exploit": -1.5,
+        "stability_performance": -30.5
+      },
+      "scores_after": {
+        "map_architecture": 19.5,
+        "ui_ux_cohesion": 12.5,
+        "gameplay_features": 1.5,
+        "security_anti_exploit": 3.0,
+        "stability_performance": -28.5
+      },
+      "section_deltas": {
+        "map_architecture": 5.0,
+        "ui_ux_cohesion": 4.5,
+        "gameplay_features": 4.5,
+        "security_anti_exploit": 4.5,
+        "stability_performance": 2.0
+      },
+      "overall_before": -6.2,
+      "overall_after": -3.2,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 70.5
+      },
+      "agent_reports": {
+        "map_architecture": "Sprint v0.16 resolved the Lobby ChunkyBorder follow-up and delivered 3 verified map_architecture improvements in owned scope (all atomic temp+replace, validated JSON/YAML/Python, ASCII-only): (1) Tightened ChunkyBorder/borders.json for Lobby from (2048, 2048) r=2560 to (3576, 3576) r=280, enclosing 100% of active Lobby builds, warps, WorldGuard regions, NPCs, and holograms (X=3356..3672, Z=3366..3636) plus the full map viewport (3332..3820) while sealing off the abandoned legacy Lobby island; (2) Updated Multiverse-Core/worlds.yml to set afk difficulty: peaceful (matching wedding_map) and bed-respawn: false across all 6 non-survival dungeon/arena/showcase worlds (Dungeon2, dungeons3, WorldBoss, pvp, afk, wedding_map) so deaths cleanly route to respawn-world Lobby; (3) Added ChunkyBorder containment validation (border_violations) to tools/render_world_maps.py, live-verified all 24 OmniDungeonAtlas route nodes on dungeons3 .mca terrain (24/24 OK), re-rendered gh-pages-repo/maps/Lobby.png (265,343 bytes), and regenerated gh-pages-repo/maps/manifest.json confirming 0 OOS pins and 0 border violations across all 10 worlds.",
+        "ui_ux_cohesion": "Completed Sprint v0.16 across 10 YAML files with 100% validation: (1) Finished English localization of the final 4 OmniQuests/gui files (minesweeper.yml, hideandseek.yml, gamerooms.yml, item-wagers.yml), bringing all 11 OmniQuests/gui/*.yml files to 0 Vietnamese diacritics and 0 %ledat_origin_* legacy brand traces while fixing malformed nested item title brackets, broken duplicate MiniMessage tags, non-ASCII arrows, and misleading button lore; (2) Localized 6 core zMenu/bedrock onboarding and navigation menus (MENU.yml, HELP.yml, RULES.yml, WARPS.yml, RTP.yml, MILESTONES.yml) for clean Geyser Bedrock-Java UI parity. All 10 modified files were unlinked before write (st_nlink=1), validated with yaml.safe_load, and verified to contain zero Vietnamese diacritics.",
+        "gameplay_features": "Sprint v0.16 delivered four concrete gameplay polish and localization improvements across 12 owned YAML files, all verified with yaml.safe_load, st_nlink=1 (hardlink-safe atomic writes), and zero remaining Vietnamese diacritics: (1) Audited all cross-plugin references to OmniBooster/boosters/ledat-skills.yml (OmniBooster.jar LEDAT_SKILLS_XP hook, OmniSignLink/membership.yml, OmniStore/categories/boosters.yml, and 4 LuckPerms groups), documented the compatibility contract in ledat-skills.yml, and stripped decorative Unicode symbols from its boss-bar format. (2) Localized all 207 Vietnamese lines in OmniChillPets/config.yml covering pet evolution tiers (Fox, Wolf, Dragon), moods, personalities, chat bubbles (removing thought-bubble emojis), Evolution Stone tooltips, Pet Menu GUI, Pet Leaderboard GUI, and Egg gacha rarities. (3) Localized OmniStore/discounts.yml (removing emojis and box-drawing Unicode). (4) Localized all 9/9 OmniSkills/skills/*.yml files (replacing [Giao Dien] prefixes with [Skill], translating Chef level milestones in cooking.yml, and localizing all CustomCrops/MythicMobs comments).",
+        "security_anti_exploit": "Hardened 4 anti-exploit, packet, anti-cheat, and anti-ESP rules in Sprint v0.16: (1) Updated LPX/config.yml checks.tab.a to block the Minecraft 1.21 @n[ nearest-entity selector and /minecraft:data, /minecraft:tick, /minecraft:forceload prefixes, and aligned checks.command.a with /minecraft:data, /minecraft:attribute, /minecraft:forceload, /minecraft:tick, and /minecraft:fillbiome. (2) Enabled Grim-corroborated combat damage mitigation in OmniAnticheat/config.yml by setting actions.cancel-damage-score from 0.0 to 18.0 (with require-recent-grim-for-cancel: true intact). (3) Raised ExploitFixer/modules/action-cooldowns.yml portal_use cooldown from 300ms to 1000ms to align with LPX nether-portal-delay and prevent rapid portal chunk-load lag abuse. (4) Expanded OmniVisionGuard/config.yml antiesp.entity-types.hidden with WANDERING_TRADER, HORSE, SKELETON_HORSE, CAMEL, WITHER, and PIGLIN. All 4 YAML files passed strict safe_load, deduplication, and nlink=1 hardlink checks.",
+        "stability_performance": "Completed v0.16 Purpur and Paper world runtime stability tuning in owned scope: (1) updated server/purpur.yml idle-timeout (kick-if-idle: false, mobs-target: false) to prevent AFK-zone conflicts with OmniSuperAFK/AxAFKZone and stop mob AI targeting idle players, plus enabled fix-stuck-in-portal: true to prevent portal-trap soft-locks; (2) reduced environment.portal-search-radius from 128 to 64 in server/config/paper-world-defaults.yml (4x smaller main-thread sync block scan volume on Nether portal travel); (3) added 6 high-churn farm/mining clutter items (flint, poisonous_potato, snowball, stick, stone, wheat_seeds at 300 ticks) to alt-item-despawn-rate. Both modified YAMLs passed yaml.safe_load validation."
+      },
+      "critic_verdict": "STRONG PROGRESS IN FOUR DOMAINS, STABILITY STILL STALLED ON RUNTIME VERIFICATION (v0.16): map_architecture earned +5.0 by tightening Lobby ChunkyBorder to (3576, 3576) r=280, aligning Multiverse bed-respawn/difficulty rules, verifying 24/24 OmniDungeonAtlas nodes on .mca terrain, and regenerating Lobby.png and manifest.json with 0 border violations. ui_ux_cohesion (+4.5) completed 100% OmniQuests/gui localization and 6 core zMenu/bedrock onboarding menus. gameplay_features (+4.5) updated all 9 OmniSkills configs, OmniStore, OmniChillPets, OmniOrder, EvenMoreFish, and OmniBooster (though ledat-skills.yml slug remains). security_anti_exploit (+4.5) hardened ExploitFixer, LPX, OmniAnticheat, and OmniVisionGuard. stability_performance received conservative credit (+2.0) for tuning paper-world-defaults.yml and purpur.yml because the boot report is 1150s stale and non-exempt MySQL configs (LiteBans, OmniGiftCode, OmniSignLink) remain untouched.",
+      "remaining_flaws": [
+        "Boot QA verification is now 1150s stale across three consecutive sprints (v0.14-v0.16), still reporting TPS 8.70, 4 RED plugins, and 13 errors; leaf-global.yml, paper-global.yml, paper-world-defaults.yml, purpur.yml, and LagFixer changes remain unverified at runtime.",
+        "Non-exempt MySQL failure configs remain untouched for a third straight sprint: LiteBans/config.yml, OmniGiftCode/config.yml, and OmniSignLink/config.yml still fail on boot outside the 4 owner-required private-LAN backends (OmniFunnel, OmniNetworkBackend, OmniTopupBackend, OmniVoteBackend).",
+        "Legacy brand and Vietnamese filename slugs still persist on disk: OmniBooster/boosters/ledat-skills.yml (legacy LeDat brand trace was edited in place rather than renamed/removed), OmniCrates/keys/ (key_tan_thu.yml, dungeon_hacuyen.yml, dungeon_xichhoa.yml), and zMenu MOCNAP files.",
+        "Remaining zMenu/bedrock menus (PLAYTIME, CLAIM, SHOP/BUYSHOP/SELLSHOP/CSHOP, KHO_1..) still need English localization parity with Java menus.",
+        "Map architecture follow-ups: inspect .mca lighting levels at key warps/portals/dungeon spawns, audit afk and wedding_map ChunkyBorder radii against built chunk extents, and verify gh-pages-repo HTML map viewer integration with maps/manifest.json."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 13,
+        "warnings": 92,
+        "malware_hits": 0,
+        "tps": 8.7,
+        "mem_avail_mb": 2500.2
       }
     }
   ]

@@ -3,7 +3,7 @@
     {
       "world": "Lobby",
       "image": "Lobby.png",
-      "image_bytes": 265354,
+      "image_bytes": 265343,
       "viewport": {
         "center_x": 3576,
         "center_z": 3576,
@@ -21,13 +21,14 @@
       "pvp": true,
       "border": {
         "world": "Lobby",
-        "centerX": 2048.0,
-        "centerZ": 2048.0,
-        "radiusX": 2560.0,
-        "radiusZ": 2560.0,
+        "centerX": 3576.0,
+        "centerZ": 3576.0,
+        "radiusX": 280.0,
+        "radiusZ": 280.0,
         "shape": "square",
         "wrap": "none"
       },
+      "border_violations": [],
       "pins": [
         {
           "x": 3648,
@@ -101,7 +102,7 @@
         }
       ],
       "oos_labeled_pins": [],
-      "oos_unlabeled_npc_pins": 18,
+      "oos_unlabeled_npc_pins": 0,
       "wg_regions": [
         {
           "name": "rtp_hole",
@@ -183,6 +184,7 @@
         "shape": "square",
         "wrap": "none"
       },
+      "border_violations": [],
       "pins": [
         {
           "x": 7,
@@ -245,6 +247,7 @@
         "shape": "square",
         "wrap": "none"
       },
+      "border_violations": [],
       "pins": [
         {
           "x": -198,
@@ -342,6 +345,7 @@
         "shape": "square",
         "wrap": "none"
       },
+      "border_violations": [],
       "pins": [
         {
           "x": -568,
@@ -397,6 +401,7 @@
         "shape": "square",
         "wrap": "none"
       },
+      "border_violations": [],
       "pins": [
         {
           "x": 0,
@@ -450,6 +455,7 @@
         "shape": "square",
         "wrap": "none"
       },
+      "border_violations": [],
       "pins": [
         {
           "x": 211,
@@ -522,6 +528,7 @@
         "shape": "square",
         "wrap": "none"
       },
+      "border_violations": [],
       "pins": [
         {
           "x": 1595,
@@ -570,6 +577,7 @@
         "shape": "square",
         "wrap": "none"
       },
+      "border_violations": [],
       "pins": [
         {
           "x": 0,
@@ -618,6 +626,7 @@
         "shape": "square",
         "wrap": "none"
       },
+      "border_violations": [],
       "pins": [
         {
           "x": 0,
@@ -666,6 +675,7 @@
         "shape": "square",
         "wrap": "none"
       },
+      "border_violations": [],
       "pins": [
         {
           "x": 100,
