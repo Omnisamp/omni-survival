@@ -27,6 +27,10 @@
   .wg-box.hl { fill: rgba(37, 99, 235, 0.24); stroke: #1D4ED8; stroke-width: 2.5; stroke-dasharray: none; }
   .route-edge { stroke: #F59E0B; stroke-width: 2; stroke-opacity: 0.78; stroke-dasharray: 5 3; }
   .route-edge.hl { stroke: #FACC15; stroke-width: 3.2; stroke-opacity: 1; stroke-dasharray: none; }
+  .border-box { cursor: pointer; fill: none; stroke: #DC2626; stroke-width: 2; stroke-dasharray: 7 4; }
+  .border-box.hl { stroke: #B91C1C; stroke-width: 3.2; stroke-dasharray: none; }
+  .stat.clickable { cursor: pointer; }
+  .stat.clickable:hover, .stat.clickable.hl { border-color: #DC2626; background: #FEF2F2; }
   .tip { margin-top: 8px; font-size: 12px; color: #333333; min-height: 18px; }
   .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
   .stat { background: #F4F4F6; border: 1px solid #E2E4E9; border-radius: 6px; padding: 10px 12px; }
@@ -57,6 +61,7 @@
           <label><input type="checkbox" id="chk-pins" checked onchange="renderOverlay()"> Interactive Pin Dots</label>
           <label><input type="checkbox" id="chk-wg" checked onchange="renderOverlay()"> WG Region Boxes</label>
           <label><input type="checkbox" id="chk-routes" checked onchange="renderOverlay()"> Atlas Routes</label>
+          <label><input type="checkbox" id="chk-border" checked onchange="renderOverlay()"> ChunkyBorder</label>
         </div>
         <span class="mono" id="cursor-coords">Hover map to inspect coordinates</span>
       </div>
@@ -104,6 +109,7 @@ function setHighlight(kind, index, text) {
   document.getElementById('tip').textContent = text || 'Select or hover a pin dot or table row to highlight its position.';
   document.querySelectorAll('#pins tr').forEach((tr, i) => tr.classList.toggle('hl', HL && HL.kind === 'pin' && HL.index === i));
   document.querySelectorAll('#regions tr').forEach((tr, i) => tr.classList.toggle('hl', HL && HL.kind === 'wg' && HL.index === i));
+  const bs = document.getElementById('stat-border'); if (bs) bs.classList.toggle('hl', !!(HL && HL.kind === 'border'));
   renderOverlay();
 }
 function renderOverlay() {
@@ -112,7 +118,27 @@ function renderOverlay() {
   const showPins = document.getElementById('chk-pins').checked;
   const showWg = document.getElementById('chk-wg').checked;
   const showRoutes = document.getElementById('chk-routes').checked;
+  const showBorder = document.getElementById('chk-border').checked;
   const parts = [];
+  if (showBorder && CUR.border) {
+    const bx0 = CUR.border.centerX - CUR.border.radiusX;
+    const bx1 = CUR.border.centerX + CUR.border.radiusX;
+    const bz0 = CUR.border.centerZ - CUR.border.radiusZ;
+    const bz1 = CUR.border.centerZ + CUR.border.radiusZ;
+    const intersects = !(bx1 < CUR.viewport.min_x || bx0 > CUR.viewport.max_x || bz1 < CUR.viewport.min_z || bz0 > CUR.viewport.max_z);
+    const surrounds = (bx0 < CUR.viewport.min_x && bx1 > CUR.viewport.max_x && bz0 < CUR.viewport.min_z && bz1 > CUR.viewport.max_z);
+    if (intersects && !surrounds) {
+      const p0 = project(CUR, bx0, bz0);
+      const p1 = project(CUR, bx1, bz1);
+      const x = Math.max(1, Math.min(639, p0.px));
+      const y = Math.max(1, Math.min(451, p0.py));
+      const w = Math.max(2, Math.min(639, p1.px) - x);
+      const h = Math.max(2, Math.min(451, p1.py) - y);
+      const cls = (HL && HL.kind === 'border') ? 'border-box hl' : 'border-box';
+      const info = `ChunkyBorder ${CUR.world} | X:[${bx0}..${bx1}] Z:[${bz0}..${bz1}] (r=${CUR.border.radiusX}x${CUR.border.radiusZ})`;
+      parts.push(`<rect class="${cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" data-kind="border" data-idx="0" data-info="${esc(info)}"></rect>`);
+    }
+  }
   if (showRoutes && (CUR.route_edges || []).length) {
     const hlPin = (HL && HL.kind === 'pin' && CUR.pins) ? CUR.pins[HL.index] : null;
     CUR.route_edges.forEach(e => {
@@ -153,6 +179,16 @@ function renderOverlay() {
   }
   svg.innerHTML = parts.join('');
 }
+function inspectBorder() {
+  if (!CUR || !CUR.border) return;
+  const bx0 = CUR.border.centerX - CUR.border.radiusX;
+  const bx1 = CUR.border.centerX + CUR.border.radiusX;
+  const bz0 = CUR.border.centerZ - CUR.border.radiusZ;
+  const bz1 = CUR.border.centerZ + CUR.border.radiusZ;
+  const surrounds = (bx0 < CUR.viewport.min_x && bx1 > CUR.viewport.max_x && bz0 < CUR.viewport.min_z && bz1 > CUR.viewport.max_z);
+  const note = surrounds ? ' (extends beyond spawn viewport)' : '';
+  setHighlight('border', 0, `ChunkyBorder ${CUR.world} | X:[${bx0}..${bx1}] Z:[${bz0}..${bz1}] (r=${CUR.border.radiusX}x${CUR.border.radiusZ})${note}`);
+}
 function selectWorld(name) {
   CUR = DATA.worlds.find(x => x.world === name) || DATA.worlds[0];
   HL = null;
@@ -167,7 +203,7 @@ function selectWorld(name) {
   document.getElementById('meta').innerHTML = `
     <div class="stat"><div class="k">World</div><div class="v">${esc(CUR.world)}</div></div>
     <div class="stat"><div class="k">Spawn (X, Y, Z)</div><div class="v mono">${esc(sp)}</div></div>
-    <div class="stat"><div class="k">ChunkyBorder</div><div class="v mono">${esc(b)}</div></div>
+    <div class="stat clickable" id="stat-border" onclick="inspectBorder()"><div class="k">ChunkyBorder</div><div class="v mono">${esc(b)}</div></div>
     <div class="stat"><div class="k">PvP / Audit</div><div class="v">${CUR.pvp ? 'Enabled' : 'Disabled'} / <span class="${viol === 0 ? 'ok' : 'warn'}">${viol === 0 ? '0 Issues' : viol + ' Issues'}</span></div></div>
     <div class="stat" style="grid-column: span 2;"><div class="k">Map Viewport / Atlas Routes</div><div class="v mono">${esc(vp)} | ${CUR.atlas_route_edges || 0} edges</div></div>
   `;
