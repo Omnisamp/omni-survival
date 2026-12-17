@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 34,
-  "current_version_label": "v0.34",
-  "overall": 50.8,
+  "current_version": 35,
+  "current_version_label": "v0.35",
+  "overall": 53.8,
   "last_boot_clean": false,
   "scores": {
     "map_architecture": 99.5,
-    "ui_ux_cohesion": 88.5,
-    "gameplay_features": 65.0,
-    "security_anti_exploit": 67.5,
-    "stability_performance": -1.5
+    "ui_ux_cohesion": 93.0,
+    "gameplay_features": 69.5,
+    "security_anti_exploit": 72.0,
+    "stability_performance": 0.5
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -2182,6 +2182,66 @@
         "malware_hits": 0,
         "tps": 10.8,
         "mem_avail_mb": 2483.2
+      }
+    },
+    {
+      "version": 35,
+      "label": "v0.35",
+      "timestamp_utc": "2026-12-17T23:55:47Z",
+      "summary": "map_: Sprint v0.35 completed 3 surgical map/world architecture improvem | ui_u: Completed Sprint v0.35 UI/UX cohesion and localization polish acr | game: Sprint v0.35 completed: (1) Resolved the Critic Gameplay flaw by  | secu: Sprint v0.35 1.21.11-specific security hardening completed within | stab: Completed v0.35 surgical performance sprint in owned scope after ",
+      "scores_before": {
+        "map_architecture": 99.5,
+        "ui_ux_cohesion": 88.5,
+        "gameplay_features": 65.0,
+        "security_anti_exploit": 67.5,
+        "stability_performance": -1.5
+      },
+      "scores_after": {
+        "map_architecture": 99.5,
+        "ui_ux_cohesion": 93.0,
+        "gameplay_features": 69.5,
+        "security_anti_exploit": 72.0,
+        "stability_performance": 0.5
+      },
+      "section_deltas": {
+        "map_architecture": 0.0,
+        "ui_ux_cohesion": 4.5,
+        "gameplay_features": 4.5,
+        "security_anti_exploit": 4.5,
+        "stability_performance": 2.0
+      },
+      "overall_before": 50.8,
+      "overall_after": 53.8,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 73.5
+      },
+      "agent_reports": {
+        "map_architecture": "Sprint v0.35 completed 3 surgical map/world architecture improvements: (1) Connected PvP Arena KOTH victories in OmniKoth/koths/arena-center.yml (1x koth key) and north-clearing.yml (TOP:1 2x koth key, TOP:2 1x koth key) to the verified OmniCrates koth crate; (2) Added mechanical audit_omnikoth_integrity() validation to tools/render_world_maps.py verifying KOTH scheduler targets, FarmZone mob-pool references and positive weights, 3D cuboid bounds for all 24 spawn points and display markers, and absence of example-* placeholder filenames; (3) Surfaced omnikoth_integrity status and violation counting in gh-pages-repo/maps/index.html and refreshed gh-pages-repo/maps/manifest.json with ok=True and 0 issues across all 10 worlds.",
+        "ui_ux_cohesion": "Completed Sprint v0.35 UI/UX cohesion and localization polish across 35 owned YAML files: (1) localized 10 legacy IS7/KHO/NUNGQUANG zMenu inventories (OMNI_SERVER_INFO, OMNI_SETTINGS, OMNI_TRADE, OMNI_FISHING_GUIDE, MENU-OMNI, VAULT_1..4, SMELTER) and 4 Bedrock vault mirrors (VAULT_1..4), fixed in-game display titles (VAULT 1..4, ORE SMELTER), updated zMenu/commands/commands.yml with English primary commands and backward-compatible aliases, and fixed fallback inventory references plus external_title -> external-title schema parity across zMenu/dialogs/*.yml; (2) normalized decorative Unicode bullets, arrows, and box-drawing dividers to clean ASCII across 14 owned Omni* GUI/language files (OmniBooster/guis/*, OmniQuests/gui/*, OmniRecombobulator/guis.yml, OmniCrops/languages/en_US.yml, OmniStore/language/en_US/items.yml); (3) renamed legacy Vietnamese hologram keys (NPC_DiemDanh -> NPC_DailyRewards, holo_cauca -> holo_fishing) and enriched all 10 single-line zone banners in FancyHolograms/holograms.yml with crisp subtitle guidance lines. All 35 files validated with yaml.safe_load.",
+        "gameplay_features": "Sprint v0.35 completed: (1) Resolved the Critic Gameplay flaw by renaming ExcellentShop/virtual_shop/shops/nong_san_custom.yml (Vietnamese UTF-8 filename) to ASCII English custom_crops.yml, adding English Aliases (custom_crops, specialty_crops), and confirming 0 non-ASCII shop filenames remain across all 11 ExcellentShop shops; (2) Fixed a cross-plugin economy reference in OmniChickenFarm/config.yml (integrations.excellentshop.catalog.nest) from the legacy Vietnamese key to golden_coral_nest to match ExcellentShop/virtual_shop/shops/chicken_shop.yml (0 Vietnamese lines remaining in OmniChickenFarm/config.yml); (3) Completed 100% English localization of OmniCrates/crates/fishing.yml (42 Vietnamese lines -> 0) and OmniCrates/crates/spawner.yml (7 Vietnamese lines + CostOptions key name -> 0); (4) Renamed remaining Vietnamese reward keys in OmniCrates/crates/koth.yml (knight_crate_key, knight_crate_key_2) and starter.yml (starter_box_blossom, starter_box_jade_sea) and translated KOTH spawner/key display strings. All modified files were written atomically (nlink=1, orig/ hardlinks untouched) and verified with yaml.safe_load.",
+        "security_anti_exploit": "Sprint v0.35 1.21.11-specific security hardening completed within owned scope: verified TEST_BLOCK, TEST_INSTANCE_BLOCK, and all 8 Copper Chest materials directly against leaf-api-1.21.11-R0.1-SNAPSHOT.jar (Material.class, read-only zipfile inspection); blocked TEST_BLOCK and TEST_INSTANCE_BLOCK across three enforcement layers (ExploitFixer/modules/creative-sanitizer.yml blacklist, ExploitFixer/config.yml RecipeBlacklist, and IllegalStack/config.yml OverStack.RemoveItemsOfType); added all 8 verified 1.21.11 copper chest container types (COPPER_CHEST through WAXED_OXIDIZED_COPPER_CHEST) to both antixray.containers and antiesp.hidden-blocks in OmniVisionGuard/config.yml to prevent XRay and Storage-ESP stash detection; and added 8 missing tab-complete recon prefixes (/minecraft:schedule, /minecraft:test, /leaf:, /gale:, /omnianticheat, /omnitotemguard, /omnivisionguard, /omniautocartguard) plus 2 missing command-block entries in LPX/config.yml. All 5 modified YAML files passed yaml.safe_load verification with nlink=1 hardlink preservation and zero preserved credentials or LuckPerms groups touched.",
+        "stability_performance": "Completed v0.35 surgical performance sprint in owned scope after confirming the server boots Leaf 1.21.11: enabled 6 non-experimental Leaf optimizations in server/config/leaf-global.yml (optimize-mob-despawn, optimize-mob-spawning, optimize-no-action-time.disable-light-check, optimize-random-tick, optimize-waypoint, and network.OptimizeNonFlushPacketSending) while preserving all comments and leaving experimental/plugin-risk flags off; capped Purpur end-crystal.cramming-amount at 5 (was 0) to block crystal stacking lag machines; and added chunk save limits in paper-world-defaults.yml for falling_block (16), tnt (16), minecart (8), hopper_minecart (8), and chest_minecart (8). Validated all 3 modified YAML files cleanly."
+      },
+      "critic_verdict": "v0.35 delivered substantial verified on-disk improvements across four domains. UI/UX Cohesion (+4.5 to 93.0) updated 35+ files across zMenu (including Bedrock and Mojang dialog parity), OmniQuests, OmniBooster, OmniRecombobulator, OmniCrops, OmniStore, and FancyHolograms. Gameplay Features (+4.5 to 69.5) eliminated the Vietnamese diacritic ExcellentShop filename (renamed to custom_crops.yml) and tuned OmniCrates and OmniChickenFarm. Security (+4.5 to 72.0) hardened ExploitFixer (including creative-sanitizer), IllegalStack, LPX, and OmniVisionGuard. Map Architecture verified KOTH-to-OmniCrates wiring and added mechanical audit_omnikoth_integrity() checks, but remains capped at 99.5 (+0.0) because 100.0 cannot be awarded while the latest boot still has non-LAN errors and 10.80 TPS. Stability & Performance receives only +2.0 (to 0.5): although leaf-global.yml, paper-world-defaults.yml, and purpur.yml were tuned, LiteBans, OmniGiftCode, and OmniSignLink still cause 7 non-LAN MySQL errors and no fresh boot has confirmed TPS recovery.",
+      "remaining_flaws": [
+        "Stability: For the third consecutive sprint, LiteBans/config.yml (driver: MySQL), OmniGiftCode/config.yml (MySQL enabled: true despite native YAML fallback), and OmniSignLink/config.yml remain untouched, leaving 7 non-exempted MySQL ERROR lines and startup timeout stalls in the boot log. Switch LiteBans to H2/SQLite, disable MySQL in OmniGiftCode, and disable/isolate OmniSignLink MySQL.",
+        "Stability: Latest QA boot is stale (TPS=10.80, 11 errors); run a fresh boot verification after fixing the 3 non-LAN MySQL plugins to confirm paper-world-defaults.yml, leaf-global.yml, and purpur.yml tuning achieves >= 19.0 TPS with 0 non-LAN errors.",
+        "Localization/Hygiene: OmniGiftCode/config.yml (92 non-ASCII bytes) and OmniSignLink/config.yml (449 non-ASCII bytes) still contain Vietnamese comments and non-ASCII box-drawing characters.",
+        "Verification: Newly modified v0.35 configs across zMenu dialogs/inventories, OmniQuests GUIs, OmniCrates, ExcellentShop custom_crops.yml, ExploitFixer, IllegalStack, LPX, OmniVisionGuard, and OmniKoth reward commands must be validated in a live boot with zero parse or runtime warnings."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 11,
+        "warnings": 82,
+        "malware_hits": 0,
+        "tps": 10.8,
+        "mem_avail_mb": 2469.9
       }
     }
   ]
