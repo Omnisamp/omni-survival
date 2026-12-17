@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 4,
-  "current_version_label": "v0.04",
-  "overall": -39.2,
+  "current_version": 5,
+  "current_version_label": "v0.05",
+  "overall": -36.2,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": -35.0,
-    "ui_ux_cohesion": -37.5,
-    "gameplay_features": -36.5,
-    "security_anti_exploit": -37.0,
-    "stability_performance": -41.5
+    "map_architecture": -30.5,
+    "ui_ux_cohesion": -33.5,
+    "gameplay_features": -33.0,
+    "security_anti_exploit": -34.0,
+    "stability_performance": -39.5
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -353,6 +353,67 @@
         "malware_hits": 0,
         "tps": 16.9,
         "mem_avail_mb": 786.9
+      }
+    },
+    {
+      "version": 5,
+      "label": "v0.05",
+      "timestamp_utc": "2026-12-17T21:39:44Z",
+      "summary": "map_: Completed Sprint v0.05 surgical map/world architecture polish wit | ui_u: Sprint v0.05 localized, color-unified, and bug-fixed 3 high-impac | game: Completed Sprint v0.05 gameplay UX, anti-loss safeguard, and crit | secu: Sprint v0.05 hardened 3 owned security configs with zero audit de | stab: Cleared 2,966 stale legacy player locale entries (261 KB includin",
+      "scores_before": {
+        "map_architecture": -35.0,
+        "ui_ux_cohesion": -37.5,
+        "gameplay_features": -36.5,
+        "security_anti_exploit": -37.0,
+        "stability_performance": -41.5
+      },
+      "scores_after": {
+        "map_architecture": -30.5,
+        "ui_ux_cohesion": -33.5,
+        "gameplay_features": -33.0,
+        "security_anti_exploit": -34.0,
+        "stability_performance": -39.5
+      },
+      "section_deltas": {
+        "map_architecture": 4.5,
+        "ui_ux_cohesion": 4.0,
+        "gameplay_features": 3.5,
+        "security_anti_exploit": 3.0,
+        "stability_performance": 2.0
+      },
+      "overall_before": -39.2,
+      "overall_after": -36.2,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 73.5
+      },
+      "agent_reports": {
+        "map_architecture": "Completed Sprint v0.05 surgical map/world architecture polish within owned scope (4 tool calls, atomic temp+replace writes preserving orig/ hardlinks, full YAML/ASCII/PNG validation): (1) Removed stale WorldGuard/report.txt (127 KB containing legacy brand leaks: ledat, zonecluck, turtle, pearl) and WorldGuard/profile.txt (20.7 KB); (2) Disabled non-existent superior-skyblock2 external hook in OmniKoth/farm-zones/config.yml; (3) Activated both PvP Arena KOTHs (example-capture and example-score in world pvp), fixed raw MiniMessage tag leakage in example-capture start-commands while adding /warp arena routing, and configured a 4-hour alternating UTC KOTH rotation schedule in OmniKoth/schedulers.yml; (4) Re-rendered and verified all 10 top-down world maps in gh-pages-repo/maps/*.png (640x480) via low-RAM tools/render_world_maps.py to reflect all v0.03-v0.05 warp, AFK zone, NPC, WG, and KOTH updates.",
+        "ui_ux_cohesion": "Sprint v0.05 localized, color-unified, and bug-fixed 3 high-impact Omni* message and GUI YAML files (485 total leaf keys preserved with 100% key parity, all unlinked before write, yaml.safe_load validated, zero non-ASCII or Vietnamese characters): 1) OmniMMOUpgrade/messages.yml (113 keys): localized all player/admin/GUI strings to natural English, fixed double-comma and broken double-closing-tag typos, and replaced copy-pasted wrong Vietnamese button footers with accurate per-button tooltips; 2) OmniInventoryRestore/messages.yml (195 keys): localized all commands, backup/restore alerts, Shulker lore, and GUI screens (maingui, categorygui, previewgui, confirmgui, categories), replaced mixed legacy &f codes with pure MiniMessage, and removed upstream third-party doc comment; 3) OmniChillPets/messages.yml (177 keys): localized all pet/friendship/egg/stage/cinematic/diagnostic strings, fixed broken invalid-player and reload typos, corrected semantic error/status colors on cinematic.operation-failed, stage.preview-started, and diagnostics.busy, and removed Phase 4 comment.",
+        "gameplay_features": "Completed Sprint v0.05 gameplay UX, anti-loss safeguard, and critic-flagged localization across 3 owned plugin files (all unlinked before write and validated with yaml.safe_load): (1) OmniOrder/languages/en_US.yml - localized all 195 Vietnamese command, order creation, cancellation, delivery, refund, enchantment, and chat input messages to clean ASCII English while preserving all placeholders, set language.default=true and fallback=en_US, removed broken copy-paste Vietnamese footers from 30+ GUI items, and scrubbed decorative emojis/Unicode symbols; (2) OmniStore/config.yml - localized all 4 main.promotions store cards (welcome_voucher, playerpoints_sale, cash_notice, basket_hint) to clean ASCII English and removed VND/Vietnamese strings while preserving owner sepay credentials untouched; (3) OmniCraftUpgrade/config.yml - enabled Exchange.Confirm_Before_Exchange=true to protect players from accidental ingredient loss when Lose_Ingredients_On_Fail is active.",
+        "security_anti_exploit": "Sprint v0.05 hardened 3 owned security configs with zero audit defects: (1) enabled 3 previously disabled LPX packet-exploit checks in plugins/LPX/config.yml with RPG/Geyser-safe thresholds: position.b (chunk-crash movement guard with ignore-fly=true and hard=false), flood.d (large-payload packet flood guard with max=18 and max-big=8), and item.j (deep NBT list/array bomb guard with max-list=24 and max-array=24); (2) removed 4 stale non-existent legacy worlds (world, world_nether, world_the_end, world_spawn) from plugins/OmniKeepPerWorld/config.yml while preserving all active survival, PvP, and dungeon keep-inventory policies; (3) removed 2 stale non-existent worlds (world_creative, plotworld) from plugins/OmniAutoCartGuard/config.yml disabled-worlds. All modified files and all 9 prior v0.03-v0.04 owned security YAMLs were verified with yaml.safe_load and nlink=1.",
+        "stability_performance": "Cleared 2,966 stale legacy player locale entries (261 KB including 534 vi_VN records) from OmniPlatform language-preferences.yml while preserving schema metadata, enabled active Leaf 1.21.11 GC/tick/network/weak-chunk optimizations in leaf-global.yml, tuned Paper compression-level and colliding-entity packet updates in paper-global.yml, and disabled legacy ender-dragon scanning while capping fluid ticks in paper-world-defaults.yml."
+      },
+      "critic_verdict": "Sprint v0.05 delivered verified on-disk improvements across all five areas (new average -34.10), led by map_architecture (+4.5 for purging leaked WorldGuard report/profile dumps, activating and scheduling PvP KOTHs, and re-rendering all 10 gh-pages world PNGs) and ui_ux_cohesion (+4.0 for localizing and fixing OmniMMOUpgrade, OmniInventoryRestore, OmniChillPets, and OmniOrder/OmniPlatform language files with 0 audit defects). gameplay_features (+3.5 across 3 plugin configs) and security_anti_exploit (+3.0 across LPX and OmniAutoCartGuard) had narrower deltas than prior sprints. stability_performance receives only +2.0 for Leaf and Paper config tuning because neither LiteBans nor OmniGiftCode non-exempt MySQL boot failures have been addressed and three sprints have now stacked without a fresh boot test to verify error reduction or TPS recovery above 16.90.",
+      "remaining_flaws": [
+        "stability_performance: Third consecutive sprint without a fresh server boot (latest boot log is still from 20:22), leaving 11 pre-Done ERROR lines and 16.90 TPS at 3146.9 MB PeakRSS unchanged and all v0.03-v0.05 Paper, Purpur, Leaf, LagFixer, and WildStacker edits unverified at runtime.",
+        "stability_performance: Non-exempt plugins LiteBans and OmniGiftCode have still not been switched to local SQLite/H2 or fixed for 11.11.11.20 MySQL connection timeouts during boot (only OmniFunnel, OmniNetworkBackend, OmniTopupBackend, and OmniVoteBackend are exempt LAN MySQL backends).",
+        "ui_ux_cohesion: Remaining unlocalized/unaudited message files still need cleanup (OmniChickenFarm/messages.yml, OmniCrates/lang/lang_en.yml, OmniCraftUpgrade/lang/lang_en.yml, OmniSignLink/membership-gui/*.yml, OmniAutoCommand, OmniHorseRace, OmniBundle), and JAR-level console strings in OmniGiftCode and OmniCloneBackend still emit Vietnamese/legacy LeDatManaged text.",
+        "gameplay_features: Smaller v0.05 delta (OmniCraftUpgrade, OmniKeepPerWorld, OmniStore) and all cumulative v0.03-v0.05 gameplay edits remain unverified by a live server boot.",
+        "security_anti_exploit: Narrower v0.05 scope (only LPX/config.yml and OmniAutoCartGuard/config.yml updated) and all cumulative ExploitFixer, GrimAC, LPX, IllegalStack, and Omni* guard changes await live boot and client-join verification."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 11,
+        "warnings": 90,
+        "malware_hits": 0,
+        "tps": 16.9,
+        "mem_avail_mb": 1279.3
       }
     }
   ]
