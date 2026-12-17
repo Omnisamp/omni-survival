@@ -318,7 +318,7 @@
     {
       "world": "dungeons3",
       "image": "dungeons3.png",
-      "image_bytes": 135917,
+      "image_bytes": 135681,
       "viewport": {
         "center_x": 0,
         "center_z": -24,
@@ -427,9 +427,19 @@
           "label": "S:dungeon_6"
         },
         {
+          "x": -179,
+          "z": 48,
+          "label": "F:ember_depths"
+        },
+        {
           "x": -65,
           "z": -143,
           "label": "F:undead_mine"
+        },
+        {
+          "x": -55,
+          "z": 158,
+          "label": "F:sunken_tide"
         }
       ],
       "oos_labeled_pins": [],
@@ -455,6 +465,41 @@
           "min_z": -153,
           "max_x": -55,
           "max_z": -133
+        },
+        {
+          "name": "farmzone_ember_depths",
+          "min_x": -189,
+          "min_z": 38,
+          "max_x": -169,
+          "max_z": 58
+        },
+        {
+          "name": "farmzone_sunken_tide",
+          "min_x": -65,
+          "min_z": 148,
+          "max_x": -45,
+          "max_z": 168
+        },
+        {
+          "name": "stage_storm_spire",
+          "min_x": 41,
+          "min_z": 88,
+          "max_x": 61,
+          "max_z": 108
+        },
+        {
+          "name": "stage_shadow_sanctum",
+          "min_x": 184,
+          "min_z": 51,
+          "max_x": 204,
+          "max_z": 71
+        },
+        {
+          "name": "stage_void_pinnacle",
+          "min_x": 102,
+          "min_z": -96,
+          "max_x": 122,
+          "max_z": -76
         }
       ],
       "wg_priority_conflicts": [],

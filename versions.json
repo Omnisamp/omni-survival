@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 32,
-  "current_version_label": "v0.32",
-  "overall": 44.8,
+  "current_version": 33,
+  "current_version_label": "v0.33",
+  "overall": 47.8,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": 94.0,
-    "ui_ux_cohesion": 79.5,
-    "gameplay_features": 57.0,
-    "security_anti_exploit": 60.0,
-    "stability_performance": -6.5
+    "map_architecture": 98.0,
+    "ui_ux_cohesion": 84.0,
+    "gameplay_features": 61.5,
+    "security_anti_exploit": 64.5,
+    "stability_performance": -4.0
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -2060,6 +2060,67 @@
         "malware_hits": 0,
         "tps": 10.8,
         "mem_avail_mb": 2140.1
+      }
+    },
+    {
+      "version": 33,
+      "label": "v0.33",
+      "timestamp_utc": "2026-12-17T23:50:06Z",
+      "summary": "map_: Sprint v0.33 completed 4 surgical map/world architecture improvem | ui_u: Completed Sprint v0.33 UI/UX cohesion polish across 29 owned YAML | game: Sprint v0.33 completed: (1) Resolved the persistent OmniCrates br | secu: Sprint v0.33 security hardening completed within owned scope: ena | stab: Completed v0.33 surgical stability and performance sprint within ",
+      "scores_before": {
+        "map_architecture": 94.0,
+        "ui_ux_cohesion": 79.5,
+        "gameplay_features": 57.0,
+        "security_anti_exploit": 60.0,
+        "stability_performance": -6.5
+      },
+      "scores_after": {
+        "map_architecture": 98.0,
+        "ui_ux_cohesion": 84.0,
+        "gameplay_features": 61.5,
+        "security_anti_exploit": 64.5,
+        "stability_performance": -4.0
+      },
+      "section_deltas": {
+        "map_architecture": 4.0,
+        "ui_ux_cohesion": 4.5,
+        "gameplay_features": 4.5,
+        "security_anti_exploit": 4.5,
+        "stability_performance": 2.5
+      },
+      "overall_before": 44.8,
+      "overall_after": 47.8,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 73.5
+      },
+      "agent_reports": {
+        "map_architecture": "Sprint v0.33 completed 4 surgical map/world architecture improvements: (1) Sampled exact surface Y heights directly from dungeons3 Anvil .mca data (y=72-73) and added two new terrain-verified OmniKoth FarmZones (ember_depths at Stage 2 and sunken_tide at Stage 3) with dedicated vanilla mob pools (ember.yml, sunken.yml); (2) Expanded WorldGuard coverage in dungeons3/regions.yml from 3 to 8 non-global regions so all 6 OmniDungeonAtlas stages have dedicated combat clearing protection (farmzone_ember_depths, farmzone_sunken_tide, stage_storm_spire, stage_shadow_sanctum, stage_void_pinnacle); (3) Replaced non-ASCII Unicode block-art header lines in Multiverse-Core/config.yml with clean ASCII; (4) Re-rendered gh-pages-repo/maps/dungeons3.png and refreshed gh-pages-repo/maps/manifest.json showing 14 in-bounds pins (0 out-of-bounds) and 8 WorldGuard regions.",
+        "ui_ux_cohesion": "Completed Sprint v0.33 UI/UX cohesion polish across 29 owned YAML files: (1) normalized decorative Unicode bullets to ASCII hyphens across all 23 zMenu MOCNAP inventories for consistent lore formatting; (2) migrated leftover legacy color codes to MiniMessage in zMenu buy_keys.yml, soloranks.yml player feedback messages (preserving console /broadcast legacy syntax with closed bold reset), and all 16 mixed legacy-bold titles in OmniTotemGuard/messages.yml; (3) replaced decorative Unicode icons and navigation glyphs with clean ASCII in OmniCosmetics/custom-messages.yml and OmniHideName/languages/en_US.yml; (4) replaced the default TAB playerlist-objective joke title with clean MiniMessage and aligned TAB default2 header gold branding with the OmniSMP hex palette (#FFD54A). All 29 files validated with yaml.safe_load.",
+        "gameplay_features": "Sprint v0.33 completed: (1) Resolved the persistent OmniCrates brand/gameplay defect by renaming all 8 legacy Vietnamese crate and key files/IDs to clean English (ba_tuoc->count, cauca->fishing, dungeon_hacuyen->dungeon_azure_sands, dungeon_xichhoa->dungeon_abyssal_sea, huyet_quy->blood_fiend, ky_si->knight, tan_thu/key_tan_thu->starter, ve_than->guardian) and updating every crate CostOptions entry, key binding, and icon lore to English; (2) Synchronized all owned cross-plugin key reward and store references across OmniStore/categories/crates.yml, OmniCrates/crates/key.yml, OmniCrates/crates/koth.yml, and EvenMoreFish/competitions/{main,weekend,sunday}.yml; (3) Fixed the broken legacy hologram placeholder in OmniCrates/config.yml (%ledatexcellentcrates_keys_%crate_id%% -> %excellentcrates_keys_%crate_id%%, verified against OmniCrates.jar PlaceholderHook) and translated all 44 Vietnamese comments in OmniCrates/config.yml to ASCII English; (4) Removed remaining is7mc_ reward key prefixes in starter.yml and translated Vietnamese crate/spawner/silver display strings across 16 OmniCrates crate files. All 29 modified YAML files were written atomically (preserving orig/ hardlinks, nlink=1) and validated with yaml.safe_load.",
+        "security_anti_exploit": "Sprint v0.33 security hardening completed within owned scope: enabled 4 disabled exploit protections in IllegalStack/config.yml (DestroyBadSignsOnChunkLoad, NotifyBlockedPortalAttempts, RemoveExistingGlitchedMinecarts, CheckGroundForBadShulkerAtLogin), tightened GrimAC/config.yml blink and lag-switch thresholds (max-transaction-time 60->30s, NegativeTimer.drift 1200->1000ms), blocked /back PvP arena re-entry in OmniKeepPerWorld/config.yml by adding pvp to backBlock.worlds, and cleaned non-ASCII comment symbols in GrimAC/database.yml and GrimAC/databases/sqlite.yml. All 5 modified YAML files passed yaml.safe_load validation with hardlink counts preserved at nlink=1 and all preserved credentials/groups untouched.",
+        "stability_performance": "Completed v0.33 surgical stability and performance sprint within owned scope: enabled spigot.yml unload-frozen-chunks to reduce chunk RSS retention, raised Purpur villager lobotomize check-interval from 60 to 100 ticks to trim periodic AI check overhead, fixed unreachable LagShield dynamic_tick_speed threshold from 20.1:3 to 19.5:3, and tightened LagFixer EntityLimiter per-chunk budgets (creatures 20->16, items 36->28, enabled overflow_purge.types.items). Verified all modified YAML configs with yaml.safe_load and preserved all existing stricter Paper/Spigot defaults and protected credentials."
+      },
+      "critic_verdict": "v0.33 shows strong, verified on-disk progress across Map Architecture (+4.0 to 98.0), UI/UX Cohesion (+4.5 to 84.0), Gameplay Features (+4.5 to 61.5), and Security (+4.5 to 64.5), with zero mechanical audit defects in those four domains. Map architecture added terrain-sampled dungeons3 FarmZones, expanded WorldGuard coverage to 8 regions across all 6 stages, and refreshed map renders. Gameplay overhauled OmniCrates, OmniStore crates, and EvenMoreFish competitions; UI/UX updated zMenu, OmniCosmetics, and OmniHideName configs; Security hardened GrimAC, IllegalStack, and OmniKeepPerWorld. Stability & Performance receives only +2.5 (to -4.0) because while paper-world-defaults.yml and spigot.yml were tuned, the latest boot still exhibits 10.80 TPS and 7 non-exempted MySQL errors from LiteBans, OmniGiftCode, and OmniSignLink (excluding the 4 required 11.11.11.20 LAN backends), and v0.33 edits require a fresh QA boot verification.",
+      "remaining_flaws": [
+        "Stability: 7 non-exempted MySQL ERROR lines remain in the latest boot log from LiteBans (2 errors), OmniGiftCode (1 error), and OmniSignLink (4 errors) attempting unreachable MySQL connections; switch these three non-LAN-backend plugins to local SQLite/H2 storage to eliminate boot stalls and console errors.",
+        "Stability: Latest QA boot recorded critically low TPS of 10.80 and 136.7s startup time; paper-world-defaults.yml and spigot.yml tuning from v0.33 has not yet been validated by a fresh boot run showing >= 19.0 TPS.",
+        "UI/UX: Verify MOCNAP zMenu directory and filenames are completely English-localized and free of legacy Vietnamese directory naming conventions across all menu references.",
+        "Gameplay: Confirm all newly renamed OmniCrates crate/key YAML files, OmniStore crate category entries, and EvenMoreFish competition configs load cleanly in a live server boot with zero parse warnings.",
+        "Security: Verify GrimAC SQLite database migration, IllegalStack, and OmniKeepPerWorld config edits on a live boot to confirm zero startup errors or player kick regressions."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 11,
+        "warnings": 82,
+        "malware_hits": 0,
+        "tps": 10.8,
+        "mem_avail_mb": 2667.0
       }
     }
   ]
