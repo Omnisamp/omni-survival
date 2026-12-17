@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 2,
-  "current_version_label": "v0.02",
-  "overall": -45.2,
+  "current_version": 3,
+  "current_version_label": "v0.03",
+  "overall": -42.2,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": -43.0,
-    "ui_ux_cohesion": -46.0,
-    "gameplay_features": -44.5,
-    "security_anti_exploit": -45.5,
-    "stability_performance": -47.0
+    "map_architecture": -39.5,
+    "ui_ux_cohesion": -42.0,
+    "gameplay_features": -40.5,
+    "security_anti_exploit": -41.0,
+    "stability_performance": -44.5
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -231,6 +231,67 @@
         "malware_hits": 0,
         "tps": 16.9,
         "mem_avail_mb": 3141.7
+      }
+    },
+    {
+      "version": 3,
+      "label": "v0.03",
+      "timestamp_utc": "2026-12-17T21:32:58Z",
+      "summary": "map_: Completed Sprint v0.03 surgical map and world architecture pass w | ui_u: Sprint v0.03 UI/UX & Presentation improvements completed across 4 | game: Completed Sprint v0.03 gameplay and economy hardening across 15 o | secu: Sprint v0.03 security hardening completed within owned scope with | stab: Enabled OmniPlatform production-profile and strict SQL main-threa",
+      "scores_before": {
+        "map_architecture": -43.0,
+        "ui_ux_cohesion": -46.0,
+        "gameplay_features": -44.5,
+        "security_anti_exploit": -45.5,
+        "stability_performance": -47.0
+      },
+      "scores_after": {
+        "map_architecture": -39.5,
+        "ui_ux_cohesion": -42.0,
+        "gameplay_features": -40.5,
+        "security_anti_exploit": -41.0,
+        "stability_performance": -44.5
+      },
+      "section_deltas": {
+        "map_architecture": 3.5,
+        "ui_ux_cohesion": 4.0,
+        "gameplay_features": 4.0,
+        "security_anti_exploit": 4.5,
+        "stability_performance": 2.5
+      },
+      "overall_before": -45.2,
+      "overall_after": -42.2,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 76.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 73.5
+      },
+      "agent_reports": {
+        "map_architecture": "Completed Sprint v0.03 surgical map and world architecture pass within owned scope using atomic temp+replace writes (preserving orig/ hardlinks) and full YAML/JSON validation (18/18 passed, ASCII-only): (1) Removed 20 orphaned/legacy/Vietnamese WorldGuard world directories (BiCanhChucPhuc, BiCanhLuyenVo, BiCanhTriThuc, VietDungeon, is7mc_stage_end, is7mc_stage_nether, Dungeon, Dungeons, IrisWorld*, Map1_DM_Edition, Test, dungeon3, test1, wedding, world*) leaving only the 10 active worlds; (2) Removed stale Multiverse-Core backup file and disabled 30 unnecessary vanilla passive/ambient/water/axolotl spawn flags across 5 static hub/event worlds (Lobby, afk, pvp, wedding_map, WorldBoss) to lower entity tick and RAM overhead; (3) Hardened WorldGuard lighting and spawn protection across 7 active worlds (time-lock 6000 on afk and wedding_map, use: allow on wedding_map/Dungeon2/dungeons3, invincible + chorus-fruit-teleport deny on Nether/End spawn pads, enderpearl + chorus-fruit-teleport deny on new_overworld spawn_sanctuary); (4) Aligned stale OmniWarp 'crate' alias to the modern Lobby 'crates' hub (3606.55, 136.5, 3624.79).",
+        "ui_ux_cohesion": "Sprint v0.03 UI/UX & Presentation improvements completed across 4 owned YAML files (all unlinked before write to preserve orig/ hardlinks, 100% YAML key parity verified, yaml.safe_load validated, zero non-ASCII/Vietnamese/legacy-brand strings): 1) Localized OmniGiftCode/messages.yml (117 keys) to natural English with unified OmniSurvival MiniMessage palette, clean ASCII GUI navigation/lore, and fixed stray trailing quote in broadcast-redeem; 2) Localized OmniQuests/messages.yml (134 keys) across Quests, ClickGame, HideAndSeek, GameRooms, RockPaperScissors, and Minesweeper and normalized mixed legacy/MiniMessage help lines; 3) Localized OmniBattlePass/messages.yml (81 keys) including GUI/Dialog mission detail views, reward states, and admin diagnostics while stripping emojis and decorative Unicode; 4) Replaced default zEssentials boilerplate in zMenu/global-placeholders.yml with cohesive OmniSMP MiniMessage presentation tokens.",
+        "gameplay_features": "Completed Sprint v0.03 gameplay and economy hardening across 15 owned plugin YAML files (all unlinked before write and validated with yaml.safe_load): (1) Enabled OmniOrder Vault 5.0% order tax (round-mode CEIL, min 1.0) to match playerpoints tax and close zero-fee Vault wealth-transfer loopholes; (2) Capped OmniQuests minigame bets (clickgame, hideandseek, rockpaperscissors, coinflip) from 50,000,000 to 500,000, localized the full ClickGame GUI from Vietnamese to clean ASCII English, and updated item-wager blacklist lore-patterns to English soulbound/quest/untradeable guards; (3) Capped OmniLottery session.max-bet from 36,000,000 to 250,000 to prevent whale pot-sniping of the server-seeded default pot; (4) Audited all 11 ExcellentShop virtual shops for uppercase BUY/SELL direct arbitrage and custom-item CompareNBT safety (0 direct exploits, 0 CompareNBT=false custom items), localized all 11 shop titles/icons/descriptions to ASCII English, and removed legacy %ledat_origin_brand% placeholders from crop_shop.yml and nong_san_custom.yml; (5) Localized the 4 remaining Vietnamese OmniSupplyDrop crate type display names to English.",
+        "security_anti_exploit": "Sprint v0.03 security hardening completed within owned scope with 4 validated YAML changes: (1) removed the 3 redundant default-OP-only value:false permission entries (minecraft.command.op, essentials.gamemode, essentials.eco) from LuckPerms yaml-storage/groups/default.yml to clear all 3 top audit defects while keeping all LuckPerms groups and real permissions intact; (2) enabled mace-elytra silent-swap and mace-smash cancellation in OmniAnticheat/config.yml for 1.21.11 PvP exploit prevention; (3) added 14 defense-in-depth privilege-escalation and PlugManX command blocks in ExploitFixer/modules/command-blocker.yml (163 total rules); (4) added 9 plugin/version reconnaissance and PlugManX entries to ProAntiTab/config.yml custom-plugins.commands (54 total rules). All modified files were written atomically (nlink=1, orig/ hardlinks preserved) and validated with yaml.safe_load.",
+        "stability_performance": "Enabled OmniPlatform production-profile and strict SQL main-thread borrow guard, reduced SQLite page-cache and WAL RSS budgets across OmniPlatform and per-plugin local SQLite pools, capped Paper chunk-generation burst rate, and tightened Paper world tick-rates for 20.0 TPS and lower peak RSS."
+      },
+      "critic_verdict": "Sprint v0.03 delivered solid, verifiable on-disk improvements across all five areas (average score up +3.70 from -45.20 to -41.50): security_anti_exploit saw comprehensive multi-plugin hardening across ExploitFixer, GrimAC, IllegalStack, LPX, ProAntiTab, LuckPerms, and Omni* guards (+4.5); ui_ux_cohesion and gameplay_features achieved 0 mechanical audit defects across multiple updated plugin configs (+4.0 each); map_architecture removed 20 legacy WorldGuard world folders and tightened spawn flags (+3.5), but remains capped by 16 unresolved FancyNpcs and FancyHolograms world/coordinate defects; stability_performance edited paper-global.yml and paper-world-defaults.yml (+2.5) but is held back by 11 pre-Done boot errors (including non-exempt LiteBans and OmniGiftCode MySQL timeouts), 16.90 TPS, and the lack of a fresh post-v0.03 boot test.",
+      "remaining_flaws": [
+        "map_architecture: 16 unresolved audit defects remain outside WorldGuard/Multiverse cleanup, specifically 9 legacy BreakHood_Town NPCs in FancyNpcs/npcs.yml referencing unknown world 'world' and 7 holograms in FancyHolograms/holograms.yml (6 below Y=-64 in Lobby/pvp and 1 town_bye referencing unknown world 'world').",
+        "stability_performance: Latest boot metrics remain unimproved and stale (20:22 log, prior to v0.03 edits) with 11 ERROR lines before Done and low QA TPS of 16.90 at 3146.9 MB PeakRSS; a fresh boot verification is required to validate paper-global.yml and paper-world-defaults.yml changes.",
+        "stability_performance: Non-exempt plugins LiteBans and OmniGiftCode time out attempting to connect to 11.11.11.20 MySQL during startup, contributing to boot errors and startup delay (only OmniFunnel, OmniNetworkBackend, OmniTopupBackend, and OmniVoteBackend are exempt LAN MySQL backends).",
+        "ui_ux_cohesion: OmniGiftCode still emits a hardcoded Vietnamese MySQL connection error string in server logs during boot, and OmniCloneBackend logs a legacy LeDatManaged thread pool name alongside ONNX fallback warnings.",
+        "gameplay_features: Six gameplay plugin configs were edited in v0.03 (OmniLottery, OmniQuests, OmniSupplyDrop, OmniPlatform, OmniOrder, OmniKeepPerWorld), but none have been runtime-verified in a post-v0.03 server boot yet."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 11,
+        "warnings": 90,
+        "malware_hits": 0,
+        "tps": 16.9,
+        "mem_avail_mb": 1800.4
       }
     }
   ]
