@@ -25,6 +25,16 @@
         "has_local_emitter": true,
         "is_light_on": false
       },
+      "level_dat_spawn": {
+        "synced": true,
+        "level_spawn": [
+          3600,
+          138,
+          3600
+        ],
+        "delta_blocks": 0,
+        "respawn_radius": 0
+      },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
@@ -195,6 +205,16 @@
         "has_local_emitter": true,
         "is_light_on": false
       },
+      "level_dat_spawn": {
+        "synced": true,
+        "level_spawn": [
+          7,
+          34,
+          198
+        ],
+        "delta_blocks": 0,
+        "respawn_radius": 0
+      },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
@@ -271,6 +291,16 @@
         "sky_light": 3,
         "has_local_emitter": true,
         "is_light_on": false
+      },
+      "level_dat_spawn": {
+        "synced": true,
+        "level_spawn": [
+          -199,
+          90,
+          -180
+        ],
+        "delta_blocks": 0,
+        "respawn_radius": 0
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
@@ -547,6 +577,16 @@
         "has_local_emitter": true,
         "is_light_on": false
       },
+      "level_dat_spawn": {
+        "synced": true,
+        "level_spawn": [
+          -569,
+          241,
+          296
+        ],
+        "delta_blocks": 0,
+        "respawn_radius": 0
+      },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
@@ -617,6 +657,16 @@
         "has_local_emitter": true,
         "is_light_on": false
       },
+      "level_dat_spawn": {
+        "synced": true,
+        "level_spawn": [
+          0,
+          83,
+          -4
+        ],
+        "delta_blocks": 0,
+        "respawn_radius": 0
+      },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
@@ -684,6 +734,16 @@
         "sky_light": 9,
         "has_local_emitter": true,
         "is_light_on": false
+      },
+      "level_dat_spawn": {
+        "synced": true,
+        "level_spawn": [
+          211,
+          74,
+          214
+        ],
+        "delta_blocks": 0,
+        "respawn_radius": 0
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
@@ -772,6 +832,16 @@
         "has_local_emitter": false,
         "is_light_on": false
       },
+      "level_dat_spawn": {
+        "synced": true,
+        "level_spawn": [
+          1595,
+          112,
+          1454
+        ],
+        "delta_blocks": 0,
+        "respawn_radius": 0
+      },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
@@ -834,6 +904,16 @@
         "sky_light": 15,
         "has_local_emitter": true,
         "is_light_on": false
+      },
+      "level_dat_spawn": {
+        "synced": true,
+        "level_spawn": [
+          0,
+          66,
+          0
+        ],
+        "delta_blocks": 0,
+        "respawn_radius": 0
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
@@ -898,6 +978,16 @@
         "has_local_emitter": true,
         "is_light_on": false
       },
+      "level_dat_spawn": {
+        "synced": true,
+        "level_spawn": [
+          0,
+          86,
+          0
+        ],
+        "delta_blocks": 0,
+        "respawn_radius": 0
+      },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
@@ -960,6 +1050,16 @@
         "sky_light": 15,
         "has_local_emitter": true,
         "is_light_on": false
+      },
+      "level_dat_spawn": {
+        "synced": true,
+        "level_spawn": [
+          100,
+          49,
+          0
+        ],
+        "delta_blocks": 0,
+        "respawn_radius": 0
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],

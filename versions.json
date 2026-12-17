@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 25,
-  "current_version_label": "v0.25",
-  "overall": 23.8,
+  "current_version": 26,
+  "current_version_label": "v0.26",
+  "overall": 26.8,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": 63.0,
-    "ui_ux_cohesion": 52.5,
-    "gameplay_features": 34.5,
-    "security_anti_exploit": 36.0,
-    "stability_performance": -14.5
+    "map_architecture": 67.5,
+    "ui_ux_cohesion": 56.0,
+    "gameplay_features": 37.0,
+    "security_anti_exploit": 39.0,
+    "stability_performance": -13.0
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -31,15 +31,15 @@
     "stability_performance": "Do On Dinh Runtime, 0 Loi & TPS/RAM"
   },
   "last_boot_metrics": {
-    "tested_version": "v0.24",
+    "tested_version": "v0.26",
     "java": "java-25-openjdk-amd64",
-    "plugins_total": 0,
-    "plugins_green": 0,
-    "plugins_red": 0,
-    "errors": 7,
-    "warnings": 79,
-    "tps_5s": 0.0,
-    "peak_ram_mb": 2794.1
+    "plugins_total": 139,
+    "plugins_green": 135,
+    "plugins_red": 4,
+    "errors": 11,
+    "warnings": 85,
+    "tps_5s": 12.8,
+    "peak_ram_mb": 2764.6
   },
   "history": [
     {
@@ -1631,6 +1631,68 @@
         "malware_hits": 0,
         "tps": 0.0,
         "mem_avail_mb": 3552.5
+      }
+    },
+    {
+      "version": 26,
+      "label": "v0.26",
+      "timestamp_utc": "2026-12-17T23:22:16Z",
+      "summary": "map_: Completed Sprint v0.26 with four surgical world/map security and  | ui_u: Sprint v0.26 UI/UX & Presentation upgrades completed across 15 fi | game: Sprint v0.26 quest and store gameplay polish across 3 owned YAML  | secu: Sprint v0.26 security and anti-exploit hardening completed across | stab: Sprint v0.26 surgical bytecode relocation and hygiene fixes: (1) ",
+      "scores_before": {
+        "map_architecture": 63.0,
+        "ui_ux_cohesion": 52.5,
+        "gameplay_features": 34.5,
+        "security_anti_exploit": 36.0,
+        "stability_performance": -14.5
+      },
+      "scores_after": {
+        "map_architecture": 67.5,
+        "ui_ux_cohesion": 56.0,
+        "gameplay_features": 37.0,
+        "security_anti_exploit": 39.0,
+        "stability_performance": -13.0
+      },
+      "section_deltas": {
+        "map_architecture": 4.5,
+        "ui_ux_cohesion": 3.5,
+        "gameplay_features": 2.5,
+        "security_anti_exploit": 3.0,
+        "stability_performance": 1.5
+      },
+      "overall_before": 23.8,
+      "overall_after": 26.8,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 73.5
+      },
+      "agent_reports": {
+        "map_architecture": "Completed Sprint v0.26 with four surgical world/map security and integrity upgrades in owned scope: (1) atomically set minecraft:respawn_radius=0 in level.dat on new_overworld, new_overworld_nether, and new_overworld_the_end (completing 10/10 exact spawn pinning and preventing 10-block respawn scatter off the 5x5 End void pad or 9x9 Nether pad); (2) hardened all 10 WorldGuard regions.yml files with JAR-verified WorldGuard 7.0.13 anti-grief flags (pistons, respawn-anchors, item-frame-rotation, block-trampling, plus vehicle-place/vehicle-destroy on survival spawn pads and non-ride hub/arena worlds); (3) added clean ASCII end-commands completion broadcasts to OmniKoth/koths/example-capture.yml and example-score.yml; (4) added audit_level_dat_spawn() to tools/render_world_maps.py and wired level_dat_spawn checks into gh-pages-repo/maps/index.html and manifest.json. Validated all 15 modified text/YAML/JSON/HTML/Python files and 3 NBT files with 10/10 lit, 10/10 level_dat_spawn_synced, 0 issues, and strict ASCII compliance.",
+        "ui_ux_cohesion": "Sprint v0.26 UI/UX & Presentation upgrades completed across 15 files: (1) Unified MiniMessage color tokens across 10 core Omni* language and message files (OmniCosmetics, OmniHideName, OmniOrder, OmniLottery, OmniPhantoms, OmniCrops, OmniAutoCartGuard en_US.yml and OmniAnticheat, OmniCloneBackend, OmniInventoryRestore messages.yml) to the OMNI SURVIVAL palette (#FFD54A, #57C7FF, #55D68A, #B880FF, #BFC7D5, #FF5A6E, #FFA94D); (2) Harmonized TAB/messages.yml from vanilla legacy codes to the OMNI SURVIVAL hex color palette; (3) Added 4 native 1.21.6+ Mojang multi-action dialogs in zMenu/dialogs/ (kits-dialog.yml, activities-dialog.yml, forge-dialog.yml, progression-dialog.yml) with Chest GUI fallbacks for pre-1.21.6 and Bedrock clients, expanding zMenu native dialog coverage to 17 dialogs.",
+        "gameplay_features": "Sprint v0.26 quest and store gameplay polish across 3 owned YAML files (all unlinked before write to preserve orig/ hardlinks, 100% yaml.safe_load validated, 0 remaining Vietnamese lines): (1) Fully localized all 200 couple quests in OmniQuests/quests/couple.yml (869 Vietnamese lines resolved across daily, weekly, and monthly couple objectives, replacing Unicode bullets with ASCII hyphens while preserving all quest IDs, targets, and rewards), completing 100% English coverage across all 4 OmniQuests progression loops (daily, weekly, monthly, couple); (2) Fully localized all 15 companion pet entries in OmniStore/categories/pet.yml (217 Vietnamese lines, replacing Vietnamese small-caps names with clean English pet names such as Tidal Wyrm, Spirit Dragon, Crimson Phoenix, and Nine-Tail Spirit Fox); (3) Fully localized all Grinder Rank progression tiers and vein-mining perks in OmniStore/categories/caycuoc.yml (259 Vietnamese lines with ASCII punctuation).",
+        "security_anti_exploit": "Sprint v0.26 security and anti-exploit hardening completed across 4 owned YAML configs with full yaml.safe_load validation and intact orig/ hardlink separation (all edited files verified links=1): (1) LPX/config.yml enabled options.item-strip.enabled: true (with set-slot: false preserved so player inventory tooltips stay intact while stripping container/BlockEntityTag NBT from broadcast entity packets against Shulker ESP/chunk-lag) and added 14 pure-exploit/namespaced vanilla admin/recon commands to checks.command.a without blocking staff plugin commands; (2) OmniTotemGuard/mods.yml added 6 high-risk 1.21.x cheat/exploit mod signatures at severity KICK (Marlow's Crystal Optimizer, Doomsday Client, Mio Client, Litematica Printer, CartCore AutoCart, AutoCrystal) while leaving all legitimate QoL mods at LOG; (3) ExploitFixer/modules/creative-sanitizer.yml capped limits.enchant-limit from 0 (unlimited) to 10 to block 32k/overflow creative enchantment exploits while permitting custom RPG enchant levels up to 10; (4) GrimAC/punishments.yml tightened kick thresholds for Simulation (150 -> 100), Misc (80 -> 60), and Combat (100 -> 80) to stop blatant fly/NoSlow/Baritone/Aim cheaters faster while staying safely above lag-spike false-positive ranges. All preserved owner files and LuckPerms groups remain untouched.",
+        "stability_performance": "Sprint v0.26 surgical bytecode relocation and hygiene fixes: (1) Verified zero external plugin JARs reference private shaded vn/ledat/platform/core/libs/hikari, then added relocate_omni_platform_class() to tools/rebrand_jars.py and rebuilt ONLY OmniPlatform.jar via --only OmniPlatform: relocated all 87 private HikariCP entries from vn/ledat/platform/core/libs/hikari/* to gg/omnisamp/platform/libs/hikari/* (both slash and dot constant-pool forms), replaced the LEDAT PLATFORM startup ASCII banner with OMNI PLATFORM, redirected bundled languages/vi_VN.yml and languages/zh_CN.yml resource loads to languages/en_US.yml, and omitted vi_VN.yml/zh_CN.yml from the JAR. (2) Verified relocated bytecode cleanly with javap on HikariDataSource, DefaultDatabaseProvider, and LeDatPlatformPlugin, and confirmed 0 remaining old hikari references and 0 legacy names. (3) Removed stale vi_VN.yml and zh_CN.yml from server/plugins/OmniPlatform/languages/ and stripped decorative Unicode box-art comment headers from LagFixer/config.yml and LagFixer/lang.yml with PyYAML validation."
+      },
+      "critic_verdict": "BOOT_RECOVERED_BUT_LOW_TPS: v0.26 recovered from the v0.24/v0.25 exit-124 timeout with a fresh completed Purpur boot (Done in 120.665s, GRN=135, RED=4 all owner-required 11.11.11.20 LAN backends, cycles=0) and delivered verified improvements in map_architecture (10/10 level.dat respawn_radius=0, 10/10 WorldGuard anti-grief flags, OmniKoth end-commands, level_dat_spawn audit), ui_ux_cohesion, gameplay_features, and security_anti_exploit (0 audit defects in those 4 sections). However, stability_performance stays deeply negative (-13.0, below v0.23's -12.5) because TPS dropped to 12.80, non-exempt MySQL timeouts (LiteBans, OmniGiftCode, OmniSignLink) remain unfixed, and FAWE DiskOptimizedClipboard flooded 259+ post-Done Finalizer ERROR lines.",
+      "remaining_flaws": [
+        "Stability/Performance (CRITICAL): Boot QA TPS degraded to 12.80 (down from 15.00 in v0.23; far below 19.5 target) and startup took 120.665s (razor-thin edge of timeout) with PeakRSS 2764.6 MB.",
+        "Stability/Performance (NEW ERROR STORM): server/logs/latest.log logged 271 total ERROR lines, including ~259 post-Done [Finalizer/ERROR] entries from FAWE DiskOptimizedClipboard (Unable to save NBT data to disk); fix FAWE clipboard disk directory/permissions or disable disk-backed clipboard caching.",
+        "Stability/Performance (PERSISTENT): 7 non-exempt MySQL ERROR lines still occur before Done (plus 1 post-Done) from LiteBans (jdbc:mysql://11.11.11.20:3306/s49_litebans, 2 errors), OmniGiftCode (1 error), and OmniSignLink (5 SignLink-DB Hikari timeout errors); switch non-exempt plugins to local SQLite/H2 or non-blocking fallback.",
+        "Brand Hygiene: Shaded vn.ledat.* package namespaces remain visible in latest.log (vn.ledat.network.libs.hikari.HikariDataSource and vn.ledat.platform.core.libs.hikari.HikariDataSource); relocate shaded packages to gg.omnisamp.*.",
+        "Gameplay/Brand Hygiene: OmniCrates/crates/ and OmniCrates/keys/ still retain legacy Vietnamese filenames (ve_than.yml, cauca.yml, ba_tuoc.yml, ky_si.yml, huyet_quy.yml, tan_thu.yml, key_tan_thu.yml, dungeon_hacuyen.yml, dungeon_xichhoa.yml); normalize all IDs to English.",
+        "Security: LiteBans fails database startup in standalone staging, leaving ban/mute persistence unverified during automated boot QA."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 11,
+        "warnings": 85,
+        "malware_hits": 0,
+        "tps": 12.8,
+        "mem_avail_mb": 3650.7
       }
     }
   ]
