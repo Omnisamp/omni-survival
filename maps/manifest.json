@@ -1,0 +1,690 @@
+{
+  "worlds": [
+    {
+      "world": "Lobby",
+      "image": "Lobby.png",
+      "image_bytes": 265354,
+      "viewport": {
+        "center_x": 3576,
+        "center_z": 3576,
+        "radius": 244,
+        "min_x": 3332,
+        "max_x": 3820,
+        "min_z": 3332,
+        "max_z": 3820
+      },
+      "spawn": {
+        "x": 3600.68,
+        "y": 138.0,
+        "z": 3600.48
+      },
+      "pvp": true,
+      "border": {
+        "world": "Lobby",
+        "centerX": 2048.0,
+        "centerZ": 2048.0,
+        "radiusX": 2560.0,
+        "radiusZ": 2560.0,
+        "shape": "square",
+        "wrap": "none"
+      },
+      "pins": [
+        {
+          "x": 3648,
+          "z": 3608,
+          "label": "W:trade"
+        },
+        {
+          "x": 3600,
+          "z": 3600,
+          "label": "W:donate"
+        },
+        {
+          "x": 3561,
+          "z": 3600,
+          "label": "W:afk"
+        },
+        {
+          "x": 3391,
+          "z": 3454,
+          "label": "W:pvp"
+        },
+        {
+          "x": 3600,
+          "z": 3600,
+          "label": "W:top"
+        },
+        {
+          "x": 3640,
+          "z": 3498,
+          "label": "W:fishing"
+        },
+        {
+          "x": 3606,
+          "z": 3624,
+          "label": "W:crates"
+        },
+        {
+          "x": 3600,
+          "z": 3600,
+          "label": "W:rank"
+        },
+        {
+          "x": 3600,
+          "z": 3600,
+          "label": "W:spawn"
+        },
+        {
+          "x": 3606,
+          "z": 3624,
+          "label": "W:crate"
+        },
+        {
+          "x": 3600,
+          "z": 3600,
+          "label": "W:new"
+        },
+        {
+          "x": 3606,
+          "z": 3624,
+          "label": "W:gacha"
+        },
+        {
+          "x": 3570,
+          "z": 3600,
+          "label": "A:new"
+        },
+        {
+          "x": 3589,
+          "z": 3600,
+          "label": "P:rtp_hole"
+        }
+      ],
+      "oos_labeled_pins": [],
+      "oos_unlabeled_npc_pins": 18,
+      "wg_regions": [
+        {
+          "name": "rtp_hole",
+          "min_x": 3585,
+          "min_z": 3596,
+          "max_x": 3594,
+          "max_z": 3604
+        },
+        {
+          "name": "pvp",
+          "min_x": 3356,
+          "min_z": 3366,
+          "max_x": 3426,
+          "max_z": 3436
+        },
+        {
+          "name": "lobby_spawn_hub",
+          "min_x": 3584,
+          "min_z": 3586,
+          "max_x": 3618,
+          "max_z": 3618
+        },
+        {
+          "name": "lobby_crates_plaza",
+          "min_x": 3596,
+          "min_z": 3619,
+          "max_x": 3618,
+          "max_z": 3636
+        },
+        {
+          "name": "lobby_afk_zone",
+          "min_x": 3558,
+          "min_z": 3591,
+          "max_x": 3583,
+          "max_z": 3609
+        },
+        {
+          "name": "lobby_fishing_pier",
+          "min_x": 3626,
+          "min_z": 3484,
+          "max_x": 3656,
+          "max_z": 3514
+        },
+        {
+          "name": "lobby_trade_market",
+          "min_x": 3634,
+          "min_z": 3594,
+          "max_x": 3662,
+          "max_z": 3622
+        }
+      ],
+      "atlas_route_edges": 0
+    },
+    {
+      "world": "Dungeon2",
+      "image": "Dungeon2.png",
+      "image_bytes": 187476,
+      "viewport": {
+        "center_x": 0,
+        "center_z": 112,
+        "radius": 240,
+        "min_x": -240,
+        "max_x": 240,
+        "min_z": -128,
+        "max_z": 352
+      },
+      "spawn": {
+        "x": 7.5,
+        "y": 34.0,
+        "z": 198.5
+      },
+      "pvp": false,
+      "border": {
+        "world": "Dungeon2",
+        "centerX": 0.0,
+        "centerZ": 104.0,
+        "radiusX": 340.0,
+        "radiusZ": 340.0,
+        "shape": "square",
+        "wrap": "none"
+      },
+      "pins": [
+        {
+          "x": 7,
+          "z": 198,
+          "label": "W:dungeon2"
+        }
+      ],
+      "oos_labeled_pins": [],
+      "oos_unlabeled_npc_pins": 0,
+      "wg_regions": [
+        {
+          "name": "dungeon_spawn",
+          "min_x": 2,
+          "min_z": 193,
+          "max_x": 12,
+          "max_z": 203
+        },
+        {
+          "name": "dungeon_npc_hall",
+          "min_x": -2,
+          "min_z": 180,
+          "max_x": 16,
+          "max_z": 220
+        },
+        {
+          "name": "dungeon2_combat_grounds",
+          "min_x": -220,
+          "min_z": -140,
+          "max_x": 220,
+          "max_z": 179
+        }
+      ],
+      "atlas_route_edges": 0
+    },
+    {
+      "world": "dungeons3",
+      "image": "dungeons3.png",
+      "image_bytes": 135917,
+      "viewport": {
+        "center_x": 0,
+        "center_z": -24,
+        "radius": 352,
+        "min_x": -352,
+        "max_x": 352,
+        "min_z": -376,
+        "max_z": 328
+      },
+      "spawn": {
+        "x": -198.46,
+        "y": 90.0,
+        "z": -179.58
+      },
+      "pvp": false,
+      "border": {
+        "world": "dungeons3",
+        "centerX": 0.0,
+        "centerZ": -32.0,
+        "radiusX": 480.0,
+        "radiusZ": 480.0,
+        "shape": "square",
+        "wrap": "none"
+      },
+      "pins": [
+        {
+          "x": -198,
+          "z": -179,
+          "label": "W:dungeon"
+        },
+        {
+          "x": -64,
+          "z": -142,
+          "label": "S:dungeon_1"
+        },
+        {
+          "x": -179,
+          "z": 48,
+          "label": "S:dungeon_2"
+        },
+        {
+          "x": -55,
+          "z": 158,
+          "label": "S:dungeon_3"
+        },
+        {
+          "x": 51,
+          "z": 98,
+          "label": "S:dungeon_4"
+        },
+        {
+          "x": 194,
+          "z": 61,
+          "label": "S:dungeon_5"
+        },
+        {
+          "x": 112,
+          "z": -86,
+          "label": "S:dungeon_6"
+        },
+        {
+          "x": -65,
+          "z": -143,
+          "label": "F:undead_mine"
+        }
+      ],
+      "oos_labeled_pins": [],
+      "oos_unlabeled_npc_pins": 0,
+      "wg_regions": [
+        {
+          "name": "dungeon_spawn",
+          "min_x": -206,
+          "min_z": -187,
+          "max_x": -192,
+          "max_z": -173
+        },
+        {
+          "name": "dungeon_npc_courtyard",
+          "min_x": -218,
+          "min_z": -306,
+          "max_x": -182,
+          "max_z": -270
+        },
+        {
+          "name": "farmzone_undead_mine",
+          "min_x": -75,
+          "min_z": -153,
+          "max_x": -55,
+          "max_z": -133
+        }
+      ],
+      "atlas_route_edges": 27
+    },
+    {
+      "world": "WorldBoss",
+      "image": "WorldBoss.png",
+      "image_bytes": 67428,
+      "viewport": {
+        "center_x": -568,
+        "center_z": 280,
+        "radius": 144,
+        "min_x": -712,
+        "max_x": -424,
+        "min_z": 136,
+        "max_z": 424
+      },
+      "spawn": {
+        "x": -568.5,
+        "y": 241.0,
+        "z": 296.5
+      },
+      "pvp": false,
+      "border": {
+        "world": "WorldBoss",
+        "centerX": -568.0,
+        "centerZ": 296.0,
+        "radiusX": 180.0,
+        "radiusZ": 180.0,
+        "shape": "square",
+        "wrap": "none"
+      },
+      "pins": [
+        {
+          "x": -568,
+          "z": 296,
+          "label": "W:worldboss"
+        }
+      ],
+      "oos_labeled_pins": [],
+      "oos_unlabeled_npc_pins": 0,
+      "wg_regions": [
+        {
+          "name": "worldboss_spawn",
+          "min_x": -575,
+          "min_z": 290,
+          "max_x": -563,
+          "max_z": 302
+        },
+        {
+          "name": "worldboss_arena",
+          "min_x": -700,
+          "min_z": 140,
+          "max_x": -436,
+          "max_z": 420
+        }
+      ],
+      "atlas_route_edges": 0
+    },
+    {
+      "world": "afk",
+      "image": "afk.png",
+      "image_bytes": 368745,
+      "viewport": {
+        "center_x": 0,
+        "center_z": 0,
+        "radius": 256,
+        "min_x": -256,
+        "max_x": 256,
+        "min_z": -256,
+        "max_z": 256
+      },
+      "spawn": {
+        "x": 0.5,
+        "y": 83.0,
+        "z": -3.5
+      },
+      "pvp": false,
+      "border": {
+        "world": "afk",
+        "centerX": 0.0,
+        "centerZ": 0.0,
+        "radiusX": 512.0,
+        "radiusZ": 512.0,
+        "shape": "square",
+        "wrap": "none"
+      },
+      "pins": [
+        {
+          "x": 0,
+          "z": -3,
+          "label": "W:afktown"
+        },
+        {
+          "x": 0,
+          "z": -8,
+          "label": "A:afktown"
+        }
+      ],
+      "oos_labeled_pins": [],
+      "oos_unlabeled_npc_pins": 0,
+      "wg_regions": [
+        {
+          "name": "afk_pavilion",
+          "min_x": -10,
+          "min_z": -16,
+          "max_x": 10,
+          "max_z": 0
+        }
+      ],
+      "atlas_route_edges": 0
+    },
+    {
+      "world": "pvp",
+      "image": "pvp.png",
+      "image_bytes": 23813,
+      "viewport": {
+        "center_x": 196,
+        "center_z": 214,
+        "radius": 84,
+        "min_x": 112,
+        "max_x": 280,
+        "min_z": 130,
+        "max_z": 298
+      },
+      "spawn": {
+        "x": 211.5,
+        "y": 74.0,
+        "z": 214.5
+      },
+      "pvp": true,
+      "border": {
+        "world": "pvp",
+        "centerX": 192.0,
+        "centerZ": 215.0,
+        "radiusX": 140.0,
+        "radiusZ": 140.0,
+        "shape": "square",
+        "wrap": "none"
+      },
+      "pins": [
+        {
+          "x": 211,
+          "z": 214,
+          "label": "W:arena"
+        },
+        {
+          "x": 211,
+          "z": 214,
+          "label": "K:example-capture"
+        },
+        {
+          "x": 211,
+          "z": 200,
+          "label": "K:example-score"
+        }
+      ],
+      "oos_labeled_pins": [],
+      "oos_unlabeled_npc_pins": 0,
+      "wg_regions": [
+        {
+          "name": "spawn_balcony",
+          "min_x": 207,
+          "min_z": 210,
+          "max_x": 215,
+          "max_z": 218
+        },
+        {
+          "name": "koth_center",
+          "min_x": 207,
+          "min_z": 210,
+          "max_x": 215,
+          "max_z": 218
+        },
+        {
+          "name": "koth_north",
+          "min_x": 207,
+          "min_z": 196,
+          "max_x": 215,
+          "max_z": 204
+        }
+      ],
+      "atlas_route_edges": 0
+    },
+    {
+      "world": "wedding_map",
+      "image": "wedding_map.png",
+      "image_bytes": 36210,
+      "viewport": {
+        "center_x": 1595,
+        "center_z": 1410,
+        "radius": 144,
+        "min_x": 1451,
+        "max_x": 1739,
+        "min_z": 1266,
+        "max_z": 1554
+      },
+      "spawn": {
+        "x": 1595.41,
+        "y": 112.0,
+        "z": 1454.45
+      },
+      "pvp": false,
+      "border": {
+        "world": "wedding_map",
+        "centerX": 1650.0,
+        "centerZ": 1454.0,
+        "radiusX": 450.0,
+        "radiusZ": 450.0,
+        "shape": "square",
+        "wrap": "none"
+      },
+      "pins": [
+        {
+          "x": 1595,
+          "z": 1454,
+          "label": "W:wedding"
+        }
+      ],
+      "oos_labeled_pins": [],
+      "oos_unlabeled_npc_pins": 0,
+      "wg_regions": [
+        {
+          "name": "wedding_chapel",
+          "min_x": 1575,
+          "min_z": 1434,
+          "max_x": 1615,
+          "max_z": 1474
+        }
+      ],
+      "atlas_route_edges": 0
+    },
+    {
+      "world": "new_overworld",
+      "image": "new_overworld.png",
+      "image_bytes": 102055,
+      "viewport": {
+        "center_x": 0,
+        "center_z": 0,
+        "radius": 256,
+        "min_x": -256,
+        "max_x": 256,
+        "min_z": -256,
+        "max_z": 256
+      },
+      "spawn": {
+        "x": 0.5,
+        "y": 66.0,
+        "z": 0.5
+      },
+      "pvp": true,
+      "border": {
+        "world": "new_overworld",
+        "centerX": 0.0,
+        "centerZ": 0.0,
+        "radiusX": 25000.0,
+        "radiusZ": 25000.0,
+        "shape": "square",
+        "wrap": "none"
+      },
+      "pins": [
+        {
+          "x": 0,
+          "z": 0,
+          "label": "W:survival"
+        }
+      ],
+      "oos_labeled_pins": [],
+      "oos_unlabeled_npc_pins": 0,
+      "wg_regions": [
+        {
+          "name": "spawn_sanctuary",
+          "min_x": -10,
+          "min_z": -10,
+          "max_x": 10,
+          "max_z": 10
+        }
+      ],
+      "atlas_route_edges": 0
+    },
+    {
+      "world": "new_overworld_nether",
+      "image": "new_overworld_nether.png",
+      "image_bytes": 97411,
+      "viewport": {
+        "center_x": 0,
+        "center_z": 0,
+        "radius": 160,
+        "min_x": -160,
+        "max_x": 160,
+        "min_z": -160,
+        "max_z": 160
+      },
+      "spawn": {
+        "x": 0.5,
+        "y": 86.0,
+        "z": 0.5
+      },
+      "pvp": true,
+      "border": {
+        "world": "new_overworld_nether",
+        "centerX": 0.0,
+        "centerZ": 0.0,
+        "radiusX": 12500.0,
+        "radiusZ": 12500.0,
+        "shape": "square",
+        "wrap": "none"
+      },
+      "pins": [
+        {
+          "x": 0,
+          "z": 0,
+          "label": "M:spawn"
+        }
+      ],
+      "oos_labeled_pins": [],
+      "oos_unlabeled_npc_pins": 0,
+      "wg_regions": [
+        {
+          "name": "nether_spawn_pad",
+          "min_x": -4,
+          "min_z": -4,
+          "max_x": 4,
+          "max_z": 4
+        }
+      ],
+      "atlas_route_edges": 0
+    },
+    {
+      "world": "new_overworld_the_end",
+      "image": "new_overworld_the_end.png",
+      "image_bytes": 12470,
+      "viewport": {
+        "center_x": 64,
+        "center_z": 0,
+        "radius": 128,
+        "min_x": -64,
+        "max_x": 192,
+        "min_z": -128,
+        "max_z": 128
+      },
+      "spawn": {
+        "x": 100.5,
+        "y": 49.0,
+        "z": 0.5
+      },
+      "pvp": true,
+      "border": {
+        "world": "new_overworld_the_end",
+        "centerX": 0.0,
+        "centerZ": 0.0,
+        "radiusX": 15000.0,
+        "radiusZ": 15000.0,
+        "shape": "square",
+        "wrap": "none"
+      },
+      "pins": [
+        {
+          "x": 100,
+          "z": 0,
+          "label": "M:spawn"
+        }
+      ],
+      "oos_labeled_pins": [],
+      "oos_unlabeled_npc_pins": 0,
+      "wg_regions": [
+        {
+          "name": "end_spawn_pad",
+          "min_x": 78,
+          "min_z": -4,
+          "max_x": 104,
+          "max_z": 4
+        }
+      ],
+      "atlas_route_edges": 0
+    }
+  ]
+}
