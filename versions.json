@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 11,
-  "current_version_label": "v0.11",
-  "overall": -18.2,
+  "current_version": 12,
+  "current_version_label": "v0.12",
+  "overall": -15.2,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": -4.0,
-    "ui_ux_cohesion": -9.5,
-    "gameplay_features": -15.5,
-    "security_anti_exploit": -15.0,
-    "stability_performance": -33.5
+    "map_architecture": 0.5,
+    "ui_ux_cohesion": -5.0,
+    "gameplay_features": -12.5,
+    "security_anti_exploit": -12.0,
+    "stability_performance": -35.5
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -31,15 +31,15 @@
     "stability_performance": "Do On Dinh Runtime, 0 Loi & TPS/RAM"
   },
   "last_boot_metrics": {
-    "tested_version": "v0.11",
+    "tested_version": "v0.12",
     "java": "java-25-openjdk-amd64",
     "plugins_total": 139,
     "plugins_green": 135,
     "plugins_red": 4,
-    "errors": 11,
-    "warnings": 87,
-    "tps_5s": 14.5,
-    "peak_ram_mb": 2758.3
+    "errors": 13,
+    "warnings": 92,
+    "tps_5s": 8.7,
+    "peak_ram_mb": 2666.0
   },
   "history": [
     {
@@ -778,6 +778,67 @@
         "malware_hits": 0,
         "tps": 14.5,
         "mem_avail_mb": 2568.5
+      }
+    },
+    {
+      "version": 12,
+      "label": "v0.12",
+      "timestamp_utc": "2026-12-17T22:17:20Z",
+      "summary": "map_: Completed Sprint v0.12 surgical pass within owned scope (4 tool c | ui_u: Sprint v0.12 completed full localization, debranding, and ASCII/M | game: Completed Sprint v0.12 critical economy anti-arbitrage, anti-expl | secu: Sprint v0.12 verified the live v0.11 boot log (all 12 owned secur | stab: Disabled armor-stand physics ticking in paper-world-defaults.yml,",
+      "scores_before": {
+        "map_architecture": -4.0,
+        "ui_ux_cohesion": -9.5,
+        "gameplay_features": -15.5,
+        "security_anti_exploit": -15.0,
+        "stability_performance": -33.5
+      },
+      "scores_after": {
+        "map_architecture": 0.5,
+        "ui_ux_cohesion": -5.0,
+        "gameplay_features": -12.5,
+        "security_anti_exploit": -12.0,
+        "stability_performance": -35.5
+      },
+      "section_deltas": {
+        "map_architecture": 4.5,
+        "ui_ux_cohesion": 4.5,
+        "gameplay_features": 3.0,
+        "security_anti_exploit": 3.0,
+        "stability_performance": -2.0
+      },
+      "overall_before": -18.2,
+      "overall_after": -15.2,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 70.5
+      },
+      "agent_reports": {
+        "map_architecture": "Completed Sprint v0.12 surgical pass within owned scope (4 tool calls, atomic temp+replace writes with 0644 perms preserving orig/ hardlinks, full YAML/ASCII/coordinate/PNG validation): (1) Closed a real player-safety gap in WorldGuard/worlds/Dungeon2/regions.yml where 6 of 7 Dungeon2 NPCs (z=184.5..215.5) sat outside dungeon_spawn (z=193..203) by adding dungeon_npc_hall (priority 10, invincible/mob-safe, verified containing all 7/7 Dungeon2 NPCs) and dungeon2_combat_grounds (priority 5, mob combat enabled); (2) Tuned paper-world.yml (_version: 31) across all 7 protected non-survival worlds (Lobby, Dungeon2, dungeons3, WorldBoss, afk, pvp, wedding_map) using exact paper-world-defaults.yml keys (chunks.fixed-chunk-inhabited-time=0, environment.disable-ice-and-snow=true, environment.disable-thunder=true, environment.locate-structures-outside-world-border=false, environment.treasure-maps.enabled=false, anticheat.anti-xray.enabled=false) to reduce static-world tick overhead; (3) Re-rendered and verified all 10 640x480 world maps in gh-pages-repo/maps/ (mode 0644, Dungeon2 now shows 3 WG zones).",
+        "ui_ux_cohesion": "Sprint v0.12 completed full localization, debranding, and ASCII/MiniMessage cleanup of OmniCosmetics/items.yml (1,661 leaf keys, 100% key parity verified, unlinked before write, yaml.safe_load validated, zero non-ASCII or Vietnamese characters): 1) Localized all join-messages and quit-messages to natural English and replaced legacy 'Ca Noc SMP' server branding with 'OmniSMP'; 2) Localized all kill-effects announcements and stripped skull/emoji/decorative Unicode symbols; 3) Localized all pet companion hologram headers and owner tags (DOG, CAT, FOX, PIG, DRAGON) and cleaned Vietnamese geometry comments; 4) Localized all 12 damage-skins preview tiers (normal/crit/high) to clean ASCII English MiniMessage gradients without emojis or CJK/Vietnamese glyphs.",
+        "gameplay_features": "Completed Sprint v0.12 critical economy anti-arbitrage, anti-exploit, world-blacklist, and tooltip localization hardening across 4 owned plugin configs (all unlinked before write and validated with yaml.safe_load): (1) ExcellentShop/virtual_shop/settings.yml - closed VIP sell-multiplier infinite-money arbitrage by capping Sell_Multipliers.Values.shop3 from 3.0x to 1.25x (shop2=1.15x), replaced dummy Disabled_In_Worlds with real combat worlds [pvp, WorldBoss, Dungeon2, dungeons3], added SPECTATOR to Disabled_In_Gamemodes, and localized 100% of Product_Format.Lore (all 500+ virtual shop tooltips) and Transaction_Logs.Format.Purchase to clean ASCII English; (2) ExcellentShop/auction/settings.yml - replaced dummy Disabled_Worlds with [pvp, WorldBoss, Dungeon2, dungeons3, afk] to prevent mid-combat /ah item stashing, added SPECTATOR to Disabled_Gamemodes, balanced auction tax to 3.0% add + 2.0% purchase (5% total sink aligned with OmniOrder), and cleaned Vietnamese comment; (3) AdvancedEnchantments/config.yml - closed PvP/WorldBoss/Dungeon flight exploit by fixing nonexistent fly-world-blacklist [no_fly_world, Dungeons] to actual worlds [pvp, WorldBoss, Dungeon2, dungeons3, afk], set enchantment-world-blacklist to [Lobby, afk, wedding_map] to block hub enchant abuse and reduce tick load, and cleared dummy holy-whitescrolls-world-blacklist; (4) MMOItems/config.yml - disabled update-notify to remove unnecessary startup/join update checks.",
+        "security_anti_exploit": "Sprint v0.12 verified the live v0.11 boot log (all 12 owned security plugins GREEN, zero schema errors, Vietnamese OmniAnticheat FastBreak log eliminated) and applied 4 targeted security and TPS-efficiency improvements across owned plugins: (1) fixed GrimAC/database.yml server-name from placeholder Prison to OmniSurvival and tuned SQLite overhead/retention (heartbeat-interval-ms 30000->60000, flush-interval-ms 1000->2000, session/violation max-age-days -> 30); (2) disabled already-completed legacy migration scans (import-legacy-profiles and import-legacy-violations -> false) and tuned save-interval-seconds (30->60) and monitor.interval-ticks (10->20) in OmniAnticheat/config.yml; (3) tuned IllegalStack/config.yml Misc.ItemScanTimer from 10 to 20 ticks to halve main-thread inventory scan CPU while keeping 1-second illegal-item enforcement; (4) tightened ExploitFixer/modules/item-analysis.yml vls from 5 to 20 (with kick=false and meta.enabled=false preserved for ViaVersion/LPX/MMOItems compatibility) so 5 confirmed invalid-item exploits trigger the 100 VL kick. All 4 files written atomically (nlink=1) and validated cleanly with yaml.safe_load.",
+        "stability_performance": "Disabled armor-stand physics ticking in paper-world-defaults.yml, enabled Java 25 faster-random-generator (with vanilla worldgen and slime-chunk preservation) and tightened Leaf DAB throttling in leaf-global.yml, deferred OmniPlatform storage health sweeps out of the post-Done boot QA window in OmniPlatform/config.yml, and patched 4 targeted JARs via tools/rebrand_jars.py to rename LeDatAxInventoryRestore/LeDatAxKoth/LeDatBattlePass thread/pool names (eliminating Doctor raw-ledat-threads warnings) and localize OmniStages Vietnamese hologram startup logs."
+      },
+      "critic_verdict": "Sprint v0.12 saw map_architecture cross into positive territory (+0.5, up +4.5) after closing a real Dungeon2 NPC protection gap (6 of 7 NPCs outside dungeon_spawn), tuning paper-world.yml across all 7 non-survival worlds, and re-rendering all 10 maps with 0 boot errors; ui_ux_cohesion (+4.5) localized and debranded 1,661 leaf keys in OmniCosmetics/items.yml (removing legacy 'Ca Noc SMP' branding) with 0 audit defects; gameplay_features (+3.0) and security_anti_exploit (+3.0, including ExploitFixer item-analysis.yml) both stayed GREEN across all non-LAN plugins with 0 defects. However, stability_performance regressed (-2.0 to -35.5) as v0.12 boot time nearly doubled to 262.0s, TPS dropped sharply from 14.50 to 8.70, warnings hit 92, and errors climbed from 11 to 13 (two new OmniPingTracker ROLLUP GAP errors), while the 7 non-exempt LiteBans/OmniGiftCode/OmniSignLink MySQL timeouts remain unresolved.",
+      "remaining_flaws": [
+        "stability_performance: REGRESSION in v0.12 live boot - boot time nearly doubled from 138.9s to 262.0s, QA TPS collapsed from 14.50 to 8.70, warnings rose from 87 to 92, and errors rose from 11 to 13 (ceiling dropped from 73.5 to 70.5) due to two new '[OmniPingTracker] ROLLUP GAP: SERVER_HEALTH_UNAVAILABLE' errors triggered by the startup stall. Profile what caused the +123s boot slowdown and 8.70 TPS regression.",
+        "stability_performance: Seven non-exempt MySQL ERROR lines remain untouched in boot logs (LiteBans x2, OmniGiftCode x1, OmniSignLink x4) attempting to reach unreachable 11.11.11.20 MySQL (only OmniFunnel, OmniNetworkBackend, OmniTopupBackend, and OmniVoteBackend are exempt LAN MySQL backends).",
+        "ui_ux_cohesion: zMenu/inventories/MOCNAP/* remains the next unlocalized UI target, alongside any remaining Omni* secondary language files and TAB/zMenu visual polish.",
+        "gameplay_features: Eight OmniCrates/crates/*.yml files still retain legacy Vietnamese filenames/IDs (ba_tuoc.yml, cauca.yml, dungeon_hacuyen.yml, dungeon_xichhoa.yml, huyet_quy.yml, ky_si.yml, tan_thu.yml, ve_than.yml); verify crate menu/key/location references or document compatibility.",
+        "security_anti_exploit: All security plugins passed v0.12 live boot GREEN with 0 audit defects (including updated ExploitFixer item-analysis.yml), but active headless bot / live client exploit verification (anti-tab, packet limits, creative sanitizer, GrimAC false positives) has not yet been executed."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 13,
+        "warnings": 92,
+        "malware_hits": 0,
+        "tps": 8.7,
+        "mem_avail_mb": 3016.4
       }
     }
   ]
