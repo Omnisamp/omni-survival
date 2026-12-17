@@ -35,6 +35,10 @@
         "delta_blocks": 0,
         "respawn_radius": 0
       },
+      "entity_clutter": {
+        "total": 49,
+        "junk_entities": 0
+      },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
@@ -215,6 +219,10 @@
         "delta_blocks": 0,
         "respawn_radius": 0
       },
+      "entity_clutter": {
+        "total": 21,
+        "junk_entities": 0
+      },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
@@ -301,6 +309,10 @@
         ],
         "delta_blocks": 0,
         "respawn_radius": 0
+      },
+      "entity_clutter": {
+        "total": 89,
+        "junk_entities": 0
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
@@ -587,6 +599,10 @@
         "delta_blocks": 0,
         "respawn_radius": 0
       },
+      "entity_clutter": {
+        "total": 0,
+        "junk_entities": 0
+      },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
@@ -667,6 +683,10 @@
         "delta_blocks": 0,
         "respawn_radius": 0
       },
+      "entity_clutter": {
+        "total": 14,
+        "junk_entities": 0
+      },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
@@ -744,6 +764,10 @@
         ],
         "delta_blocks": 0,
         "respawn_radius": 0
+      },
+      "entity_clutter": {
+        "total": 0,
+        "junk_entities": 0
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
@@ -842,6 +866,10 @@
         "delta_blocks": 0,
         "respawn_radius": 0
       },
+      "entity_clutter": {
+        "total": 93,
+        "junk_entities": 0
+      },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
@@ -914,6 +942,10 @@
         ],
         "delta_blocks": 0,
         "respawn_radius": 0
+      },
+      "entity_clutter": {
+        "skipped_survival": true,
+        "junk_entities": 0
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
@@ -988,6 +1020,10 @@
         "delta_blocks": 0,
         "respawn_radius": 0
       },
+      "entity_clutter": {
+        "skipped_survival": true,
+        "junk_entities": 0
+      },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
       "portal_wg_mismatches": [],
@@ -1060,6 +1096,10 @@
         ],
         "delta_blocks": 0,
         "respawn_radius": 0
+      },
+      "entity_clutter": {
+        "skipped_survival": true,
+        "junk_entities": 0
       },
       "afk_wg_mismatches": [],
       "warp_safety_issues": [],
