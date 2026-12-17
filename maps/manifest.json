@@ -154,7 +154,9 @@
           "max_z": 3622
         }
       ],
-      "atlas_route_edges": 0
+      "wg_priority_conflicts": [],
+      "atlas_route_edges": 0,
+      "route_edges": []
     },
     {
       "world": "Dungeon2",
@@ -178,9 +180,9 @@
       "border": {
         "world": "Dungeon2",
         "centerX": 0.0,
-        "centerZ": 104.0,
-        "radiusX": 340.0,
-        "radiusZ": 340.0,
+        "centerZ": 56.0,
+        "radiusX": 260.0,
+        "radiusZ": 260.0,
         "shape": "square",
         "wrap": "none"
       },
@@ -217,7 +219,9 @@
           "max_z": 179
         }
       ],
-      "atlas_route_edges": 0
+      "wg_priority_conflicts": [],
+      "atlas_route_edges": 0,
+      "route_edges": []
     },
     {
       "world": "dungeons3",
@@ -241,9 +245,9 @@
       "border": {
         "world": "dungeons3",
         "centerX": 0.0,
-        "centerZ": -32.0,
-        "radiusX": 480.0,
-        "radiusZ": 480.0,
+        "centerZ": -8.0,
+        "radiusX": 416.0,
+        "radiusZ": 416.0,
         "shape": "square",
         "wrap": "none"
       },
@@ -315,7 +319,172 @@
           "max_z": -133
         }
       ],
-      "atlas_route_edges": 27
+      "wg_priority_conflicts": [],
+      "atlas_route_edges": 27,
+      "route_edges": [
+        {
+          "x0": -198,
+          "z0": -179,
+          "x1": -200,
+          "z1": -288
+        },
+        {
+          "x0": -198,
+          "z0": -179,
+          "x1": -176,
+          "z1": -108
+        },
+        {
+          "x0": -176,
+          "z0": -108,
+          "x1": -95,
+          "z1": -143
+        },
+        {
+          "x0": -176,
+          "z0": -108,
+          "x1": -188,
+          "z1": -40
+        },
+        {
+          "x0": -95,
+          "z0": -143,
+          "x1": -64,
+          "z1": -142
+        },
+        {
+          "x0": -64,
+          "z0": -142,
+          "x1": -4,
+          "z1": -142
+        },
+        {
+          "x0": -4,
+          "z0": -142,
+          "x1": 75,
+          "z1": -110
+        },
+        {
+          "x0": 75,
+          "z0": -110,
+          "x1": 66,
+          "z1": -21
+        },
+        {
+          "x0": 75,
+          "z0": -110,
+          "x1": 112,
+          "z1": -86
+        },
+        {
+          "x0": 112,
+          "z0": -86,
+          "x1": 187,
+          "z1": -59
+        },
+        {
+          "x0": 187,
+          "z0": -59,
+          "x1": 194,
+          "z1": 0
+        },
+        {
+          "x0": 194,
+          "z0": 0,
+          "x1": 194,
+          "z1": 61
+        },
+        {
+          "x0": 194,
+          "z0": 61,
+          "x1": 195,
+          "z1": 166
+        },
+        {
+          "x0": 195,
+          "z0": 166,
+          "x1": 150,
+          "z1": 174
+        },
+        {
+          "x0": 150,
+          "z0": 174,
+          "x1": 110,
+          "z1": 204
+        },
+        {
+          "x0": 110,
+          "z0": 204,
+          "x1": 70,
+          "z1": 200
+        },
+        {
+          "x0": 70,
+          "z0": 200,
+          "x1": 30,
+          "z1": 175
+        },
+        {
+          "x0": 30,
+          "z0": 175,
+          "x1": -55,
+          "z1": 158
+        },
+        {
+          "x0": 30,
+          "z0": 175,
+          "x1": 51,
+          "z1": 98
+        },
+        {
+          "x0": 51,
+          "z0": 98,
+          "x1": 66,
+          "z1": -21
+        },
+        {
+          "x0": 51,
+          "z0": 98,
+          "x1": -20,
+          "z1": 60
+        },
+        {
+          "x0": -20,
+          "z0": 60,
+          "x1": -179,
+          "z1": 48
+        },
+        {
+          "x0": -20,
+          "z0": 60,
+          "x1": -55,
+          "z1": 158
+        },
+        {
+          "x0": -55,
+          "z0": 158,
+          "x1": -111,
+          "z1": 183
+        },
+        {
+          "x0": -111,
+          "z0": 183,
+          "x1": -180,
+          "z1": 170
+        },
+        {
+          "x0": -180,
+          "z0": 170,
+          "x1": -179,
+          "z1": 48
+        },
+        {
+          "x0": -179,
+          "z0": 48,
+          "x1": -188,
+          "z1": -40
+        }
+      ]
     },
     {
       "world": "WorldBoss",
@@ -339,9 +508,9 @@
       "border": {
         "world": "WorldBoss",
         "centerX": -568.0,
-        "centerZ": 296.0,
-        "radiusX": 180.0,
-        "radiusZ": 180.0,
+        "centerZ": 280.0,
+        "radiusX": 160.0,
+        "radiusZ": 160.0,
         "shape": "square",
         "wrap": "none"
       },
@@ -371,7 +540,9 @@
           "max_z": 420
         }
       ],
-      "atlas_route_edges": 0
+      "wg_priority_conflicts": [],
+      "atlas_route_edges": 0,
+      "route_edges": []
     },
     {
       "world": "afk",
@@ -425,7 +596,9 @@
           "max_z": 0
         }
       ],
-      "atlas_route_edges": 0
+      "wg_priority_conflicts": [],
+      "atlas_route_edges": 0,
+      "route_edges": []
     },
     {
       "world": "pvp",
@@ -498,7 +671,9 @@
           "max_z": 204
         }
       ],
-      "atlas_route_edges": 0
+      "wg_priority_conflicts": [],
+      "atlas_route_edges": 0,
+      "route_edges": []
     },
     {
       "world": "wedding_map",
@@ -547,7 +722,9 @@
           "max_z": 1474
         }
       ],
-      "atlas_route_edges": 0
+      "wg_priority_conflicts": [],
+      "atlas_route_edges": 0,
+      "route_edges": []
     },
     {
       "world": "new_overworld",
@@ -596,7 +773,9 @@
           "max_z": 10
         }
       ],
-      "atlas_route_edges": 0
+      "wg_priority_conflicts": [],
+      "atlas_route_edges": 0,
+      "route_edges": []
     },
     {
       "world": "new_overworld_nether",
@@ -645,7 +824,9 @@
           "max_z": 4
         }
       ],
-      "atlas_route_edges": 0
+      "wg_priority_conflicts": [],
+      "atlas_route_edges": 0,
+      "route_edges": []
     },
     {
       "world": "new_overworld_the_end",
@@ -694,7 +875,9 @@
           "max_z": 4
         }
       ],
-      "atlas_route_edges": 0
+      "wg_priority_conflicts": [],
+      "atlas_route_edges": 0,
+      "route_edges": []
     }
   ]
 }

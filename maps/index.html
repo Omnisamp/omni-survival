@@ -25,6 +25,8 @@
   .pin-dot { cursor: pointer; transition: r 0.12s ease; }
   .wg-box { cursor: pointer; fill: rgba(37, 99, 235, 0.08); stroke: #2563EB; stroke-width: 1.6; stroke-dasharray: 4 3; }
   .wg-box.hl { fill: rgba(37, 99, 235, 0.24); stroke: #1D4ED8; stroke-width: 2.5; stroke-dasharray: none; }
+  .route-edge { stroke: #F59E0B; stroke-width: 2; stroke-opacity: 0.78; stroke-dasharray: 5 3; }
+  .route-edge.hl { stroke: #FACC15; stroke-width: 3.2; stroke-opacity: 1; stroke-dasharray: none; }
   .tip { margin-top: 8px; font-size: 12px; color: #333333; min-height: 18px; }
   .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
   .stat { background: #F4F4F6; border: 1px solid #E2E4E9; border-radius: 6px; padding: 10px 12px; }
@@ -54,6 +56,7 @@
         <div class="toggles">
           <label><input type="checkbox" id="chk-pins" checked onchange="renderOverlay()"> Interactive Pin Dots</label>
           <label><input type="checkbox" id="chk-wg" checked onchange="renderOverlay()"> WG Region Boxes</label>
+          <label><input type="checkbox" id="chk-routes" checked onchange="renderOverlay()"> Atlas Routes</label>
         </div>
         <span class="mono" id="cursor-coords">Hover map to inspect coordinates</span>
       </div>
@@ -108,7 +111,20 @@ function renderOverlay() {
   const svg = document.getElementById('map-overlay');
   const showPins = document.getElementById('chk-pins').checked;
   const showWg = document.getElementById('chk-wg').checked;
+  const showRoutes = document.getElementById('chk-routes').checked;
   const parts = [];
+  if (showRoutes && (CUR.route_edges || []).length) {
+    const hlPin = (HL && HL.kind === 'pin' && CUR.pins) ? CUR.pins[HL.index] : null;
+    CUR.route_edges.forEach(e => {
+      const p0 = project(CUR, e.x0, e.z0);
+      const p1 = project(CUR, e.x1, e.z1);
+      const near = hlPin && (
+        (Math.abs(e.x0 - hlPin.x) <= 6 && Math.abs(e.z0 - hlPin.z) <= 6) ||
+        (Math.abs(e.x1 - hlPin.x) <= 6 && Math.abs(e.z1 - hlPin.z) <= 6)
+      );
+      parts.push(`<line class="${near ? 'route-edge hl' : 'route-edge'}" x1="${p0.px.toFixed(1)}" y1="${p0.py.toFixed(1)}" x2="${p1.px.toFixed(1)}" y2="${p1.py.toFixed(1)}"></line>`);
+    });
+  }
   if (showWg) {
     (CUR.wg_regions || []).forEach((r, i) => {
       const p0 = project(CUR, r.min_x, r.min_z);
@@ -147,13 +163,13 @@ function selectWorld(name) {
   const sp = CUR.spawn ? `${Math.round(CUR.spawn.x)}, ${Math.round(CUR.spawn.y)}, ${Math.round(CUR.spawn.z)}` : 'n/a';
   const b = CUR.border ? `(${CUR.border.centerX}, ${CUR.border.centerZ}) r=${CUR.border.radiusX}x${CUR.border.radiusZ}` : 'none';
   const vp = `[${CUR.viewport.min_x}..${CUR.viewport.max_x}], [${CUR.viewport.min_z}..${CUR.viewport.max_z}]`;
-  const viol = (CUR.border_violations || []).length + (CUR.oos_labeled_pins || []).length + (CUR.oos_unlabeled_npc_pins || 0);
+  const viol = (CUR.border_violations || []).length + (CUR.wg_priority_conflicts || []).length + (CUR.oos_labeled_pins || []).length + (CUR.oos_unlabeled_npc_pins || 0);
   document.getElementById('meta').innerHTML = `
     <div class="stat"><div class="k">World</div><div class="v">${esc(CUR.world)}</div></div>
     <div class="stat"><div class="k">Spawn (X, Y, Z)</div><div class="v mono">${esc(sp)}</div></div>
     <div class="stat"><div class="k">ChunkyBorder</div><div class="v mono">${esc(b)}</div></div>
     <div class="stat"><div class="k">PvP / Audit</div><div class="v">${CUR.pvp ? 'Enabled' : 'Disabled'} / <span class="${viol === 0 ? 'ok' : 'warn'}">${viol === 0 ? '0 Issues' : viol + ' Issues'}</span></div></div>
-    <div class="stat" style="grid-column: span 2;"><div class="k">Map Viewport</div><div class="v mono">${esc(vp)}</div></div>
+    <div class="stat" style="grid-column: span 2;"><div class="k">Map Viewport / Atlas Routes</div><div class="v mono">${esc(vp)} | ${CUR.atlas_route_edges || 0} edges</div></div>
   `;
   document.getElementById('pins').innerHTML = (CUR.pins || []).map((p, i) =>
     `<tr onmouseenter="setHighlight('pin', ${i}, 'Pin ${esc(p.label)} | X:${p.x} Z:${p.z}')" onclick="setHighlight('pin', ${i}, 'Pin ${esc(p.label)} | X:${p.x} Z:${p.z}')"><td>${esc(p.label)}</td><td class="mono">${p.x}</td><td class="mono">${p.z}</td></tr>`
@@ -192,7 +208,7 @@ fetch('manifest.json').then(r => r.json()).then(d => {
   DATA = d;
   const totalPins = d.worlds.reduce((a, w) => a + (w.pins || []).length, 0);
   const totalRg = d.worlds.reduce((a, w) => a + (w.wg_regions || []).length, 0);
-  const totalViol = d.worlds.reduce((a, w) => a + (w.border_violations || []).length + (w.oos_labeled_pins || []).length + (w.oos_unlabeled_npc_pins || 0), 0);
+  const totalViol = d.worlds.reduce((a, w) => a + (w.border_violations || []).length + (w.wg_priority_conflicts || []).length + (w.oos_labeled_pins || []).length + (w.oos_unlabeled_npc_pins || 0), 0);
   document.getElementById('summary').textContent = `${d.worlds.length} worlds | ${totalPins} labeled pins | ${totalRg} WorldGuard regions | ${totalViol} alignment issues`;
   document.getElementById('tabs').innerHTML = d.worlds.map(w =>
     `<button class="tab" data-world="${esc(w.world)}" onclick="selectWorld('${esc(w.world)}')">${esc(w.world)}</button>`
