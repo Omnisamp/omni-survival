@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 20,
-  "current_version_label": "v0.20",
-  "overall": 8.8,
+  "current_version": 21,
+  "current_version_label": "v0.21",
+  "overall": 11.8,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": 39.5,
-    "ui_ux_cohesion": 31.5,
-    "gameplay_features": 17.0,
-    "security_anti_exploit": 19.0,
-    "stability_performance": -18.0
+    "map_architecture": 44.5,
+    "ui_ux_cohesion": 36.0,
+    "gameplay_features": 21.5,
+    "security_anti_exploit": 23.5,
+    "stability_performance": -16.0
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -1325,6 +1325,66 @@
         "malware_hits": 0,
         "tps": 15.0,
         "mem_avail_mb": 3222.8
+      }
+    },
+    {
+      "version": 21,
+      "label": "v0.21",
+      "timestamp_utc": "2026-12-17T22:52:10Z",
+      "summary": "map_: Sprint v0.21 completed all 3 map_architecture follow-ups in owned | ui_u: Completed Sprint v0.21 UI/UX, command UX, and 1.21.6+ Native Dial | game: Sprint v0.21 delivered three concrete gameplay and brand-cleanup  | secu: Sprint v0.21 hardened 4 anti-dupe, packet, and anti-cheat rules:  | stab: Completed v0.21 entity/block-entity and background-task optimizat",
+      "scores_before": {
+        "map_architecture": 39.5,
+        "ui_ux_cohesion": 31.5,
+        "gameplay_features": 17.0,
+        "security_anti_exploit": 19.0,
+        "stability_performance": -18.0
+      },
+      "scores_after": {
+        "map_architecture": 44.5,
+        "ui_ux_cohesion": 36.0,
+        "gameplay_features": 21.5,
+        "security_anti_exploit": 23.5,
+        "stability_performance": -16.0
+      },
+      "section_deltas": {
+        "map_architecture": 5.0,
+        "ui_ux_cohesion": 4.5,
+        "gameplay_features": 4.5,
+        "security_anti_exploit": 4.5,
+        "stability_performance": 2.0
+      },
+      "overall_before": 8.8,
+      "overall_after": 11.8,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 73.5
+      },
+      "agent_reports": {
+        "map_architecture": "Sprint v0.21 completed all 3 map_architecture follow-ups in owned scope with atomic temp+replace writes and full YAML/ASCII validation: (1) Audited OmniKoth/config.yml, messages.yml, and farm-zones/{config,messages}.yml (0 non-ASCII) and closed world-routing teleport escape gaps in anti-exploit.blocked-commands by adding rtp, brtp, mv, and mvtp to OmniKoth/config.yml and tpahere, rtp, brtp, mv, and mvtp to OmniKoth/farm-zones/config.yml; (2) Audited OmniDungeonAtlas/config.yml (24/24 nodes BFS-reachable from spawn, 6/6 stages snapped at d2=0.00, 27 symmetric edges up to 159.5 blocks long) and raised route-max-snap-distance from 24 to 96 so players mid-corridor on 100-160 block dungeon paths never fail route snapping; (3) Added a 11-entry Map Color Key legend grid to gh-pages-repo/maps/index.html (17,640 bytes, ASCII-only White Bento) matching every pin color and overlay layer in render_world_maps.py.",
+        "ui_ux_cohesion": "Completed Sprint v0.21 UI/UX, command UX, and 1.21.6+ Native Dialog polish across 3 YAML files with 100% validation: (1) Localized zMenu/inventories/PLAYTIME/Untitled-2.yaml (the final .yaml file in zMenu with Vietnamese text), bringing all 194 .yml and .yaml files across zMenu/ to 0 Vietnamese display text; (2) Added conflict-free English command aliases in zMenu/commands/commands.yml for legacy Vietnamese-only menus (DiemDanh -> dailyrewards/checkin, Upgrade_FishingRod -> rodupgrade/fishingrod, NungQuang -> oresmelt/smeltmenu, Kho -> personalvaults/vaultmenu, SuaChua -> repairmenu) while keeping legacy commands compatible, and removed a pre-existing duplicate self-alias (warps listed under Warps aliases); (3) Polished OmniItemsJoin/dialogs/main_menu.yml (1.21.6+ Native Dialog) with unified OMNI SURVIVAL header styling matching TAB and OmniPingTracker plus a descriptive Close button tooltip. All 3 modified files were unlinked before write (st_nlink=1) and validated with yaml.safe_load.",
+        "gameplay_features": "Sprint v0.21 delivered three concrete gameplay and brand-cleanup upgrades across 10 owned YAML files (plus removal of 2 legacy category menu slugs), all verified with yaml.safe_load, st_nlink=1 (hardlink-safe atomic writes), and zero Vietnamese diacritics on localized files: (1) Migrated OmniCraftUpgrade/menu/category/{khoangsan,nongsan}.yml to {minerals,crops}.yml and updated Layout pointers in items/material/{khoangsan,nongsan}.yml while keeping cross-plugin vcu open material/* commands intact. (2) Localized OmniQuests/quests/integrations.yml and replaced the legacy LeDatAxKoth brand trace with OmniKoth. (3) Localized 5 OmniStages progression modules (dungeon_3, dungeon_4, dungeon_5, dungeon_6, zombie_slayer) covering stage titles, hazard alerts, boss names, pillar states, leaderboards, and comments while removing emojis and em-dashes.",
+        "security_anti_exploit": "Sprint v0.21 hardened 4 anti-dupe, packet, and anti-cheat rules: (1) LPX/config.yml: aligned checks.creative.b max stack (127->64) with ExploitFixer and added translation.test.none and translation.test.complex to checks.creative.e blacklist. (2) GrimAC/punishments.yml: added missing 40:40 [webhook] and [proxy] alerts to Combat (Interact/Aim) and tightened kick threshold (120:0->100:0). (3) ExploitFixer/modules/action-cooldowns.yml: widened shear (100->300ms) and Meteor click_and_throw/throw_and_click (50->100ms) dupe guards. (4) OmniAutoCartGuard/config.yml: tightened cart-burst min-carts-per-rail-window (3->2). All 4 YAMLs passed safe_load and nlink=1 checks.",
+        "stability_performance": "Completed v0.21 entity/block-entity and background-task optimization in owned scope: (1) extended LagFixer RedstoneLimiter.yml world coverage to pvp, Lobby, afk, and wedding_map (previously only new_overworld*) to guard against redstone lag machines across non-dungeon worlds; (2) raised LagFixer TrashDisposal.yml cleanup.interval from 60s to 120s to halve periodic inventory-sweep overhead; (3) raised WildStacker spawners.merge-radius.all from 1 to 3 to consolidate adjacent same-type spawners into fewer ticking tile entities on farms; (4) relaxed OmniPlatform cooldown.cleanup-interval-seconds (120s->180s) and gui.stale-cleanup-interval-seconds (60s->120s) to reduce background maintenance wakeups. All 4 modified YAMLs passed yaml.safe_load validation."
+      },
+      "critic_verdict": "CONSISTENT HIGH-QUALITY DELIVERY IN FOUR DOMAINS, STABILITY STILL AWAITING BOOT PROOF AND NON-EXEMPT MYSQL FIXES (v0.21): map_architecture (+5.0) closed all three follow-ups across OmniKoth teleport-escape blocking, OmniDungeonAtlas route-snap hardening, and the 11-entry Map Color Key in maps/index.html. ui_ux_cohesion (+4.5) completed 100% Vietnamese removal across all 194 zMenu files and 9 Native Dialogs plus English command aliases in zMenu/commands/commands.yml. gameplay_features (+4.5) updated 5 OmniStages stages, OmniQuests integrations, and migrated OmniCraftUpgrade menu categories to crops.yml and minerals.yml. security_anti_exploit (+4.5) hardened OmniAutoCartGuard, ExploitFixer, GrimAC, and LPX. stability_performance earned conservative +2.0 for WildStacker, LagFixer RedstoneLimiter/TrashDisposal, and OmniPlatform tuning while non-exempt MySQL configs remain untouched and no fresh boot verified TPS above 15.0.",
+      "remaining_flaws": [
+        "7 non-exempt MySQL startup errors remain untouched for a seventh straight sprint: LiteBans/config.yml, OmniGiftCode/config.yml, and OmniSignLink/config.yml are over 5 hours old and still fail on boot outside the 4 owner-required private-LAN backends (OmniFunnel, OmniNetworkBackend, OmniTopupBackend, OmniVoteBackend).",
+        "Three sprints of stability tuning (v0.19-v0.21 across bukkit.yml, purpur.yml, paper-global.yml, paper-world-defaults.yml, WildStacker, LagFixer RedstoneLimiter/TrashDisposal, and OmniPlatform) remain unverified by a fresh QA boot; latest boot is still at 15.00 TPS and 2752.4 MB PeakRSS.",
+        "Remaining legacy Vietnamese/brand filename slugs on disk: OmniCrates/keys/{key_tan_thu,dungeon_hacuyen,dungeon_xichhoa}.yml, OmniCraftUpgrade/items/material/{nongsan,khoangsan}.yml, zMenu/inventories/{IS7_SERVER_INFO,MENU-IS7}.yml, and zMenu MOCNAP/KHO files.",
+        "Map architecture follow-ups: audit OmniDungeonAtlas/config.yml bounds (-512..512) against tightened dungeons3 ChunkyBorder (-416..416), verify AxAFKZone/zones/{new,afktown}.yml bounding boxes match WorldGuard lobby_afk_zone and afk_pavilion, and export per-world spawn lighting summary into maps/manifest.json."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 11,
+        "warnings": 86,
+        "malware_hits": 0,
+        "tps": 15.0,
+        "mem_avail_mb": 3481.7
       }
     }
   ]

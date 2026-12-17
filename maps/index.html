@@ -42,6 +42,11 @@
   th { color: #666666; font-weight: 600; }
   tbody tr { cursor: pointer; }
   tbody tr:hover, tbody tr.hl { background: #F4F4F6; }
+  .legend-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin-top: 8px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #333333; background: #F4F4F6; border: 1px solid #E2E4E9; border-radius: 6px; padding: 6px 8px; }
+  .swatch { width: 11px; height: 11px; border-radius: 50%; flex: 0 0 auto; border: 1px solid rgba(17,17,17,0.2); }
+  .swatch.box { border-radius: 2px; background: transparent; border-width: 2px; }
+  .swatch.line { width: 16px; height: 0; border-radius: 0; border-top: 2px dashed #F59E0B; border-bottom: 0; border-left: 0; border-right: 0; }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
   .ok { color: #166534; font-weight: 600; }
   .warn { color: #991B1B; font-weight: 600; }
@@ -70,6 +75,20 @@
         <svg id="map-overlay" viewBox="0 0 640 480" preserveAspectRatio="none"></svg>
       </div>
       <div class="tip mono" id="tip">Select or hover a pin dot or table row to highlight its position.</div>
+      <h2>Map Color Key</h2>
+      <div class="legend-grid">
+        <div class="legend-item"><span class="swatch" style="background:#EF4444"></span><span>W: Warps</span></div>
+        <div class="legend-item"><span class="swatch" style="background:#F59E0B"></span><span>S: Dungeon Stages</span></div>
+        <div class="legend-item"><span class="swatch" style="background:#16A34A"></span><span>K: KOTH Arenas</span></div>
+        <div class="legend-item"><span class="swatch" style="background:#9333EA"></span><span>F: Farm Zones</span></div>
+        <div class="legend-item"><span class="swatch" style="background:#C026D3"></span><span>P: Portals</span></div>
+        <div class="legend-item"><span class="swatch" style="background:#0EA5E9"></span><span>A: AFK Zones</span></div>
+        <div class="legend-item"><span class="swatch" style="background:#EA580C"></span><span>M: World Spawn</span></div>
+        <div class="legend-item"><span class="swatch" style="background:#2563EB"></span><span>NPC Markers</span></div>
+        <div class="legend-item"><span class="swatch box" style="border-color:#2563EB"></span><span>WG Region Box</span></div>
+        <div class="legend-item"><span class="swatch line"></span><span>Atlas Route Edge</span></div>
+        <div class="legend-item"><span class="swatch box" style="border-color:#DC2626"></span><span>ChunkyBorder</span></div>
+      </div>
     </div>
     <div class="card">
       <div class="meta-grid" id="meta"></div>
