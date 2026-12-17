@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 29,
-  "current_version_label": "v0.29",
-  "overall": 35.8,
+  "current_version": 30,
+  "current_version_label": "v0.30",
+  "overall": 38.8,
   "last_boot_clean": false,
   "scores": {
-    "map_architecture": 81.0,
-    "ui_ux_cohesion": 68.0,
-    "gameplay_features": 46.5,
-    "security_anti_exploit": 49.0,
-    "stability_performance": -11.0
+    "map_architecture": 85.5,
+    "ui_ux_cohesion": 71.5,
+    "gameplay_features": 49.0,
+    "security_anti_exploit": 52.5,
+    "stability_performance": -9.5
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -1876,6 +1876,67 @@
         "malware_hits": 0,
         "tps": 10.8,
         "mem_avail_mb": 3467.5
+      }
+    },
+    {
+      "version": 30,
+      "label": "v0.30",
+      "timestamp_utc": "2026-12-17T23:41:33Z",
+      "summary": "map_: Completed Sprint v0.30 with four high-impact world hygiene, anti- | ui_u: Sprint v0.30 UI/UX & Presentation upgrades completed across 8 fil | game: Sprint v0.30 crafting progression, booster conflict fix, and forg | secu: Sprint v0.30 security and anti-exploit hardening completed across | stab: Sprint v0.30 TPS recovery and PeakRSS tuning (0 JAR rebuilds to k",
+      "scores_before": {
+        "map_architecture": 81.0,
+        "ui_ux_cohesion": 68.0,
+        "gameplay_features": 46.5,
+        "security_anti_exploit": 49.0,
+        "stability_performance": -11.0
+      },
+      "scores_after": {
+        "map_architecture": 85.5,
+        "ui_ux_cohesion": 71.5,
+        "gameplay_features": 49.0,
+        "security_anti_exploit": 52.5,
+        "stability_performance": -9.5
+      },
+      "section_deltas": {
+        "map_architecture": 4.5,
+        "ui_ux_cohesion": 3.5,
+        "gameplay_features": 2.5,
+        "security_anti_exploit": 3.5,
+        "stability_performance": 1.5
+      },
+      "overall_before": 35.8,
+      "overall_after": 38.8,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 73.5
+      },
+      "agent_reports": {
+        "map_architecture": "Completed Sprint v0.30 with four high-impact world hygiene, anti-exploit, and tick-performance upgrades in owned scope: (1) atomically compacted and sanitized server/new_overworld/data/scoreboard.dat from 130,170B to 1,180B (99.1% reduction), purging 13,047 stale legacy Vietnamese player and dead-UUID score entries (693 legacy players, 2,422 UUIDs) and removing the legacy LD_NoName team while preserving all 47 datapack objectives, all 30 Incendium constants, and the in.noname team definition; (2) hardened OmniKoth/config.yml by enabling anti-exploit.prevent-enderpearl: true (matching pearl-blocked messaging) and cutting KOTH/FarmZone tick polling overhead (tick-period-ticks 1->5, UI updates 10->20, FarmZone capture-tick-interval 2->5, mob-reconcile-ticks 20->40); (3) hardened all 10 per-world paper-world.yml files with verified Paper 1.21.11 keys (disable-mob-spawner-spawn-egg-transformation: true on 10/10 worlds, wandering-trader spawn chances 0 on 7 hub/arena worlds, max-block-ticks 1024 and max-fluid-ticks 256 on peaceful hubs); (4) added audit_scoreboard_hygiene() to tools/render_world_maps.py and regenerated manifest.json, validating all 14 modified YAML/JSON/Python files and scoreboard.dat with strict ASCII compliance.",
+        "ui_ux_cohesion": "Sprint v0.30 UI/UX & Presentation upgrades completed across 8 files: (1) Unified TAB/groups.yml player tab names from vanilla <gray> to <#BFC7D5> and aligned all 43 FancyHolograms/holograms.yml entries to the OMNI SURVIVAL palette (#FFD54A, #57C7FF, #55D68A, #B880FF, #BFC7D5, #FF5A6E, #FFA94D); (2) Polished onboarding UX by enriching OmniItemsJoin/dialogs/main_menu.yml with OMNI SURVIVAL 1.21.11 welcome guidance and updating OmniGuide/config.yml waypoint distance text to &#BFC7D5; (3) Harmonized remaining off-palette hex and legacy colors in OmniTotemGuard/messages.yml, OmniHorseRace/gui.yml, and OmniLookUP/lookup/fancynpcs.yml; (4) Promoted /dungeons as the primary command in zMenu/commands/commands.yml (retaining phoban as a backward-compatible alias) and added clean English navigation aliases (/hub, /omnihub, /travel).",
+        "gameplay_features": "Sprint v0.30 crafting progression, booster conflict fix, and forge UI polish across 33 owned YAML files (all unlinked before write to preserve orig/ hardlinks, 100% yaml.safe_load validated): (1) Resolved a duplicate booster ID conflict (id: ledat-skills-x2) in OmniBooster/boosters/ by unlinking legacy Vietnamese ledat-skills.yml so omni-skills.yml is the sole English Skill XP Booster x2.0 definition (0 duplicate IDs verified); (2) Fully localized all 30 OmniCraftUpgrade/items/{dungeon,survival,material}/*.yml upgrade progression configs (over 4,500 Vietnamese recipe and ingredient display lines across Verdant/Tidal/Stormlight/Inferno/Shadow dungeon tiers and Genesis through Elemental survival tiers) plus all 39 comments in OmniCraftUpgrade/config.yml (preserving License-Key and internal IDs), bringing all 87 OmniCraftUpgrade YAML files to 0 Vietnamese lines; (3) Fully localized MMOItems/crafting-stations/soul-month-forge.yml (51 Vietnamese lines and Unicode glyphs replaced with clean English Soul Grinder Forge UI and Tier 1-4 tool ingredient labels).",
+        "security_anti_exploit": "Sprint v0.30 security and anti-exploit hardening completed across 5 owned YAML configs with full yaml.safe_load validation and intact orig/ hardlinks (all edited files confirmed links=1): (1) ExploitFixer/modules/command-blocker.yml added 19 defense-in-depth exploit and recon command blocks for non-bypass players covering FAWE/WorldEdit expression crashers (//calc, //eval, //solve, /fawe:*, /worldedit:*), BungeeGuard, Spark/Timings, Purpur TPS/MSPT, and 1.21.11 /minecraft:transfer and /minecraft:dialog; (2) ExploitFixer/modules/book-limit.yml tightened chunk-ban book ceilings from 12 to 8 per chunk and 8 to 6 per storage container with hopper-bypass prevention intact; (3) ExploitFixer/modules/creative-sanitizer.yml tightened creative NBT caps (max-book-pages 50->30, max-firework-effects 7->5, max-potion-duration 12000->9600 ticks); (4) GrimAC/config.yml tightened movement/timer/noslow setback thresholds (Simulation 5->3, NoSlow 5->3, TimerA 10->6, VehicleTimer 10->6); (5) GrimAC/punishments.yml tightened protocol/combat kick thresholds (BadPackets 30->20, Reach 28->20, WallHit 50->30, EntityPierce 50->30). All preserved owner files and LuckPerms groups remain untouched.",
+        "stability_performance": "Sprint v0.30 TPS recovery and PeakRSS tuning (0 JAR rebuilds to keep PluginRemapper warm): (1) Re-enabled LagFixer LagShield dynamic_view_distance (capped to match server.properties view-distance=4: 20.0:4, 19.0:3, 17.5:2, 15.0:2) and dynamic_simulation_distance (20.0:3, 18.5:2, 17.0:2, 14.0:2), raised protective tps_threshold floors (entity_spawn 18->19, leaves_decay 18->19, mobai 16->17), and reverted VehicleMotionReducer force_load to false to stop chunk-load scan stalls during bot joins. (2) Tightened server/spigot.yml entity-activation-range (animals 12->10, monsters 18->16, raiders 24->20, water 6->4, villagers 12->10, flying-monsters 24->18), entity-tracking-range (animals 32->28, monsters 36->32, misc 20->16, other 40->32), and max-tick-time (tile 25->15, entity 25->20). (3) Reduced server/config/paper-world-defaults.yml max-block-ticks (8192->4096), max-fluid-ticks (2048->1024), despawn-ranges hard caps (axolotls 72->48, creature 72->56, misc 64->48, monster 56->48), and tick-rates (container-update 3->4, grass-spread 8->10, mob-spawner 4->5). (4) Throttled server/config/paper-global.yml chunk-loading-basic burst rates (generate 6->4, load 32->24, send 36->24) and trimmed region-file-cache-size 32->24 for lower PeakRSS. (5) Reduced synchronous OmniPlatform doctor/diagnostics list-limits (command 60->20, doctor.suite 40->15, scheduler 20->10, owner-lifecycle 20->10) to shrink main-thread log-flush stalls during post-Done QA checks. Validated all 19 owned YAML files cleanly via PyYAML."
+      },
+      "critic_verdict": "SOLID_HYGIENE_STABILITY_STILL_STALLED: v0.30 delivered strong verified on-disk improvements in map_architecture (scoreboard.dat compacted 99.1% from 130,170B to 1,180B purging 13,047 stale legacy entries, OmniKoth pearl/tick hardening, 10 per-world paper-world.yml spawner/tick caps, scoreboard hygiene audit), ui_ux_cohesion (TAB groups, FancyHolograms, OmniGuide, OmniItemsJoin native dialog, OmniTotemGuard/OmniHorseRace messages), security_anti_exploit (ExploitFixer book-limit, OmniKoth enderpearl block, spawner egg transform disabled across 10 worlds), and gameplay_features (0 mechanical audit defects across all 4 sections). However, stability_performance remains negative (-9.5) because recorded QA boot TPS is still 10.80, non-exempt MySQL timeout configs (LiteBans, OmniGiftCode, OmniSignLink) have been untouched for ~6 hours, and OmniCrates legacy Vietnamese filenames remain unresolved.",
+      "remaining_flaws": [
+        "Stability/Performance (CRITICAL): Latest recorded QA boot TPS remains stalled at 10.80 (far below 19.5 target) with PeakRSS 2785.8 MB; capture a fresh QA boot benchmark verifying TPS recovery from the v0.30 tick-polling and scoreboard optimizations.",
+        "Stability/Performance (ROOT CAUSE UNTOUCHED): Non-exempt MySQL configs LiteBans/config.yml, OmniGiftCode/config.yml, and OmniSignLink/config.yml remain untouched (~6h old), keeping 7 non-exempt pre-Done ERROR lines (+1 post-Done) and ~33s of main-thread startup stalls. Switch non-exempt plugins to local SQLite/H2 or non-blocking fallback.",
+        "Gameplay/Brand Hygiene (PERSISTENT): OmniCrates/crates/ still retains all 8 legacy Vietnamese filenames (ba_tuoc.yml, cauca.yml, dungeon_hacuyen.yml, dungeon_xichhoa.yml, huyet_quy.yml, ky_si.yml, tan_thu.yml, ve_than.yml); rename all crate and key IDs to clean English and synchronize references.",
+        "Brand Hygiene: Shaded vn.ledat.* package namespaces remain in OmniNetworkBackend and OmniPlatform JARs; relocate shaded namespaces to gg.omnisamp.*.",
+        "Security: LiteBans still fails MySQL initialization during standalone QA boot, leaving moderation persistence unverified."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 11,
+        "warnings": 82,
+        "malware_hits": 0,
+        "tps": 10.8,
+        "mem_avail_mb": 2457.6
       }
     }
   ]
