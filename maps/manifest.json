@@ -63,6 +63,13 @@
         "wrap": "none"
       },
       "border_visible_in_viewport": false,
+      "world_border_dat": {
+        "synced": true,
+        "center_x": 3576.0,
+        "center_z": 3576.0,
+        "size": 560.0,
+        "expected_size": 560.0
+      },
       "border_violations": [],
       "pins": [
         {
@@ -256,6 +263,13 @@
         "wrap": "none"
       },
       "border_visible_in_viewport": true,
+      "world_border_dat": {
+        "synced": true,
+        "center_x": 0.0,
+        "center_z": 56.0,
+        "size": 520.0,
+        "expected_size": 520.0
+      },
       "border_violations": [],
       "pins": [
         {
@@ -356,6 +370,13 @@
         "wrap": "none"
       },
       "border_visible_in_viewport": false,
+      "world_border_dat": {
+        "synced": true,
+        "center_x": 0.0,
+        "center_z": -8.0,
+        "size": 832.0,
+        "expected_size": 832.0
+      },
       "border_violations": [],
       "pins": [
         {
@@ -654,6 +675,13 @@
         "wrap": "none"
       },
       "border_visible_in_viewport": false,
+      "world_border_dat": {
+        "synced": true,
+        "center_x": -568.0,
+        "center_z": 280.0,
+        "size": 320.0,
+        "expected_size": 320.0
+      },
       "border_violations": [],
       "pins": [
         {
@@ -747,6 +775,13 @@
         "wrap": "none"
       },
       "border_visible_in_viewport": false,
+      "world_border_dat": {
+        "synced": true,
+        "center_x": 0.0,
+        "center_z": 0.0,
+        "size": 1024.0,
+        "expected_size": 1024.0
+      },
       "border_violations": [],
       "pins": [
         {
@@ -838,6 +873,13 @@
         "wrap": "none"
       },
       "border_visible_in_viewport": true,
+      "world_border_dat": {
+        "synced": true,
+        "center_x": 192.0,
+        "center_z": 208.0,
+        "size": 168.0,
+        "expected_size": 168.0
+      },
       "border_violations": [],
       "pins": [
         {
@@ -948,6 +990,13 @@
         "wrap": "none"
       },
       "border_visible_in_viewport": false,
+      "world_border_dat": {
+        "synced": true,
+        "center_x": 1595.0,
+        "center_z": 1454.0,
+        "size": 640.0,
+        "expected_size": 640.0
+      },
       "border_violations": [],
       "pins": [
         {
@@ -1034,6 +1083,13 @@
         "wrap": "none"
       },
       "border_visible_in_viewport": false,
+      "world_border_dat": {
+        "synced": true,
+        "center_x": 0.0,
+        "center_z": 0.0,
+        "size": 50000.0,
+        "expected_size": 50000.0
+      },
       "border_violations": [],
       "pins": [
         {
@@ -1120,6 +1176,13 @@
         "wrap": "none"
       },
       "border_visible_in_viewport": false,
+      "world_border_dat": {
+        "synced": true,
+        "center_x": 0.0,
+        "center_z": 0.0,
+        "size": 25000.0,
+        "expected_size": 25000.0
+      },
       "border_violations": [],
       "pins": [
         {
@@ -1206,6 +1269,13 @@
         "wrap": "none"
       },
       "border_visible_in_viewport": false,
+      "world_border_dat": {
+        "synced": true,
+        "center_x": 0.0,
+        "center_z": 0.0,
+        "size": 30000.0,
+        "expected_size": 30000.0
+      },
       "border_violations": [],
       "pins": [
         {
