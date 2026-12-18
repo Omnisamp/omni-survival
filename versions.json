@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 41,
-  "current_version_label": "v0.41",
-  "overall": 71.8,
+  "current_version": 42,
+  "current_version_label": "v0.42",
+  "overall": 74.8,
   "last_boot_clean": false,
   "scores": {
     "map_architecture": 99.5,
     "ui_ux_cohesion": 99.5,
-    "gameplay_features": 93.0,
-    "security_anti_exploit": 95.0,
-    "stability_performance": 6.5
+    "gameplay_features": 96.5,
+    "security_anti_exploit": 99.0,
+    "stability_performance": 9.0
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -31,15 +31,15 @@
     "stability_performance": "Do On Dinh Runtime, 0 Loi & TPS/RAM"
   },
   "last_boot_metrics": {
-    "tested_version": "v0.36",
+    "tested_version": "v0.42",
     "java": "java-25-openjdk-amd64",
     "plugins_total": 139,
     "plugins_green": 135,
     "plugins_red": 4,
     "errors": 11,
-    "warnings": 87,
-    "tps_5s": 10.7,
-    "peak_ram_mb": 2756.0
+    "warnings": 84,
+    "tps_5s": 11.5,
+    "peak_ram_mb": 2741.9
   },
   "history": [
     {
@@ -2607,6 +2607,67 @@
         "malware_hits": 0,
         "tps": 10.7,
         "mem_avail_mb": 1763.8
+      }
+    },
+    {
+      "version": 42,
+      "label": "v0.42",
+      "timestamp_utc": "2026-12-18T00:23:48Z",
+      "summary": "map_: Sprint v0.42 resolved 3 real time-of-day, lighting, and weather-l | ui_u: Completed Sprint v0.42 UI/UX presentation and MiniMessage polish  | game: Sprint v0.42 completed: (1) Ran a booster-adjusted economy arbitr | secu: Sprint v0.42 security hardening completed within owned scope: tig | stab: Completed v0.42 surgical database hygiene and engine-hardening sp",
+      "scores_before": {
+        "map_architecture": 99.5,
+        "ui_ux_cohesion": 99.5,
+        "gameplay_features": 93.0,
+        "security_anti_exploit": 95.0,
+        "stability_performance": 6.5
+      },
+      "scores_after": {
+        "map_architecture": 99.5,
+        "ui_ux_cohesion": 99.5,
+        "gameplay_features": 96.5,
+        "security_anti_exploit": 99.0,
+        "stability_performance": 9.0
+      },
+      "section_deltas": {
+        "map_architecture": 0.0,
+        "ui_ux_cohesion": 0.0,
+        "gameplay_features": 3.5,
+        "security_anti_exploit": 4.0,
+        "stability_performance": 2.5
+      },
+      "overall_before": 71.8,
+      "overall_after": 74.8,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 73.5
+      },
+      "agent_reports": {
+        "map_architecture": "Sprint v0.42 resolved 3 real time-of-day, lighting, and weather-lock inconsistencies across hand-built worlds: (1) Fixed a time-lock typo in WorldGuard/worlds/Lobby/regions.yml (600 -> 6000) so Lobby matches Lobby/level.dat midday lighting (DayTime=6000) instead of early sunrise; (2) Synced WorldBoss/level.dat from midnight (tod=15706) to locked noon (DayTime=6000, minecraft:advance_time=0) and added WorldGuard time-lock=6000 + weather-lock=clear so the high-altitude WorldBoss sky arena is consistently lit; (3) Completed WorldGuard weather-lock=clear parity across Dungeon2, dungeons3, and WorldBoss (plus time-lock=6000 on Dungeon2) and zeroed WanderingTraderSpawnChance=0 in level.dat across Dungeon2, dungeons3, afk, pvp, wedding_map, and WorldBoss, then refreshed and verified gh-pages-repo/maps/manifest.json with 0 issues across all 10 worlds.",
+        "ui_ux_cohesion": "Completed Sprint v0.42 UI/UX presentation and MiniMessage polish across 7 owned YAML files: (1) replaced 8 mixed legacy &e color codes with <#FFD54A> MiniMessage tags across OmniCraftUpgrade/menu/{detail_amount_menu,detail_menu,ingredient_detail_amount_menu,ingredient_detail_menu}.yml so all 38 OmniCraftUpgrade menus use pure MiniMessage; (2) corrected the stale /chicken2 NPC hover command hint to /chicken in OmniLookUP/lookup/fancynpcs.yml to match the Chicken Farm hologram; (3) replaced AI clich\u00e9 phrasing ('realm' -> 'world') and added the live spawn Dungeon NPC waypoint (Lobby:3614.5:138:3596.5) to Task 2 in OmniGuide/tutorials/05_dungeons.yml; (4) styled all 6 plain InteractiveChat/config.yml preview titles (Recent Messages, Container Contents, Item, Item Showcase, Inventory, Ender Chest) to match the unified OmniSMP Chest UI header language. All 7 files passed yaml.safe_load.",
+        "gameplay_features": "Sprint v0.42 completed: (1) Ran a booster-adjusted economy arbitrage audit across all 11 ExcellentShop shops at 1.25x, 1.5x, and maximum 2.0x VIRTUAL_SHOP_SELL booster caps, confirming 0 buy/sell arbitrage items even under a 2.0x Super Sell Booster; (2) Fixed OmniBooster/boosters/ledat-skills.yml regeneration and duplicate-ID collision permanently by keeping the file on disk as a disabled English stub (enabled: false, id: legacy-skills-disabled) so OmniBooster will never regenerate the Vietnamese default or collide with omni-skills.yml (ledat-skills-x2), and stripped all Unicode emojis and bullets from boxmine-all.yml, combo-farm.yml, oregen.yml, vanilla-xp.yml, and virtual-shop-sell.yml (all 14 boosters now 100% ASCII with 10 unique enabled IDs); (3) Translated all 40 Vietnamese comments (and removed legacy TurtleStorage and em-dash references) in OmniCraftUpgrade/config.yml to concise ASCII English while preserving License-Key and runtime placeholders; (4) Replaced all 9 Unicode emoji icons across OmniSkills/skills/{adventure,archer,combat,cooking,farming,fishing,killer,mining,woodcutter}.yml with clean ASCII tags ([ADV], [ARC], [CMB], [COK], [FRM], [FSH], [SLY], [MIN], [WOD]) so all 9 skill YAMLs have 0 non-ASCII characters. All 16 modified YAML files were written atomically (nlink=1) and verified with yaml.safe_load.",
+        "security_anti_exploit": "Sprint v0.42 security hardening completed within owned scope: tightened GrimAC/punishments.yml kick thresholds across Simulation (100->80), Post (80->60), Combat (80->60), and Misc (60->45); verified BEEHIVE and BEE_NEST in leaf-api-1.21.11-R0.1-SNAPSHOT.jar (Material.class) and added both to antiesp.block-entities.hidden and antiesp.storage-occlusion.hidden-blocks in OmniVisionGuard/config.yml while tightening antifreecam.scoring kick (20.0->18.0) and tempban (26.0->24.0); tightened InventoryA/B/D and TickA/B/C max-violations from 6 to 4 in OmniTotemGuard/checks.yml; and tightened shoot_exp_bottle (50->75ms) plus click_and_throw and throw_and_click (100->150ms) in ExploitFixer/modules/action-cooldowns.yml. Completed a full YAML validation sweep confirming all 56 owned nlink=1 YAML files parse cleanly with zero preserved credentials or LuckPerms groups touched.",
+        "stability_performance": "Completed v0.42 surgical database hygiene and engine-hardening sprint in owned scope: dropped 15 orphaned legacy ledat_* tables from OmniPlatform/platform.db (preserving all active omni_* tables), truncated WAL, and VACUUMed (425984B -> 208896B, integrity=ok); pruned 11 orphaned spawner records referencing the non-existent legacy 'world' from WildStacker/database.db (integrity=ok); tightened paper-global.yml item-validation limits (book author 256, title 256, page 4096, display-name and lore-line 4096) against oversized NBT book/item packet bloat; and enabled purpur.yml player.teleport-on-nether-ceiling-damage to safely pair with nether-ceiling-void-damage-height. Validated all modified SQLite DBs and YAML files cleanly."
+      },
+      "critic_verdict": "v0.42 ran a fresh live QA boot (GRN=135, RED=4 all exempted LAN backends, cycles=0, boot 128.4s down from 136.7s, PeakRSS 2741.9 MB down from 2756.0 MB, TPS 11.5 up from 10.7) that validated zero OmniKoth duplicate-zone or onDisable IllegalPluginAccessException errors and zero FAWE DiskOptimizedClipboard shutdown errors. Map Architecture fixed Lobby/WorldBoss time-lock and weather-lock parity across hand-built worlds, and UI/UX Cohesion polished OmniCraftUpgrade MiniMessage, OmniLookUP, OmniGuide, and InteractiveChat; both remain capped at 99.5 (+0.0) solely because 100.0 cannot be awarded while non-LAN boot errors and 11.5 TPS persist. Gameplay Features (+3.5 to 96.5) updated 6 OmniBooster boosters and 9 OmniSkills configs cleanly through live boot, held back slightly because OmniBooster/boosters/ledat-skills.yml still keeps a legacy LeDat filename. Security (+4.0 to 99.0) hardened ExploitFixer action-cooldowns, GrimAC punishments, OmniTotemGuard, and OmniVisionGuard cleanly through live boot. Stability & Performance earns +2.5 (to 9.0) for verified live-boot gains (+0.8 TPS, -8.3s boot, -14.1 MB RAM, 0 FAWE shutdown errors), but remains severely penalized because LiteBans, OmniGiftCode, and OmniSignLink remain untouched (7 non-LAN MySQL errors), TPS is still 11.5, and FAWE clipboard files grew to 3,892.",
+      "remaining_flaws": [
+        "Stability: Fresh v0.42 boot still recorded 11 boot errors (7 non-exempted MySQL errors from untouched LiteBans/config.yml, OmniGiftCode/config.yml, and OmniSignLink/config.yml, plus a post-Done OmniSignLink timeout error at 00:22:35). Switch LiteBans to H2/SQLite, set mysql.enabled: false in OmniGiftCode, and disable/isolate OmniSignLink MySQL so non-LAN boot errors drop to 0.",
+        "Stability: TPS improved only slightly from 10.70 to 11.50 (still critically below 19-20 TPS) with 84 boot warnings and 128.4s startup time; profile main-thread tick bottlenecks during boot/post-boot and check whether boot_and_verify.py samples TPS immediately during post-boot chunk/plugin initialization.",
+        "Stability: FastAsyncWorldEdit/clipboard/ grew from 3,614 to 3,892 .bd files (+278 files created during a single boot) while clipboard.use-disk remains true; purge stale clipboard files and disable disk clipboard accumulation.",
+        "Gameplay/Branding: server/plugins/OmniBooster/boosters/ledat-skills.yml still retains the legacy LeDat brand string in its filename (modified in v0.42 without renaming); rename it to an OmniSMP-branded filename (e.g. omni-skills.yml) and update all references.",
+        "Localization/Hygiene: OmniGiftCode/config.yml and OmniSignLink/config.yml still contain Vietnamese comments and non-ASCII characters."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 11,
+        "warnings": 84,
+        "malware_hits": 0,
+        "tps": 11.5,
+        "mem_avail_mb": 3194.8
       }
     }
   ]
