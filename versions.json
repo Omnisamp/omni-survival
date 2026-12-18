@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 35,
-  "current_version_label": "v0.35",
-  "overall": 53.8,
+  "current_version": 36,
+  "current_version_label": "v0.36",
+  "overall": 56.8,
   "last_boot_clean": false,
   "scores": {
     "map_architecture": 99.5,
-    "ui_ux_cohesion": 93.0,
-    "gameplay_features": 69.5,
-    "security_anti_exploit": 72.0,
-    "stability_performance": 0.5
+    "ui_ux_cohesion": 97.0,
+    "gameplay_features": 73.0,
+    "security_anti_exploit": 75.5,
+    "stability_performance": 1.0
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -31,15 +31,15 @@
     "stability_performance": "Do On Dinh Runtime, 0 Loi & TPS/RAM"
   },
   "last_boot_metrics": {
-    "tested_version": "v0.29",
+    "tested_version": "v0.36",
     "java": "java-25-openjdk-amd64",
     "plugins_total": 139,
     "plugins_green": 135,
     "plugins_red": 4,
     "errors": 11,
-    "warnings": 82,
-    "tps_5s": 10.8,
-    "peak_ram_mb": 2785.8
+    "warnings": 87,
+    "tps_5s": 10.7,
+    "peak_ram_mb": 2756.0
   },
   "history": [
     {
@@ -2242,6 +2242,66 @@
         "malware_hits": 0,
         "tps": 10.8,
         "mem_avail_mb": 2469.9
+      }
+    },
+    {
+      "version": 36,
+      "label": "v0.36",
+      "timestamp_utc": "2026-12-18T00:01:27Z",
+      "summary": "map_: Sprint v0.36 completed 3 surgical world-safety and map-audit upgr | ui_u: Completed Sprint v0.36 UI/UX parity, shop synchronization, and br | game: Sprint v0.36 completed: (1) Verified full OmniCrates CostOptions  | secu: Sprint v0.36 1.21.11 security hardening completed within owned sc | stab: Completed v0.36 surgical stability and performance sprint in owne",
+      "scores_before": {
+        "map_architecture": 99.5,
+        "ui_ux_cohesion": 93.0,
+        "gameplay_features": 69.5,
+        "security_anti_exploit": 72.0,
+        "stability_performance": 0.5
+      },
+      "scores_after": {
+        "map_architecture": 99.5,
+        "ui_ux_cohesion": 97.0,
+        "gameplay_features": 73.0,
+        "security_anti_exploit": 75.5,
+        "stability_performance": 1.0
+      },
+      "section_deltas": {
+        "map_architecture": 0.0,
+        "ui_ux_cohesion": 4.0,
+        "gameplay_features": 3.5,
+        "security_anti_exploit": 3.5,
+        "stability_performance": 0.5
+      },
+      "overall_before": 53.8,
+      "overall_after": 56.8,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 73.5
+      },
+      "agent_reports": {
+        "map_architecture": "Sprint v0.36 completed 3 surgical world-safety and map-audit upgrades: (1) Hardened all 7 hand-built non-survival WorldGuard world configs (Lobby, afk, wedding_map, pvp, WorldBoss, Dungeon2, dungeons3) with void-fall spawn rescue (teleport-on-void-falling, reset-fall-on-void-teleport, disable-void-damage) plus hub suffocation safety (Lobby, afk, wedding_map) while preserving vanilla void rules in the 3 survival dimensions; (2) Enabled Minecraft 1.21 Wind Charge and mob-griefing protection (block-windcharge-explosions, block-snowman-trails, block-zombie-door-destruction) across all 7 hand-built worlds; (3) Added mechanical audit_void_safety() verification to tools/render_world_maps.py, integrated it into gh-pages-repo/maps/index.html violation counting, and refreshed gh-pages-repo/maps/manifest.json with 10/10 worlds passing and 0 issues.",
+        "ui_ux_cohesion": "Completed Sprint v0.36 UI/UX parity, shop synchronization, and brand/ASCII hygiene across 27 owned YAML files: (1) synchronized all 3 stale Vietnamese shop references (nong_san_custom -> custom_crops) in FancyNpcs/npcs.yml, OmniGuide/tutorials/03_custom_crops.yml, and zMenu/bedrock/BUYSHOP.yml to match the renamed ExcellentShop custom_crops.yml; (2) expanded 1.21.6+ Mojang Dialog parity from 26 to 28 dialogs by adding zMenu/dialogs/milestones-dialog.yml and zMenu/dialogs/vaults-dialog.yml with validated Chest fallback inventories and full MiniMessage palette parity; (3) renamed all 15 legacy ThanhViet zMenu pattern files (TV-*.yml -> OMNI-*.yml) and updated all pattern fileName references in zMenu/inventories/ENCHANT/{ENCHANT,ENCHANT_ITEM,ENCHANT_TNT}.yml; (4) normalized decorative Unicode bullets, arrows, emojis, and dividers to clean ASCII in OmniBGames/gui.yml, OmniCosmetics/languages/en_US.yml, OmniFunnel/languages/en_US.yml, and OmniSkills/languages/en_US.yml. All 27 files validated with yaml.safe_load.",
+        "gameplay_features": "Sprint v0.36 completed: (1) Verified full OmniCrates CostOptions key-to-crate integrity across all 20 crates (0 missing key bindings); (2) Completed 100% English localization (0 Vietnamese lines remaining) across 11 OmniCrates crate files (afk.yml, farmer.yml, marry.yml, dungeon_elder.yml, dungeon_forest.yml, dungeon_royal.yml, dungeon_azure_sands.yml, dungeon_abyssal_sea.yml, guardian.yml, blood_fiend.yml, superior.yml) and significantly cleaned dungeon.yml (22->1), count.yml (10->4), and knight.yml (8->3); (3) Renamed 26 Vietnamese reward YAML keys across those crates to clean English IDs (common_magic_dust, golden_coral_nest, food_pouch, protection_stone, gem_socket_stone, enchant_slot_stone, enchant_mystery_stone, cleansing_stone, reinforcement_stone, blessing_star_stone, protection_gem, pufferfish_elixir, mystery_enchant_pouch_*, wedding_bouquet_*, rare_sword_2_premium, blood_moon_sword_1_premium); (4) Replaced non-ASCII bullet symbols and translated item display names, lore, and CostOptions labels (such as Farmer Key and Celestial Crate Key). All 14 modified YAML files were written atomically (nlink=1, orig/ hardlinks untouched) and verified with yaml.safe_load.",
+        "security_anti_exploit": "Sprint v0.36 1.21.11 security hardening completed within owned scope: verified all 12 Shelf container materials (OAK_SHELF through WARPED_SHELF), all 8 Copper Chest materials, and 4 new 1.21.9-1.21.11 entities (COPPER_GOLEM, HAPPY_GHAST, CAMEL_HUSK, NAUTILUS) directly against leaf-api-1.21.11-R0.1-SNAPSHOT.jar (read-only zipfile check) and added them to OmniVisionGuard/config.yml across antixray.containers, antiesp.block-entities.hidden, antiesp.storage-occlusion.hidden-blocks, and antiesp.entity-types.hidden to close Storage-ESP and Entity-ESP stash-reveal leaks; added explicit VL multipliers in ExploitFixer/modules/packet-funnel.yml for 7 modern 1.21.x packets (ServerboundSetBeaconPacket, ServerboundContainerSlotStateChangedPacket, ServerboundRecipeBookChangeSettingsPacket, ServerboundRecipeBookSeenRecipePacket, ServerboundChatCommandPacket, ServerboundChatCommandSignedPacket, ServerboundSeenAdvancementsPacket) that previously fell back to Default 0.01; added cooldown caps in ExploitFixer/modules/packet-filter.yml for advancement and command packet floods; and added 4 unambiguous 1.21.x PvP cheat mod KICK signatures (Walksy Crystal Optimizer, Prestige Client, Krypton Client, MaceSwap) to OmniTotemGuard/mods.yml. All 4 modified YAML files passed yaml.safe_load validation with nlink=1 hardlink preservation and zero preserved credentials or LuckPerms groups touched.",
+        "stability_performance": "Completed v0.36 surgical stability and performance sprint in owned scope: enabled Leaf network.async-switch-state to offload connection state transitions off the main thread and disabled network.chat-message-signature on the offline/BungeeCord backend to remove unverified-chat popups and signing overhead; enabled Gale misc.ignore-null-legacy-structure-data to guard against legacy chunk structure errors; increased Gale check-stuck-in-wall interval from 10 to 20 ticks to halve per-entity suffocation collision checks; and enabled LagFixer AbilityLimiter on survival/nether/end worlds with balanced 2s elytra/riptide cooldowns and 0 extra durability penalty to prevent chunk-generation lag spikes. Validated all 4 modified YAML files cleanly."
+      },
+      "critic_verdict": "v0.36 executed a live QA boot that verified zero boot errors or regressions from recent Map Architecture, UI/UX, Gameplay, and Security changes (GRN=135, cycles=0, 0 audit defects in all four domains). Map Architecture delivered void-fall rescue and 1.21 Wind Charge protection across all 7 hand-built WorldGuard worlds plus mechanical audit_void_safety(), but remains capped at 99.5 (+0.0) because 100.0 cannot be awarded while non-LAN boot errors and 10.70 TPS persist. UI/UX Cohesion (+4.0 to 97.0) expanded zMenu dialogs, Bedrock BUYSHOP, 15+ OMNI patterns, FancyNpcs, and OmniGuide tutorials cleanly through live boot. Gameplay (+3.5 to 73.0) and Security (+3.5 to 75.5, adding ExploitFixer packet-filter and packet-funnel hardening) both validated cleanly in the live boot. Stability & Performance earns only +0.5 (to 1.0): despite tuning LagFixer AbilityLimiter and running a fresh boot (-30 MB PeakRSS), TPS slipped slightly from 10.80 to 10.70, all 7 non-LAN MySQL errors (LiteBans, OmniGiftCode, OmniSignLink) remain untouched, and FastAsyncWorldEdit spammed DiskOptimizedClipboard NBT save errors on shutdown.",
+      "remaining_flaws": [
+        "Stability: Fresh QA boot still failed with TPS=10.70 (down from 10.80) and 11 boot errors. For the fourth consecutive sprint, the 3 non-exempted MySQL plugins (LiteBans, OmniGiftCode, OmniSignLink) were not switched to local H2/SQLite/YAML storage, leaving 7 non-LAN MySQL errors and long connection-timeout stalls during startup.",
+        "Stability: FastAsyncWorldEdit spammed dozens of DiskOptimizedClipboard Unable to save NBT data to disk ERROR lines during server shutdown across 279 stale clipboard .bd files in plugins/FastAsyncWorldEdit/clipboard/; purge stale clipboard files or disable disk clipboard persistence and re-verify clean shutdown.",
+        "Stability: Investigate the actual root cause of 10.70 TPS during boot QA (CPU/tick profile, world entity/chunk counts, or boot-window TPS sampling timing in qa/boot_and_verify.py) rather than only tweaking minor YAML settings that yield zero TPS gain.",
+        "Localization/Hygiene: OmniGiftCode/config.yml and OmniSignLink/config.yml still retain Vietnamese comments and non-ASCII characters."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 11,
+        "warnings": 87,
+        "malware_hits": 0,
+        "tps": 10.7,
+        "mem_avail_mb": 2616.7
       }
     }
   ]
