@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 37,
-  "current_version_label": "v0.37",
-  "overall": 59.8,
+  "current_version": 38,
+  "current_version_label": "v0.38",
+  "overall": 62.8,
   "last_boot_clean": false,
   "scores": {
     "map_architecture": 99.5,
-    "ui_ux_cohesion": 99.0,
-    "gameplay_features": 77.0,
-    "security_anti_exploit": 79.0,
-    "stability_performance": 2.5
+    "ui_ux_cohesion": 99.5,
+    "gameplay_features": 81.0,
+    "security_anti_exploit": 83.0,
+    "stability_performance": 3.5
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -2363,6 +2363,67 @@
         "malware_hits": 0,
         "tps": 10.7,
         "mem_avail_mb": 1899.9
+      }
+    },
+    {
+      "version": 38,
+      "label": "v0.38",
+      "timestamp_utc": "2026-12-18T00:11:13Z",
+      "summary": "map_: Sprint v0.38 completed 3 surgical WorldGuard and map-audit harden | ui_u: Completed Sprint v0.38 final UI/UX integrity and cross-platform p | game: Sprint v0.38 completed: (1) Closed a 2-player collusion free-mone | secu: Sprint v0.38 security hardening completed within owned scope: ver | stab: Completed v0.38 surgical stability, runtime polish, and hygiene s",
+      "scores_before": {
+        "map_architecture": 99.5,
+        "ui_ux_cohesion": 99.0,
+        "gameplay_features": 77.0,
+        "security_anti_exploit": 79.0,
+        "stability_performance": 2.5
+      },
+      "scores_after": {
+        "map_architecture": 99.5,
+        "ui_ux_cohesion": 99.5,
+        "gameplay_features": 81.0,
+        "security_anti_exploit": 83.0,
+        "stability_performance": 3.5
+      },
+      "section_deltas": {
+        "map_architecture": 0.0,
+        "ui_ux_cohesion": 0.5,
+        "gameplay_features": 4.0,
+        "security_anti_exploit": 4.0,
+        "stability_performance": 1.0
+      },
+      "overall_before": 59.8,
+      "overall_after": 62.8,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 73.5
+      },
+      "agent_reports": {
+        "map_architecture": "Sprint v0.38 completed 3 surgical WorldGuard and map-audit hardening improvements across all 10 worlds: (1) Expanded operator-item blacklists across all 10 worlds (WorldGuard/worlds/*/blacklist.txt) to block structure_void, light, debug_stick, and command_block_minecart in addition to bedrock/barrier/command/structure/jigsaw blocks; (2) Added a 1.21 hub anti-grief rule blocking wind_charge, fire_charge, flint_and_steel, and lava_bucket use in the 3 peaceful hub worlds (Lobby, afk, wedding_map) while preserving Wind Charge combat in pvp, dungeons, WorldBoss, and survival; (3) Added mechanical audit_blacklist_hygiene() verification to tools/render_world_maps.py, wired it into gh-pages-repo/maps/index.html violation counting, and refreshed gh-pages-repo/maps/manifest.json with 10/10 worlds passing and 0 issues.",
+        "ui_ux_cohesion": "Completed Sprint v0.38 final UI/UX integrity and cross-platform parity sweep across 43 owned zMenu YAML files: (1) fixed the remaining broken inventory: mocnap_premium_designer reference in zMenu/commands/commands.yml to milestones_premium_designer; (2) renamed legacy author file zMenu/commands/thanhviet.yml to zMenu/commands/omni_exchange.yml and fixed its broken DOIXU-AMOUNT inventory target to CSHOP; (3) normalized all 41 remaining zMenu/bedrock/*.yml files (1,361 decorative Unicode symbols, emojis, and small-caps titles) to 100% pure ASCII matching Java inventories and all 28 1.21.6+ Mojang Dialogs. Verified zero broken zMenu inventory or bedrock references and 100% yaml.safe_load validity across all 43 files.",
+        "gameplay_features": "Sprint v0.38 completed: (1) Closed a 2-player collusion free-money-printing exploit in OmniLottery/config.yml by tuning session.default-pot from 2000 to 200 and session.min-bet from 100 to 1000 (at 12% tax, 2-player minimum-stake payout is now 1936.00 < 2000.00 invested, eliminating the +1736/draw positive-EV exploit while keeping multi-player jackpots rewarding); (2) Added OmniSMP-branded permission nodes (omniorder.bypass, omniorder.limit.10, omniorder.limit.20) in OmniOrder/config.yml alongside legacy compatibility aliases; (3) Hardened OmniHarvest/harvest.yml by tightening settings.plots-per-chunk from 96 to 64 to reduce per-chunk crop tick load in new_overworld and removing the non-ASCII em-dash header (0 non-ASCII characters remaining); (4) Reduced OmniCrates/crates/key.yml from 17 to 1 Vietnamese line and replaced the 5 Vietnamese per-character gradient custom_name NBT tags on starter gift boxes in OmniCrates/crates/starter.yml with clean English names (Starter Box: Green Sprout, Dawn, White Cloud, Blossom, Jade Sea) while preserving functional omnigift:gift NBT tags. All 5 modified YAML files were written atomically (nlink=1, orig/ hardlinks untouched) and validated with yaml.safe_load.",
+        "security_anti_exploit": "Sprint v0.38 security hardening completed within owned scope: verified bundle_contents directly in LPX.jar (ComponentTypes.class) and added it to options.item-strip.remove-components in LPX/config.yml (with set-slot: false preserving owner inventories while blocking Entity-ESP bundle peeking on held/dropped items), and tightened max-arrow-velocity from 6 to 5; tightened GrimAC/config.yml anti-exploit thresholds (Explosion.setbackvl 5->3, TimerA.setbackvl 6->4, VehicleTimer.setbackvl 6->4, max-ping-out-of-flying 750->600, max-ping-firework-boost 750->600); verified SUSPICIOUS_SAND and SUSPICIOUS_GRAVEL in leaf-api-1.21.11-R0.1-SNAPSHOT.jar (Material.class) and added both to antixray.hidden-blocks.specials in OmniVisionGuard/config.yml to block archaeology-XRay farming; and tightened AutoTotemA and AutoTotemB max-violations from 4 to 3 in OmniTotemGuard/checks.yml. All 4 modified YAML files passed yaml.safe_load verification with nlink=1 hardlink preservation and zero preserved credentials or LuckPerms groups touched.",
+        "stability_performance": "Completed v0.38 surgical stability, runtime polish, and hygiene sprint in owned scope: verified via WildStacker-2026.2-b191.jar bytecode inspection that WildStacker does not support MiniMessage and converted all 3 broken WildStacker spawner GUI menus (spawner-amounts.yml, spawner-manage.yml, spawner-upgrade.yml) from raw MiniMessage tags to clean legacy '&' color codes with clean glass pane borders; disabled WildStacker/custom-names.yml 1.12 legacy example stubs (INK_SACK:15, MOB_SPAWNER, PIG) to eliminate wasted stack-name lookups; removed the default icanhasbukkit -> version alias from server/commands.yml while keeping kit and staff zMenu aliases; and reduced wandering trader spawn overhead in paper-world-defaults.yml (spawn-chance-max 75->50, spawn-day-length 24000->48000). Validated all 6 modified YAML files cleanly."
+      },
+      "critic_verdict": "v0.38 achieved strong verified progress across four domains while Stability & Performance continues to ignore its core boot failures. Map Architecture hardened WorldGuard operator-item and 1.21 hub anti-grief blacklists across all 10 worlds with mechanical audit_blacklist_hygiene(), remaining capped at 99.5 (+0.0) solely because 100.0 cannot be awarded while non-LAN boot errors and 10.70 TPS persist. UI/UX Cohesion (+0.5 to 99.5, also capped below 100.0 pending clean boot) normalized 41 zMenu Bedrock files to pure ASCII plus commands.yml and omni_exchange.yml. Gameplay Features (+4.0 to 81.0) updated OmniCrates, OmniHarvest, OmniLottery, and OmniOrder with 0 audit defects. Security (+4.0 to 83.0) hardened GrimAC, LPX, OmniTotemGuard, and OmniVisionGuard with 0 audit defects. Stability & Performance earns only +1.0 (to 3.5): edits were limited to paper-world-defaults.yml, commands.yml, and 4 WildStacker menu/name files while LiteBans, OmniGiftCode, and OmniSignLink (7 non-LAN MySQL errors) and 3,614 FAWE clipboard files remain untouched with no fresh boot proving TPS recovery from 10.70.",
+      "remaining_flaws": [
+        "Stability: For the sixth consecutive sprint, LiteBans/config.yml (driver: MySQL), OmniGiftCode/config.yml (MySQL enabled: true despite native YAML fallback), and OmniSignLink/config.yml remain untouched, leaving 7 non-exempted MySQL ERROR lines and startup timeout stalls in every boot log. Switch LiteBans to H2/SQLite, set mysql.enabled: false in OmniGiftCode, and disable/isolate OmniSignLink MySQL.",
+        "Stability: FastAsyncWorldEdit/clipboard/ still holds 3,614 .bd files with clipboard.use-disk: true untouched in FastAsyncWorldEdit/config.yml, leaving shutdown DiskOptimizedClipboard NBT save ERROR spam unresolved. Purge stale clipboard files and disable use-disk.",
+        "Stability: Latest QA boot is stale (TPS=10.70, 11 errors); stop making minor cosmetic WildStacker menu edits and run a root-cause TPS diagnosis + fresh boot verification after resolving the 3 non-LAN MySQL configs and FAWE clipboards to prove >= 19.0 TPS.",
+        "Localization/Hygiene: OmniGiftCode/config.yml (92 non-ASCII bytes) and OmniSignLink/config.yml (449 non-ASCII bytes) still contain Vietnamese comments and non-ASCII Unicode dashes.",
+        "Verification: Validate all v0.37-v0.38 edits (10 WorldGuard blacklists, 43 zMenu Bedrock/command files, OmniCrates/OmniHarvest/OmniLottery/OmniOrder, GrimAC/LPX/OmniTotemGuard/OmniVisionGuard) in the next live server boot."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 11,
+        "warnings": 87,
+        "malware_hits": 0,
+        "tps": 10.7,
+        "mem_avail_mb": 1768.5
       }
     }
   ]

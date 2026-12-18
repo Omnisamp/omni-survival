@@ -63,6 +63,11 @@
         "block_windcharge_explosions": true,
         "ok": true
       },
+      "blacklist_hygiene": {
+        "exists": true,
+        "issues": [],
+        "ok": true
+      },
       "pvp": true,
       "border": {
         "world": "Lobby",
@@ -274,6 +279,11 @@
         "block_windcharge_explosions": true,
         "ok": true
       },
+      "blacklist_hygiene": {
+        "exists": true,
+        "issues": [],
+        "ok": true
+      },
       "pvp": false,
       "border": {
         "world": "Dungeon2",
@@ -390,6 +400,11 @@
         "teleport_on_void_falling": true,
         "reset_fall_on_void_teleport": true,
         "block_windcharge_explosions": true,
+        "ok": true
+      },
+      "blacklist_hygiene": {
+        "exists": true,
+        "issues": [],
         "ok": true
       },
       "pvp": false,
@@ -768,6 +783,11 @@
         "block_windcharge_explosions": true,
         "ok": true
       },
+      "blacklist_hygiene": {
+        "exists": true,
+        "issues": [],
+        "ok": true
+      },
       "pvp": false,
       "border": {
         "world": "WorldBoss",
@@ -879,6 +899,11 @@
         "block_windcharge_explosions": true,
         "ok": true
       },
+      "blacklist_hygiene": {
+        "exists": true,
+        "issues": [],
+        "ok": true
+      },
       "pvp": false,
       "border": {
         "world": "afk",
@@ -986,6 +1011,11 @@
         "teleport_on_void_falling": true,
         "reset_fall_on_void_teleport": true,
         "block_windcharge_explosions": true,
+        "ok": true
+      },
+      "blacklist_hygiene": {
+        "exists": true,
+        "issues": [],
         "ok": true
       },
       "pvp": true,
@@ -1116,6 +1146,11 @@
         "block_windcharge_explosions": true,
         "ok": true
       },
+      "blacklist_hygiene": {
+        "exists": true,
+        "issues": [],
+        "ok": true
+      },
       "pvp": false,
       "border": {
         "world": "wedding_map",
@@ -1215,6 +1250,11 @@
       "koth_wg_mismatches": [],
       "void_safety": {
         "required": false,
+        "ok": true
+      },
+      "blacklist_hygiene": {
+        "exists": true,
+        "issues": [],
         "ok": true
       },
       "pvp": true,
@@ -1318,6 +1358,11 @@
         "required": false,
         "ok": true
       },
+      "blacklist_hygiene": {
+        "exists": true,
+        "issues": [],
+        "ok": true
+      },
       "pvp": true,
       "border": {
         "world": "new_overworld_nether",
@@ -1417,6 +1462,11 @@
       "koth_wg_mismatches": [],
       "void_safety": {
         "required": false,
+        "ok": true
+      },
+      "blacklist_hygiene": {
+        "exists": true,
+        "issues": [],
         "ok": true
       },
       "pvp": true,
