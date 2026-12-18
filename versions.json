@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 38,
-  "current_version_label": "v0.38",
-  "overall": 62.8,
+  "current_version": 39,
+  "current_version_label": "v0.39",
+  "overall": 65.8,
   "last_boot_clean": false,
   "scores": {
     "map_architecture": 99.5,
     "ui_ux_cohesion": 99.5,
-    "gameplay_features": 81.0,
-    "security_anti_exploit": 83.0,
-    "stability_performance": 3.5
+    "gameplay_features": 85.0,
+    "security_anti_exploit": 87.0,
+    "stability_performance": 4.5
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -2424,6 +2424,67 @@
         "malware_hits": 0,
         "tps": 10.7,
         "mem_avail_mb": 1768.5
+      }
+    },
+    {
+      "version": 39,
+      "label": "v0.39",
+      "timestamp_utc": "2026-12-18T00:13:18Z",
+      "summary": "map_: Sprint v0.39 caught and resolved 3 real world-architecture and ma | ui_u: Completed Sprint v0.39 final UI/UX command and sound-enum cohesio | game: Sprint v0.39 completed: (1) Hardened OmniQuests/config.yml agains | secu: Sprint v0.39 security hardening completed within owned scope: aud | stab: Completed v0.39 surgical memory-headroom and plugin-contention sp",
+      "scores_before": {
+        "map_architecture": 99.5,
+        "ui_ux_cohesion": 99.5,
+        "gameplay_features": 81.0,
+        "security_anti_exploit": 83.0,
+        "stability_performance": 3.5
+      },
+      "scores_after": {
+        "map_architecture": 99.5,
+        "ui_ux_cohesion": 99.5,
+        "gameplay_features": 85.0,
+        "security_anti_exploit": 87.0,
+        "stability_performance": 4.5
+      },
+      "section_deltas": {
+        "map_architecture": 0.0,
+        "ui_ux_cohesion": 0.0,
+        "gameplay_features": 4.0,
+        "security_anti_exploit": 4.0,
+        "stability_performance": 1.0
+      },
+      "overall_before": 62.8,
+      "overall_after": 65.8,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 73.5
+      },
+      "agent_reports": {
+        "map_architecture": "Sprint v0.39 caught and resolved 3 real world-architecture and manifest issues: (1) Caught a post-boot regression in server/new_overworld/data/scoreboard.dat containing 46 stale player scores and legacy team LD_NoName (scoreboard_hygiene.ok=False), and atomically pruned them in-place while preserving all 47 objectives and 29 constant scores (restoring scoreboard_hygiene.ok=True); (2) Completed spawn-pad WorldGuard flag parity across all 3 survival dimensions (spawn_sanctuary, nether_spawn_pad, end_spawn_pad) by adding lighter: deny and use: allow to all three, leaf-decay: deny to spawn_sanctuary, and fire-spread: deny + lava-fire: deny to end_spawn_pad; (3) Added a WorldGuard Safety status tile (void_safety + blacklist_hygiene) to gh-pages-repo/maps/index.html and refreshed gh-pages-repo/maps/manifest.json with 0 total violations across all 10 worlds.",
+        "ui_ux_cohesion": "Completed Sprint v0.39 final UI/UX command and sound-enum cohesion pass across 5 owned zMenu YAML files: (1) localized all remaining legacy Vietnamese command keys and primary commands in zMenu/commands/commands.yml (HelpGuide, Rules, ShardShop, ClaimFlight /flyshop, DailyRewards /dailyrewards with /daily alias matching the NPC_DailyRewards hologram, FishingRodUpgrade /rodupgrade, RepairMenu /repairmenu, Playtime /playtime) while preserving backward-compatible aliases; (2) added a dedicated /vaults command (/vault, /storage) wired to VAULT_1 for direct chat parity with vaults-dialog.yml; (3) unified Bukkit sound enum casing (ui.button.click -> UI_BUTTON_CLICK) across zMenu/commands/commands.yml and zMenu/inventories/VAULT_1..4.yml. All 5 files validated with yaml.safe_load and zero broken targets.",
+        "gameplay_features": "Sprint v0.39 completed: (1) Hardened OmniQuests/config.yml against 3 gameplay and economy exploits: set reward.mark-claimed-even-if-command-fails to false (preventing permanent reward loss on transient command failures), enabled safeguard.ignore-creative-mode to block creative-mode quest progression, raised item-wager.blacklist.max-container-depth from 1 to 3 (blocking nested container soulbound bypasses), tightened max-item-bytes from 262144 to 65536 (blocking oversized NBT wagers), and added OmniSMP PDC key protections (omni*:quest*, omniquests:*, omnigift:*); (2) Completed 100% English cleanliness across ALL 20/20 OmniCrates/crates/*.yml and ALL 22/22 OmniCrates/keys/*.yml by fixing the final Vietnamese line in key.yml (Gemstone Crate Key), replacing all 5 Vietnamese per-character gradient custom_name NBT tags in starter.yml (PreviewData and ItemsData) with English names while preserving omnigift:gift NBT IDs, and replacing non-ASCII bullets in keys/{key,koth,rare,superior}.yml; (3) Audited EvenMoreFish rarity economy scaling across all 6 tiers (Common 25 to Anomaly 5000, monotonic progression across 60 fish) and validated all 10 OmniStore/categories/*.yml files (0 Vietnamese lines, 0 Xu leaks). All 7 modified YAML files were written atomically (nlink=1, orig/ hardlinks untouched) and verified with yaml.safe_load.",
+        "security_anti_exploit": "Sprint v0.39 security hardening completed within owned scope: audited grimac-bukkit-2.3.75-1299a2a.jar check classes and bundled punishments/en.yml and discovered 14 active GrimAC checks (10 Break checks: AirLiquidBreak, FarBreak, FastBreak, InvalidBreak, MultiBreak, NoSwingBreak, PositionBreakA/B, RotationBreak, WrongBreak; and 4 Chat checks: ChatA-D) were missing from GrimAC/punishments.yml; restored Break and Chat under Punishments.Misc.checks and tightened Hitboxes kick threshold (60->40) and Knockback kick threshold (60->45); verified ENDER_DRAGON_SPAWN_EGG and WITHER_SPAWN_EGG in leaf-api-1.21.11-R0.1-SNAPSHOT.jar (Material.class) and blocked both operator-only boss spawn eggs across three layers (ExploitFixer/modules/creative-sanitizer.yml blacklist, ExploitFixer/config.yml RecipeBlacklist, and IllegalStack/config.yml OverStack.RemoveItemsOfType) to prevent world-griefing boss egg leaks. All 4 modified YAML files passed yaml.safe_load verification with nlink=1 hardlink preservation and zero preserved credentials or LuckPerms groups touched.",
+        "stability_performance": "Completed v0.39 surgical memory-headroom and plugin-contention sprint in owned scope after profiling PeakRSS (2756.0 MB / 2800 MB MemoryMax = 98.4%) and post-Done log spikes: disabled LagFixer LagShield dynamic_view_distance to eliminate view-distance thrashing against SeeMore (keeping dynamic_simulation_distance and dynamic_tick_speed active); lengthened LagFixer background monitor intervals (resource 180->300s, worlds 600->900s); trimmed paper-global.yml RSS overhead (region-file-cache-size 64->32, logging.deobfuscate-stacktraces true->false); and reduced OmniPlatform profile cache (256->128) and executor queue capacities (512->256). Validated all 4 modified YAML files cleanly with yaml.safe_load."
+      },
+      "critic_verdict": "v0.39 delivered strong verified on-disk polish across four domains while Stability & Performance still refuses to fix its primary boot errors. Map Architecture caught and pruned 46 stale player scores and legacy team LD_NoName from new_overworld/data/scoreboard.dat and completed WorldGuard spawn-pad flag parity across all 3 survival dimensions, remaining capped at 99.5 (+0.0) solely because 100.0 cannot be awarded while non-LAN boot errors and 10.70 TPS persist. UI/UX Cohesion localized remaining legacy command keys in zMenu/commands/commands.yml and unified sounds in VAULT_1-4.yml, also remaining capped at 99.5 (+0.0) pending clean boot. Gameplay Features (+4.0 to 85.0) updated 6 OmniCrates key/crate configs and OmniQuests/config.yml with 0 audit defects. Security (+4.0 to 87.0) hardened ExploitFixer, GrimAC/punishments.yml, and IllegalStack with 0 audit defects. Stability & Performance earns only +1.0 (to 4.5): LagFixer, LagShield, OmniPlatform, and paper-global.yml were tuned, but LiteBans, OmniGiftCode, and OmniSignLink (7 non-LAN MySQL errors) and 3,614 FAWE clipboard files remain untouched for the seventh sprint with no fresh boot proving TPS recovery from 10.70.",
+      "remaining_flaws": [
+        "Stability: For the seventh consecutive sprint, LiteBans/config.yml (driver: MySQL), OmniGiftCode/config.yml (MySQL enabled: true despite native YAML fallback), and OmniSignLink/config.yml remain untouched, leaving 7 non-exempted MySQL ERROR lines and startup timeout stalls in the boot log. Switch LiteBans to H2/SQLite, set mysql.enabled: false in OmniGiftCode, and disable/isolate OmniSignLink MySQL.",
+        "Stability: FastAsyncWorldEdit/clipboard/ still contains 3,614 .bd files with clipboard.use-disk: true untouched in FastAsyncWorldEdit/config.yml, leaving shutdown DiskOptimizedClipboard NBT save ERROR spam unresolved. Purge stale clipboard files and disable use-disk.",
+        "Stability: Latest QA boot is stale (TPS=10.70, 11 errors); run a fresh boot verification after fixing the 3 non-LAN MySQL plugins and FAWE clipboards to prove TPS >= 19.0 and 0 non-LAN boot errors.",
+        "Localization/Hygiene: OmniGiftCode/config.yml (92 non-ASCII bytes) and OmniSignLink/config.yml (449 non-ASCII bytes) still contain Vietnamese comments and non-ASCII characters.",
+        "Verification: Validate all v0.37-v0.39 edits (WorldGuard survival spawn pads, scoreboard.dat pruning, zMenu commands/VAULT_1-4, OmniCrates keys/crates, OmniQuests, ExploitFixer, GrimAC punishments, IllegalStack, LagFixer, OmniPlatform) in the next live server boot and confirm LD_NoName does not regenerate in scoreboard.dat."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 11,
+        "warnings": 87,
+        "malware_hits": 0,
+        "tps": 10.7,
+        "mem_avail_mb": 1732.4
       }
     }
   ]

@@ -232,7 +232,8 @@ function selectWorld(name) {
     <div class="stat"><div class="k">Atlas / Map Sync</div><div class="v mono">${CUR.atlas_route_edges || 0} edges${(DATA.atlas_map && DATA.atlas_map.world === CUR.world) ? ` | ${DATA.atlas_map.bounds.width}x${DATA.atlas_map.bounds.height} (${DATA.atlas_map.stage_hits})` : ''}</div></div>
     <div class="stat"><div class="k">Spawn / MV Sync</div><div class="v mono">${CUR.level_dat_spawn && CUR.level_dat_spawn.synced ? 'level.dat r=0' : 'check'} | ${CUR.multiverse_hygiene ? esc(CUR.multiverse_hygiene.portal_form) : '-'}</div></div>
     <div class="stat"><div class="k">Entity Hygiene</div><div class="v mono">${CUR.entity_clutter && !CUR.entity_clutter.skipped_survival ? `${CUR.entity_clutter.total} total | ${CUR.entity_clutter.junk_entities} junk | ${CUR.entity_clutter.legacy_text_hits} legacy` : 'survival world'}</div></div>
-    <div class="stat" style="grid-column: span 2;"><div class="k">Map Viewport</div><div class="v mono">${esc(vp)}</div></div>
+    <div class="stat"><div class="k">WorldGuard Safety</div><div class="v mono">${CUR.void_safety && CUR.void_safety.required ? (CUR.void_safety.ok ? 'void:rescue' : 'void:check') : 'void:vanilla'} | ${CUR.blacklist_hygiene && CUR.blacklist_hygiene.ok ? 'blacklist:ok' : 'blacklist:check'}</div></div>
+    <div class="stat"><div class="k">Map Viewport</div><div class="v mono">${esc(vp)}</div></div>
   `;
   document.getElementById('pins').innerHTML = (CUR.pins || []).map((p, i) =>
     `<tr onmouseenter="setHighlight('pin', ${i}, 'Pin ${esc(p.label)} | X:${p.x} Z:${p.z}')" onclick="setHighlight('pin', ${i}, 'Pin ${esc(p.label)} | X:${p.x} Z:${p.z}')"><td>${esc(p.label)}</td><td class="mono">${p.x}</td><td class="mono">${p.z}</td></tr>`
