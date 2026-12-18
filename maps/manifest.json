@@ -73,6 +73,12 @@
         "bytes": 49,
         "ok": true
       },
+      "gamerule_hygiene": {
+        "required": true,
+        "random_tick_speed": 0,
+        "issues": [],
+        "ok": true
+      },
       "pvp": true,
       "border": {
         "world": "Lobby",
@@ -294,6 +300,12 @@
         "bytes": 49,
         "ok": true
       },
+      "gamerule_hygiene": {
+        "required": true,
+        "random_tick_speed": 0,
+        "issues": [],
+        "ok": true
+      },
       "pvp": false,
       "border": {
         "world": "Dungeon2",
@@ -420,6 +432,12 @@
       "forced_chunks": {
         "forced_tickets": 0,
         "bytes": 49,
+        "ok": true
+      },
+      "gamerule_hygiene": {
+        "required": true,
+        "random_tick_speed": 0,
+        "issues": [],
         "ok": true
       },
       "pvp": false,
@@ -808,6 +826,12 @@
         "bytes": 49,
         "ok": true
       },
+      "gamerule_hygiene": {
+        "required": true,
+        "random_tick_speed": 0,
+        "issues": [],
+        "ok": true
+      },
       "pvp": false,
       "border": {
         "world": "WorldBoss",
@@ -929,6 +953,12 @@
         "bytes": 49,
         "ok": true
       },
+      "gamerule_hygiene": {
+        "required": true,
+        "random_tick_speed": 0,
+        "issues": [],
+        "ok": true
+      },
       "pvp": false,
       "border": {
         "world": "afk",
@@ -1046,6 +1076,12 @@
       "forced_chunks": {
         "forced_tickets": 0,
         "bytes": 49,
+        "ok": true
+      },
+      "gamerule_hygiene": {
+        "required": true,
+        "random_tick_speed": 0,
+        "issues": [],
         "ok": true
       },
       "pvp": true,
@@ -1186,6 +1222,12 @@
         "bytes": 49,
         "ok": true
       },
+      "gamerule_hygiene": {
+        "required": true,
+        "random_tick_speed": 0,
+        "issues": [],
+        "ok": true
+      },
       "pvp": false,
       "border": {
         "world": "wedding_map",
@@ -1295,6 +1337,10 @@
       "forced_chunks": {
         "forced_tickets": 0,
         "bytes": 49,
+        "ok": true
+      },
+      "gamerule_hygiene": {
+        "required": false,
         "ok": true
       },
       "pvp": true,
@@ -1408,6 +1454,10 @@
         "bytes": 49,
         "ok": true
       },
+      "gamerule_hygiene": {
+        "required": false,
+        "ok": true
+      },
       "pvp": true,
       "border": {
         "world": "new_overworld_nether",
@@ -1517,6 +1567,10 @@
       "forced_chunks": {
         "forced_tickets": 0,
         "bytes": 49,
+        "ok": true
+      },
+      "gamerule_hygiene": {
+        "required": false,
         "ok": true
       },
       "pvp": true,

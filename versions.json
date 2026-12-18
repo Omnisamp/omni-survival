@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 40,
-  "current_version_label": "v0.40",
-  "overall": 68.8,
+  "current_version": 41,
+  "current_version_label": "v0.41",
+  "overall": 71.8,
   "last_boot_clean": false,
   "scores": {
     "map_architecture": 99.5,
     "ui_ux_cohesion": 99.5,
-    "gameplay_features": 89.0,
-    "security_anti_exploit": 91.0,
-    "stability_performance": 5.5
+    "gameplay_features": 93.0,
+    "security_anti_exploit": 95.0,
+    "stability_performance": 6.5
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -2546,6 +2546,67 @@
         "malware_hits": 0,
         "tps": 10.7,
         "mem_avail_mb": 1724.4
+      }
+    },
+    {
+      "version": 41,
+      "label": "v0.41",
+      "timestamp_utc": "2026-12-18T00:18:03Z",
+      "summary": "map_: Sprint v0.41 optimized native Minecraft 1.21.11 level.dat game_ru | ui_u: Completed Sprint v0.41 complete NPC/Hologram/Lookup branding and  | game: Sprint v0.41 completed: (1) Closed a bone-meal speed-farming econ | secu: Sprint v0.41 security hardening completed within owned scope: ali | stab: Completed v0.41 surgical stability and exploit-hardening sprint i",
+      "scores_before": {
+        "map_architecture": 99.5,
+        "ui_ux_cohesion": 99.5,
+        "gameplay_features": 89.0,
+        "security_anti_exploit": 91.0,
+        "stability_performance": 5.5
+      },
+      "scores_after": {
+        "map_architecture": 99.5,
+        "ui_ux_cohesion": 99.5,
+        "gameplay_features": 93.0,
+        "security_anti_exploit": 95.0,
+        "stability_performance": 6.5
+      },
+      "section_deltas": {
+        "map_architecture": 0.0,
+        "ui_ux_cohesion": 0.0,
+        "gameplay_features": 4.0,
+        "security_anti_exploit": 4.0,
+        "stability_performance": 1.0
+      },
+      "overall_before": 68.8,
+      "overall_after": 71.8,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 73.5
+      },
+      "agent_reports": {
+        "map_architecture": "Sprint v0.41 optimized native Minecraft 1.21.11 level.dat game_rules across hand-built worlds and added mechanical GameRule verification: (1) Eliminated unnecessary random block ticks (minecraft:random_tick_speed=0, down from 4 in dungeons3 and 3 in Lobby/pvp) and locked engine-level build protections (mob_griefing=0, tnt_explodes=0, fire_spread_radius_around_player=0, advance_weather=0, raids=0, projectiles_can_break_blocks=0, spread_vines=0) across Lobby, dungeons3, WorldBoss, afk, pvp, and wedding_map (matching Dungeon2) while preserving vanilla survival GameRules in new_overworld/nether/end; (2) Disabled spawn_monsters and spawner_blocks_work in the 4 zero-monster worlds (Lobby, afk, wedding_map, pvp) plus native environmental damage rules in peaceful hubs (Lobby, afk, wedding_map); (3) Added audit_gamerule_hygiene() to tools/render_world_maps.py, integrated it into gh-pages-repo/maps/index.html, and refreshed gh-pages-repo/maps/manifest.json with 10/10 worlds passing and 0 issues.",
+        "ui_ux_cohesion": "Completed Sprint v0.41 complete NPC/Hologram/Lookup branding and onboarding synchronization across 5 owned YAML files: (1) localized all 24 remaining legacy and Vietnamese NPC names in FancyNpcs/npcs.yml (BreakHood_Key_Dungeon -> omni_dungeon_materials, BK_Dungeon_1..4 -> omni_dungeon_1..4, BK_SUR_1..14 -> omni_trade_1..14, BK_SUR_NL -> omni_material_trader, cauca/cauca_1/cauca_2 -> fishing_master/fishing_trader_1/fishing_trader_2, diemdanh -> daily_rewards), achieving 0 legacy NPC names across all 44 NPCs; (2) synchronized linkedNpc: daily_rewards in FancyHolograms/holograms.yml and TALK_NPC target: daily_rewards in OmniGuide/tutorials/{00_intro,04_server_features}.yml with zero broken links or tutorial targets; (3) updated legacy [Cmd: /diemdanh] hover hints to [Cmd: /daily] in OmniLookUP/lookup/fancynpcs.yml to match the Daily Rewards hologram and /daily command alias. All 5 files passed yaml.safe_load.",
+        "gameplay_features": "Sprint v0.41 completed: (1) Closed a bone-meal speed-farming economy exploit in OmniCrops/config.yml by reducing settings.bonemeal-progress-percent from 25.0 to 10.0 across all 13 multi-harvest custom crops (curbing cheap bone-meal coin-printing on high-tier crops like Pomegranate and Orange while keeping bone meal useful for gardening); (2) Hardened OmniChillPets/config.yml by adding LION_BOSS, EARTH_BOSS, WATER_BOSS, FIRE_BOSS, THUNDER_BOSS, and DARK_BOSS to combat.anti-boss-abuse.detect.mythicmob-types (enforcing pet boss damage caps across all Stage/Elemental bosses), blocking IRON_GOLEM, SNOW_GOLEM, ALLAY, SILVERFISH, and ENDERMITE from pet auto-attacks (protecting village golems and blocking 1.21 Infestation farm abuse), adding scaled Pet EXP rewards for those 6 bosses (45.0 to 95.0 EXP), and replacing all 17 non-ASCII decorative symbols (0 non-ASCII remaining); (3) Hardened OmniSkills/config.yml against runaway XP spikes by tightening skills-settings.max-exp-per-gain from 100000.0 to 25000.0 and max-levelups-per-check from 25 to 10, and cleaned unused legacy mysql/h2 database names to omniskills while preserving active sqlite skills.db; (4) Replaced the non-ASCII en-dash in OmniStages/modules/contribution.yml with standard ASCII (0 non-ASCII remaining). All 4 modified YAML files were written atomically (nlink=1, orig/ hardlinks untouched) and validated with yaml.safe_load.",
+        "security_anti_exploit": "Sprint v0.41 security hardening completed within owned scope: aligned LPX/config.yml item.i NBT depth/count limits with netty.b (max-depth 64->24, countThreshold 768->512), tightened 1.21.5+ HashedStack DoS caps in window.e (max-hashed-components-per-stack 96->64, max-total-hashed-components 384->256), and added 4 LPX.jar-verified PacketType$Play$Client rate limits to flood.b (CHAT_COMMAND_UNSIGNED, SET_RECIPE_BOOK_STATE, SET_DISPLAYED_RECIPE, COOKIE_RESPONSE); added verified brushable block entities SUSPICIOUS_SAND and SUSPICIOUS_GRAVEL to both antiesp.block-entities.hidden and antiesp.storage-occlusion.hidden-blocks in OmniVisionGuard/config.yml; tightened ProtocolA-E max-violations to 3 in OmniTotemGuard/checks.yml; and added explicit VL multipliers for ServerboundCustomPayloadPacket (0.5) and ServerboundContainerClosePacket (0.25) in ExploitFixer/modules/packet-funnel.yml. All 4 modified YAML files passed yaml.safe_load verification with nlink=1 hardlink preservation and zero preserved credentials or LuckPerms groups touched.",
+        "stability_performance": "Completed v0.41 surgical stability and exploit-hardening sprint in owned scope: added all 17 1.21 bundle materials (BUNDLE and 16 dyed variants) to WildStacker items.blacklist to prevent NBT bundle-stacking corruption, added 8 high-volume farm mobs (BLAZE, HUSK, STRAY, BOGGED, WITCH, HOGLIN, CAVE_SPIDER NATURAL and MAGMA_CUBE SPAWNER) to WildStacker entities.whitelist, and blacklisted WITHER and WARDEN in spawners.blacklist; expanded LagFixer RedstoneLimiter piston push_blacklist with 5 falling-block exploit materials (ANVIL, CHIPPED_ANVIL, DAMAGED_ANVIL, DRAGON_EGG, POINTED_DRIPSTONE); and aligned 1.21 special passive mobs (SNIFFER, ARMADILLO) across LagFixer MobAiReducer and EntityLimiter. Validated all 4 modified YAML files cleanly with yaml.safe_load."
+      },
+      "critic_verdict": "v0.41 delivered solid verified progress across four domains while Stability & Performance continues to avoid its core boot blockers. Map Architecture optimized native 1.21.11 level.dat game_rules across 6 hand-built worlds (random_tick_speed=0, build/mob protections) with mechanical audit_gamerule_hygiene(), remaining capped at 99.5 (+0.0) solely because 100.0 cannot be awarded while non-LAN boot errors and 10.70 TPS persist. UI/UX Cohesion localized all 24 remaining legacy/Vietnamese NPC names (including BreakHood_Key_Dungeon) across FancyNpcs, FancyHolograms, OmniGuide, and OmniLookUP, also remaining capped at 99.5 (+0.0) pending clean boot. Gameplay Features (+4.0 to 93.0) updated OmniChillPets, OmniCrops, OmniSkills, and OmniStages with 0 audit defects. Security (+4.0 to 95.0) hardened ExploitFixer packet-funnel, LPX, OmniTotemGuard, and OmniVisionGuard with 0 audit defects. Stability & Performance earns only +1.0 (to 6.5): EntityLimiter, MobAiReducer, RedstoneLimiter, and WildStacker were tuned, but LiteBans, OmniGiftCode, and OmniSignLink (7 non-LAN MySQL errors) and 3,614 FAWE clipboard files remain untouched for the ninth sprint with no fresh boot proving TPS recovery from 10.70.",
+      "remaining_flaws": [
+        "Stability: For the ninth consecutive sprint, LiteBans/config.yml (driver: MySQL), OmniGiftCode/config.yml (MySQL enabled: true despite native YAML fallback), and OmniSignLink/config.yml remain untouched, leaving 7 non-exempted MySQL ERROR lines and startup timeout stalls in the boot log. Switch LiteBans to H2/SQLite, set mysql.enabled: false in OmniGiftCode, and disable/isolate OmniSignLink MySQL.",
+        "Stability: FastAsyncWorldEdit/clipboard/ still contains 3,614 .bd files with clipboard.use-disk: true untouched in FastAsyncWorldEdit/config.yml, leaving shutdown DiskOptimizedClipboard NBT save ERROR spam unresolved. Purge stale clipboard files and disable use-disk.",
+        "Stability: Latest QA boot is stale (17 minutes old, TPS=10.70, 11 errors); run a fresh QA boot after fixing the 3 non-LAN MySQL plugins and FAWE clipboards to verify whether the combined LagFixer/WildStacker/level.dat/chunks.dat optimizations achieve >= 19.0 TPS and 0 non-LAN errors.",
+        "Localization/Hygiene: OmniGiftCode/config.yml (92 non-ASCII bytes) and OmniSignLink/config.yml (449 non-ASCII bytes) still contain Vietnamese comments and non-ASCII characters.",
+        "Verification: Validate all v0.37-v0.41 edits (6 level.dat game_rules, 4 chunks.dat resets, 24 renamed FancyNpcs entries + linked FancyHolograms/OmniGuide/OmniLookUP, OmniChillPets/OmniCrops/OmniSkills/OmniStages, ExploitFixer/LPX/OmniTotemGuard/OmniVisionGuard, LagFixer modules) in a live server boot."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 11,
+        "warnings": 87,
+        "malware_hits": 0,
+        "tps": 10.7,
+        "mem_avail_mb": 1763.8
       }
     }
   ]
