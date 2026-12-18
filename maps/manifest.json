@@ -1495,12 +1495,14 @@
     "unsafe_points": []
   },
   "scoreboard_hygiene": {
-    "bytes": 1180,
+    "bytes": 1766,
     "objectives": 47,
-    "scores": 30,
-    "stale_player_scores": 0,
-    "legacy_teams": [],
-    "ok": true
+    "scores": 75,
+    "stale_player_scores": 45,
+    "legacy_teams": [
+      "LD_NoName"
+    ],
+    "ok": false
   },
   "omnikoth_integrity": {
     "koths": 2,

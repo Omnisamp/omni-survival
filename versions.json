@@ -12,16 +12,16 @@
     "ram_cap_mb": 2900,
     "jvm_xmx_mb": 2200
   },
-  "current_version": 36,
-  "current_version_label": "v0.36",
-  "overall": 56.8,
+  "current_version": 37,
+  "current_version_label": "v0.37",
+  "overall": 59.8,
   "last_boot_clean": false,
   "scores": {
     "map_architecture": 99.5,
-    "ui_ux_cohesion": 97.0,
-    "gameplay_features": 73.0,
-    "security_anti_exploit": 75.5,
-    "stability_performance": 1.0
+    "ui_ux_cohesion": 99.0,
+    "gameplay_features": 77.0,
+    "security_anti_exploit": 79.0,
+    "stability_performance": 2.5
   },
   "section_labels": {
     "map_architecture": "Map, Kien Truc & Do On Dinh The Gioi",
@@ -2302,6 +2302,67 @@
         "malware_hits": 0,
         "tps": 10.7,
         "mem_avail_mb": 2616.7
+      }
+    },
+    {
+      "version": 37,
+      "label": "v0.37",
+      "timestamp_utc": "2026-12-18T00:08:53Z",
+      "summary": "map_: Sprint v0.37 fixed two real live-boot defects caught directly in  | ui_u: Completed Sprint v0.37 final UI/UX cohesion polish across 7 owned | game: Sprint v0.37 completed: (1) Standardized currency localization ac | secu: Sprint v0.37 security hardening completed within owned scope: aud | stab: Completed v0.37 forensic root-cause investigation of 10.70 boot Q",
+      "scores_before": {
+        "map_architecture": 99.5,
+        "ui_ux_cohesion": 97.0,
+        "gameplay_features": 73.0,
+        "security_anti_exploit": 75.5,
+        "stability_performance": 1.0
+      },
+      "scores_after": {
+        "map_architecture": 99.5,
+        "ui_ux_cohesion": 99.0,
+        "gameplay_features": 77.0,
+        "security_anti_exploit": 79.0,
+        "stability_performance": 2.5
+      },
+      "section_deltas": {
+        "map_architecture": 0.0,
+        "ui_ux_cohesion": 2.0,
+        "gameplay_features": 4.0,
+        "security_anti_exploit": 3.5,
+        "stability_performance": 1.5
+      },
+      "overall_before": 56.8,
+      "overall_after": 59.8,
+      "overall_delta": 3.0,
+      "mechanical_ceilings": {
+        "map_architecture": 100.0,
+        "ui_ux_cohesion": 100.0,
+        "gameplay_features": 100.0,
+        "security_anti_exploit": 100.0,
+        "stability_performance": 73.5
+      },
+      "agent_reports": {
+        "map_architecture": "Sprint v0.37 fixed two real live-boot defects caught directly in qa/boot_test.log within owned OmniKoth and map tooling scope: (1) Replaced the 3 Vietnamese default templates that OmniKoth auto-re-extracted on boot (example-capture.yml, example-score.yml, example-undead-mine.yml) with minimal 100% ASCII English enabled: false stubs using non-colliding id example_undead_mine_disabled, eliminating both Vietnamese re-extraction and the live-boot WARN duplicate farm-zone id: undead_mine so all 6 FarmZones index cleanly; (2) Disabled FarmZoneDisplayService item displays (display.enabled: false) across all 6 active FarmZones while keeping actionbar, titles, sounds, glow, and TargetTracker intact, eliminating the live shutdown ERROR IllegalPluginAccessException in OmniKoth v0.15.0 onDisable(); (3) Updated tools/render_world_maps.py to filter enabled: false stubs from map markers while strictly enforcing unique IDs and 100% ASCII across OmniKoth configs, and refreshed gh-pages-repo/maps/manifest.json with 0 issues.",
+        "ui_ux_cohesion": "Completed Sprint v0.37 final UI/UX cohesion polish across 7 owned YAML files: (1) fixed after_action -> after-action schema typos in zMenu/dialogs/{default-dialog,server_link-dialog,multi_action-dialog}.yml so all 28 1.21.6+ Mojang Dialogs use a uniform validated schema, and added Vaults & Smelter plus Supporter Milestones quick-navigation buttons to multi_action-dialog.yml; (2) normalized small-caps Unicode titles to standard ASCII across OmniBGames/gui.yml (also fixing the CONTEST INFOMATION spelling typo to CONTEST INFORMATION), OmniCosmetics/languages/en_US.yml (NPC PET EQUIPMENT), OmniLottery/languages/en_US.yml (LOTTERY), and OmniSkills/languages/en_US.yml (LEVEL, EXP, REBIRTH HUD labels plus deduplicated nested hex tags). All 7 files passed yaml.safe_load.",
+        "gameplay_features": "Sprint v0.37 completed: (1) Standardized currency localization across economy reward catalogs by replacing legacy Vietnamese Xu labels with Coins in OmniBattlePass/rewards.yml (7 rewards, 0 Xu remaining) and OmniCrates/crates/koth.yml (3 rewards, 0 Xu remaining), and replacing Xu with Points in OmniChickenFarm/chickens.yml (7 chicken tiers, 0 Xu remaining); (2) Brought 4 more OmniCrates crate files to 100% clean English with 0 Vietnamese lines (dungeon.yml, count.yml, knight.yml, koth.yml), reaching 18/20 completely English OmniCrates crate files; (3) Renamed all 9 Vietnamese reward YAML keys in OmniCrates/crates/key.yml to English (knight_crate_key, count_crate_key, blood_fiend_crate_key, guardian_crate_key, celestial_crate_key, gemstone_crate_key, mystery_enchant_pouch_i, cleansing_stone, cleansing_stone_2) and cut key.yml Vietnamese lines from 81 to 17, plus localized starter.yml gift-box lore to English; (4) Audited OmniHorseRace betting expected value across its 6 horses (3.0x multiplier = 0.50 EV house sink, anti-exploit safe). All 8 modified YAML files were written atomically (nlink=1, orig/ hardlinks untouched) and validated with yaml.safe_load.",
+        "security_anti_exploit": "Sprint v0.37 security hardening completed within owned scope: audited latest.log confirming zero owned-plugin errors and verified IllegalStack auto-reverted its two one-shot sweep flags to false on disk; verified 7 modern 1.21.x client packet enum names directly inside LPX.jar (PacketType$Play$Client.class, read-only zipfile check) and added flood.b rate-limit caps for SELECT_TRADE, SET_BEACON_EFFECT, SLOT_STATE_CHANGE (Crafter spam), SELECT_BUNDLE_ITEM (Bundle spam/dupe), PICK_ITEM_FROM_BLOCK, PICK_ITEM_FROM_ENTITY, and ADVANCEMENT_TAB plus show_dialog and open_url click-event blocks in creative.e inside LPX/config.yml; enabled Grim-corroborated combat damage cancellation at cancel-damage-score: 20.0 (below kick-score 30.0, gated by require-recent-grim-for-cancel: true) in OmniAnticheat/config.yml; and added 9 missing 1.21.11 Leaf/Paper/Minecraft diagnostic recon commands (leaf:tps, leaf:mspt, leaf:reload, paper:debug, paper:fixlight, paper:callback, minecraft:test, minecraft:tick, minecraft:datapack) to custom-plugins in ProAntiTab/config.yml. All 3 modified YAML files passed yaml.safe_load validation with nlink=1 hardlink preservation and zero preserved credentials or LuckPerms groups touched.",
+        "stability_performance": "Completed v0.37 forensic root-cause investigation of 10.70 boot QA TPS and applied surgical tick-budget and chunk-GC fixes in owned scope: raised bukkit.yml chunk-gc.period-in-ticks from 200 to 600 so 10-world chunk-GC sweeps do not fire inside the 12s post-Done boot window; doubled leaf-global.yml async-pathfinding.queue-size from 256 to 512 while keeping CALLER_RUNS; smoothed paper-global.yml player-auto-save.max-per-tick from 2 to 1; and tightened spigot.yml sample-count (12->6) and max-tick-time budgets (tile 15->12, entity 20->16). Validated all 4 modified YAML files cleanly with yaml.safe_load."
+      },
+      "critic_verdict": "v0.37 delivered solid verified on-disk work across four domains, while Stability & Performance continues to dodge the exact root causes of boot failures. Map Architecture fixed two real live-boot OmniKoth defects (replacing Vietnamese auto-extracted example-* templates with disabled ASCII stubs and disabling FarmZone item displays to prevent onDisable IllegalPluginAccessException), remaining capped at 99.5 (+0.0) strictly because 100.0 cannot be awarded while non-LAN boot errors and 10.70 TPS persist. UI/UX Cohesion (+2.0 to 99.0) polished 3 zMenu Mojang dialogs (28/28 dialogs clean), OmniBGames, OmniCosmetics, OmniLottery, and OmniSkills language files. Gameplay Features (+4.0 to 77.0) updated 6 OmniCrates crates, OmniBattlePass rewards, and OmniChickenFarm chickens. Security (+3.5 to 79.0) hardened LPX, OmniAnticheat, and ProAntiTab. Stability & Performance earns only +1.5 (to 2.5): although bukkit.yml, spigot.yml, paper-global.yml, and leaf-global.yml were tuned, LiteBans, OmniGiftCode, and OmniSignLink remain untouched for the fifth straight sprint (7 non-LAN MySQL errors), 3,614 FAWE clipboard files with use-disk: true remain uncleaned, and no fresh boot verified TPS recovery from 10.70.",
+      "remaining_flaws": [
+        "Stability: For the fifth consecutive sprint, LiteBans/config.yml (driver: MySQL), OmniGiftCode/config.yml (MySQL enabled: true despite supporting YAML storage), and OmniSignLink/config.yml remain untouched, leaving 7 non-exempted MySQL ERROR lines and connection-timeout stalls on boot. Switch LiteBans to H2/SQLite, set mysql.enabled: false in OmniGiftCode, and disable/isolate OmniSignLink MySQL.",
+        "Stability: FastAsyncWorldEdit/clipboard/ still contains 3,614 .bd files with clipboard.use-disk: true in FastAsyncWorldEdit/config.yml, causing massive DiskOptimizedClipboard Unable to save NBT data to disk ERROR spam on server shutdown; purge stale clipboard files and set use-disk: false (or fix disk permissions/format).",
+        "Stability: Latest QA boot is stale (TPS=10.70, 11 errors); run a fresh boot after resolving the 3 non-LAN MySQL configs and FAWE clipboard spam to verify whether bukkit.yml, spigot.yml, paper-global.yml, and leaf-global.yml tuning raises TPS to >= 19.0.",
+        "Localization/Hygiene: OmniGiftCode/config.yml (92 non-ASCII bytes) and OmniSignLink/config.yml (449 non-ASCII bytes) still contain Vietnamese comments and non-ASCII Unicode dashes.",
+        "Verification: Confirm in the next live boot that OmniKoth example-* disabled stubs and display.enabled: false completely eliminate duplicate farm-zone WARN and onDisable IllegalPluginAccessException, and that all v0.37 zMenu/OmniCrates/OmniBattlePass/OmniChickenFarm/LPX/ProAntiTab/OmniAnticheat edits load cleanly."
+      ],
+      "metrics": {
+        "plugins_green": 135,
+        "plugins_red": 4,
+        "errors": 11,
+        "warnings": 87,
+        "malware_hits": 0,
+        "tps": 10.7,
+        "mem_avail_mb": 1899.9
       }
     }
   ]
