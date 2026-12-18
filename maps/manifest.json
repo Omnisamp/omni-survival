@@ -68,6 +68,11 @@
         "issues": [],
         "ok": true
       },
+      "forced_chunks": {
+        "forced_tickets": 0,
+        "bytes": 49,
+        "ok": true
+      },
       "pvp": true,
       "border": {
         "world": "Lobby",
@@ -284,6 +289,11 @@
         "issues": [],
         "ok": true
       },
+      "forced_chunks": {
+        "forced_tickets": 0,
+        "bytes": 49,
+        "ok": true
+      },
       "pvp": false,
       "border": {
         "world": "Dungeon2",
@@ -405,6 +415,11 @@
       "blacklist_hygiene": {
         "exists": true,
         "issues": [],
+        "ok": true
+      },
+      "forced_chunks": {
+        "forced_tickets": 0,
+        "bytes": 49,
         "ok": true
       },
       "pvp": false,
@@ -788,6 +803,11 @@
         "issues": [],
         "ok": true
       },
+      "forced_chunks": {
+        "forced_tickets": 0,
+        "bytes": 49,
+        "ok": true
+      },
       "pvp": false,
       "border": {
         "world": "WorldBoss",
@@ -904,6 +924,11 @@
         "issues": [],
         "ok": true
       },
+      "forced_chunks": {
+        "forced_tickets": 0,
+        "bytes": 49,
+        "ok": true
+      },
       "pvp": false,
       "border": {
         "world": "afk",
@@ -1016,6 +1041,11 @@
       "blacklist_hygiene": {
         "exists": true,
         "issues": [],
+        "ok": true
+      },
+      "forced_chunks": {
+        "forced_tickets": 0,
+        "bytes": 49,
         "ok": true
       },
       "pvp": true,
@@ -1151,6 +1181,11 @@
         "issues": [],
         "ok": true
       },
+      "forced_chunks": {
+        "forced_tickets": 0,
+        "bytes": 49,
+        "ok": true
+      },
       "pvp": false,
       "border": {
         "world": "wedding_map",
@@ -1255,6 +1290,11 @@
       "blacklist_hygiene": {
         "exists": true,
         "issues": [],
+        "ok": true
+      },
+      "forced_chunks": {
+        "forced_tickets": 0,
+        "bytes": 49,
         "ok": true
       },
       "pvp": true,
@@ -1363,6 +1403,11 @@
         "issues": [],
         "ok": true
       },
+      "forced_chunks": {
+        "forced_tickets": 0,
+        "bytes": 49,
+        "ok": true
+      },
       "pvp": true,
       "border": {
         "world": "new_overworld_nether",
@@ -1467,6 +1512,11 @@
       "blacklist_hygiene": {
         "exists": true,
         "issues": [],
+        "ok": true
+      },
+      "forced_chunks": {
+        "forced_tickets": 0,
+        "bytes": 49,
         "ok": true
       },
       "pvp": true,
