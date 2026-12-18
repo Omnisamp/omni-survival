@@ -1,15 +1,15 @@
 ========================================================================
-OMNI SURVIVAL 1.21.11 (v0.24 | Score 20.80/100) - DOC TRUOC KHI CHAY
+OMNI SURVIVAL 1.21.11 (v0.36 | Score 56.80/100) - DOC TRUOC KHI CHAY
 ========================================================================
 
 1. THONG TIN PHIEN BAN
 - Thuong hieu : OMNI SURVIVAL (omnisamp.gg)
-- Phien ban   : v0.24 | Diem tong: 20.80/100.0
-  - Map & Kien Truc      : 58.50/100.0
-  - UI/UX & Menu         : 48.50/100.0
-  - Tinh Nang & RPG      : 32.00/100.0
-  - Bao Mat & AntiExploit: 32.50/100.0
-  - On Dinh & TPS/RAM    : -16.00/100.0
+- Phien ban   : v0.36 | Diem tong: 56.80/100.0
+  - Map & Kien Truc      : 99.50/100.0
+  - UI/UX & Menu         : 97.00/100.0
+  - Tinh Nang & RPG      : 73.00/100.0
+  - Bao Mat & AntiExploit: 75.50/100.0
+  - On Dinh & TPS/RAM    : 1.00/100.0
 - Nhan may chu: Purpur 1.21.11 (Khuyen nghi OpenJDK 25; ho tro OpenJDK 21)
 - Giu nguyen  : 100% du lieu goc khong xoa (10 the gioi that tu is7, LuckPerms DB/YAML,
                 ops.json, whitelist.json, usercache.json, 139 plugin day du gom MMOItems,
